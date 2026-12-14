@@ -1,15 +1,15 @@
 [
   {
     "name": "骑兵增援",
-    "effect": "每有一卒过河，棋盘的最上部增加一匹2命马",
+    "effect": "每枚卒首次过河时，敌方最上排增加一匹 2 命马。开局已过河的卒也各触发一次。",
     "role": "通用",
-    "side": "玩家",
-    "type": "待定",
+    "side": "敌策",
+    "type": "增兵",
     "cost": null,
     "risk": "",
     "consume": false,
     "enabled": true,
-    "detail": "增加卒的存在感",
+    "detail": "普通卒、急行卒都计入。最上排没有空位时暂缓，之后每次敌方行动结束时补位。每枚卒只触发一次。",
     "note": "",
     "params": {},
     "first": 1,
@@ -18,7 +18,7 @@
     "key": "c_6b7a1970d679",
     "batch": "手动录入 · 1214-2346",
     "source": "我",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -33,19 +33,36 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "骑兵增援",
+      "effect": "每有一卒过河，棋盘的最上部增加一匹2命马",
+      "role": "通用",
+      "side": "玩家",
+      "type": "待定",
+      "cost": null,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加卒的存在感",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
   },
   {
-    "name": "过河？",
-    "effect": "所有卒初始已过河",
+    "name": "抢渡",
+    "effect": "开局时所有敌卒都站在敌方河岸，尚未过河。",
     "role": "通用",
     "side": "敌策",
-    "type": "待定",
+    "type": "阵势",
     "cost": null,
     "risk": "中",
     "consume": false,
     "enabled": true,
-    "detail": "增加卒在战斗时的参与感，与增加卒个数的卡可以联动，但要注意增加卒之后多出来的卒落在哪，避免出bug——要不还是算了，改成初始站在河边",
+    "detail": "包括急行卒和开局新增的卒。优先保留原列，冲突时移到河岸最近空位。和「骑兵增援」同时生效时，要等卒真正过河才会增援。",
     "note": "",
     "params": {},
     "first": 1,
@@ -54,7 +71,7 @@
     "key": "c_cd74b9136c93",
     "batch": "手动录入 · 1214-2331",
     "source": "我",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -69,7 +86,23 @@
         1
       ]
     },
-    "status": "待实现",
-    "proof": ""
+    "status": "待验收",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "original": {
+      "name": "过河？",
+      "effect": "所有卒初始已过河",
+      "role": "通用",
+      "side": "敌策",
+      "type": "待定",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加卒在战斗时的参与感，与增加卒个数的卡可以联动，但要注意增加卒之后多出来的卒落在哪，避免出bug——要不还是算了，改成初始站在河边",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
   }
 ]
