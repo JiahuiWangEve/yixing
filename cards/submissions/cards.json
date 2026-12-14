@@ -1,1 +1,75 @@
-[]
+[
+  {
+    "name": "骑兵增援",
+    "effect": "每有一卒过河，棋盘的最上部增加一匹2命马",
+    "role": "通用",
+    "side": "玩家",
+    "type": "待定",
+    "cost": null,
+    "risk": "",
+    "consume": false,
+    "enabled": true,
+    "detail": "增加卒的存在感",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "c_bb4f35688666",
+    "key": "c_6b7a1970d679",
+    "batch": "手动录入 · 1214-2346",
+    "source": "我",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待实现"
+  },
+  {
+    "name": "过河？",
+    "effect": "所有卒初始已过河",
+    "role": "通用",
+    "side": "敌策",
+    "type": "待定",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "增加卒在战斗时的参与感，与增加卒个数的卡可以联动，但要注意增加卒之后多出来的卒落在哪，避免出bug——要不还是算了，改成初始站在河边",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "c_5a80711959d6",
+    "key": "c_cd74b9136c93",
+    "batch": "手动录入 · 1214-2331",
+    "source": "我",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待实现",
+    "proof": ""
+  }
+]

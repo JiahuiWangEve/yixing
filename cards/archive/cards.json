@@ -1,1 +1,490 @@
-[]
+[
+  {
+    "id": "enemy_028",
+    "name": "困守",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "固守生效期间不能主动位移。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：先走位，再防守。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_028",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "feedback": "不移动是一个很好的削弱固收的方法，放到卡牌里了。负面卡仅削弱单张技能卡的话没什么意思。"
+  },
+  {
+    "id": "enemy_037",
+    "name": "慢展",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "每战第一次展开只抽两张，仍进入攻击姿态。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：先移动补牌再展开。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_037",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_042",
+    "name": "散药",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "本战装填击杀仍有增伤，取消击杀补抽。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：用展开补牌，装填留给高血量目标。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_042",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_036",
+    "name": "远袭",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "本战第三次起，每次攻击附带的主动位移额外花 1 气。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "应对思路：仅当击杀进格确定时预报费用，避免暗扣。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_036",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_034",
+    "name": "疲骑",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "每战第二次用疾行仍可走，但不抽牌。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：用追斩击杀补抽。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_034",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_027",
+    "name": "钝锋",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战第一次横扫最多命中两子，由玩家圈选。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：优先打掉炮架和近身卒。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_027",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "feedback": "和牌“横扫“绑定，没有必要"
+  },
+  {
+    "id": "enemy_016",
+    "name": "炮随卒进",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "首卒过河后，敌炮下次合法移动优先借该卒架炮。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：错开纵线，让跟进的炮离开后排。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_016",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "feedback": "ai做不到与其配合"
+  },
+  {
+    "id": "enemy_014",
+    "name": "收阵",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "把一枚外侧守军移到九宫入口的合法空位。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：边路更空，先从外侧绕过。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_014",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "feedback": "我们的棋子ai还不足以理解“内”和“外”的区别，棋子走两步这个阵就散了"
+  },
+  {
+    "id": "enemy_002",
+    "name": "并卒",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "同一侧两条相邻纵线各加一卒。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：让它们靠近，再用范围牌。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_002",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "feedback": "看不懂什么意思"
+  },
+  {
+    "id": "straight",
+    "name": "车行",
+    "cost": 1,
+    "role": "马",
+    "type": "移动",
+    "effect": "直线移动至多两格，不穿透；抽1张",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招",
+    "key": "change_straight",
+    "status": "已入库",
+    "pool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "base": {
+      "id": "straight",
+      "name": "疾行",
+      "cost": 1,
+      "role": "马",
+      "type": "移动",
+      "effect": "直线移动至多两格，不穿透；抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "cannon",
+    "name": "投石",
+    "cost": 2,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "直线隔恰好一子，造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招",
+    "key": "change_cannon",
+    "status": "已入库",
+    "pool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "base": {
+      "id": "cannon",
+      "name": "投石",
+      "cost": 2,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "直线隔恰好一子，造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "horse",
+    "name": "马行",
+    "cost": 1,
+    "role": "将",
+    "type": "移动",
+    "effect": "按马步移动，遵守蹩马腿；抽1张",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招",
+    "key": "change_horse",
+    "status": "已入库",
+    "pool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "base": {
+      "id": "horse",
+      "name": "踏马",
+      "cost": 1,
+      "role": "将",
+      "type": "移动",
+      "effect": "按马步移动，遵守蹩马腿；抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  }
+]

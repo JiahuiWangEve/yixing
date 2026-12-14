@@ -241,7 +241,7 @@
   },
   {
     "id": "horse",
-    "name": "踏马",
+    "name": "马行",
     "cost": 1,
     "role": "将",
     "type": "移动",
@@ -251,9 +251,9 @@
     "enabled": true,
     "implemented": true,
     "detail": "",
-    "note": "",
-    "source": "游戏",
-    "batch": "v0.16.0"
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招"
   },
   {
     "id": "cannon",
@@ -267,13 +267,13 @@
     "enabled": true,
     "implemented": true,
     "detail": "",
-    "note": "",
-    "source": "游戏",
-    "batch": "v0.16.0"
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招"
   },
   {
     "id": "straight",
-    "name": "疾行",
+    "name": "车行",
     "cost": 1,
     "role": "马",
     "type": "移动",
@@ -283,9 +283,9 @@
     "enabled": true,
     "implemented": true,
     "detail": "",
-    "note": "",
-    "source": "游戏",
-    "batch": "v0.16.0"
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招"
   },
   {
     "id": "life",
