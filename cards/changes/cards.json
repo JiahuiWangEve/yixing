@@ -1,0 +1,188 @@
+[
+  {
+    "id": "horse",
+    "name": "马行",
+    "cost": 1,
+    "role": "将",
+    "type": "移动",
+    "effect": "按马步移动，遵守蹩马腿；抽1张",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招",
+    "key": "change_horse",
+    "status": "待审查",
+    "pool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "base": {
+      "id": "horse",
+      "name": "踏马",
+      "cost": 1,
+      "role": "将",
+      "type": "移动",
+      "effect": "按马步移动，遵守蹩马腿；抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "cannon",
+    "name": "投石",
+    "cost": 2,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "直线隔恰好一子，造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招",
+    "key": "change_cannon",
+    "status": "待审查",
+    "pool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "base": {
+      "id": "cannon",
+      "name": "投石",
+      "cost": 2,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "直线隔恰好一子，造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "straight",
+    "name": "车行",
+    "cost": 1,
+    "role": "马",
+    "type": "移动",
+    "effect": "直线移动至多两格，不穿透；抽1张",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "序章 · 借招",
+    "key": "change_straight",
+    "status": "待审查",
+    "pool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "base": {
+      "id": "straight",
+      "name": "疾行",
+      "cost": 1,
+      "role": "马",
+      "type": "移动",
+      "effect": "直线移动至多两格，不穿透；抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  }
+]

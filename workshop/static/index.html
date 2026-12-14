@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>弈行 · 卡牌工坊</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/batch.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <b>弈</b>
+        <div>弈行<small>卡牌工坊</small></div>
+      </div>
+      <nav id="menu"></nav>
+      <div class="end">
+        <button data-act="guide"><span>?</span> 使用说明</button
+        ><button data-act="sync" id="footSync"></button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div id="crumb"></div>
+        <div class="grow"></div>
+        <button data-act="sync" id="sync"></button>
+        <button data-act="pull">↓　获取更新</button>
+        <button class="primary" data-act="push">↑　提交修改</button>
+      </header>
+      <div id="content"><p>正在读取工坊数据…</p></div>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="busy" hidden>正在处理…</div>
+  </body>
+</html>

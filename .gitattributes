@@ -1,0 +1,3 @@
+启动卡牌工坊.bat -text
+cards/**/*.json text eol=lf
+workshop/** text eol=lf

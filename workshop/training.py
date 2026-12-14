@@ -1,0 +1,186 @@
+"""Start the shipped training editor in a disposable copy of game/."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import threading
+import time
+from functools import lru_cache
+from pathlib import Path
+
+ROLES = {"将": "king", "马": "horse", "炮车": "artillery"}
+TEMPORARY = {"treasure_king_step", "treasure_transfer", "decoy_card"}
+COST = re.compile(r'^\s*"([a-z0-9_]+)"\s*:\s*\[\s*"[^"]+"\s*,\s*(\d+)', re.MULTILINE)
+
+
+@lru_cache(maxsize=10)
+def _compatible(path: Path, mtime_ns: int) -> bool:
+    # Only use the project-pinned standard version. mtime invalidates the probe.
+    result = subprocess.run([str(path), "--version"], capture_output=True, timeout=6)
+    return result.returncode == 0 and result.stdout.strip().startswith(b"4.6.3.stable.official.")
+
+
+def _engine(root: Path) -> Path | None:
+    candidates = [
+        os.environ.get("YIXING_GODOT"),
+        root / "bin/godot.exe",
+        root / "bin/godot",
+        *sorted((root / "bin").glob("Godot_v4.6.3-stable_*.exe")),
+        shutil.which("godot"),
+        shutil.which("godot4"),
+    ]
+    for item in candidates:
+        try:
+            if item:
+                path = Path(item).expanduser().resolve()
+                if path.is_file() and _compatible(path, path.stat().st_mtime_ns):
+                    return path
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+    return None
+
+
+def info(root: Path) -> dict:
+    if not (root / "game/project.godot").is_file():
+        return {"available": False, "message": "请在包含 game 目录的工坊副本中使用演武场。"}
+    if not _engine(root):
+        return {
+            "available": False,
+            "message": "未检测到 Godot 4.6.3 标准版。请把引擎放到仓库 bin/godot.exe，或设置 YIXING_GODOT 指向可执行文件。",
+        }
+    return {
+        "available": True,
+        "message": "Godot 4.6.3 · 演武场使用独立存档。仅预览已实现的效果及基础费用，姿态和宝物仍会改变费用。",
+    }
+
+
+def _validate(preset: dict, cards: list[dict]) -> tuple[dict, dict]:
+    role = preset.get("role")
+    if role not in tuple(ROLES):
+        raise ValueError("请选择将、马或炮车。")
+    data = {"role": ROLES[role]}
+    for field in ("energy", "lives"):
+        value = preset.get(field)
+        if type(value) is not int or not (int(field == "lives") <= value <= 999):
+            raise ValueError("命数须为 1–999，气须为 0–999。")
+        data[field] = value
+    available = {c["id"]: c for c in cards if c.get("implemented") is True}
+    costs = {}
+    for key in ("hand", "deck"):
+        pile = preset.get(key, [])
+        if not isinstance(pile, list) or len(pile) > 200:
+            raise ValueError("手牌和牌堆分别最多 200 张。")
+        for cid in pile:
+            if not isinstance(cid, str) or cid not in available:
+                raise ValueError("预设中有未实现或未知的卡牌，请先从列表移除。")
+            if cid.startswith("__free_"):
+                raise ValueError("免费步由演武场每回合自动发放，不用加入预设。")
+            if cid in TEMPORARY and key == "deck":
+                raise ValueError("临时牌只能加入手牌。")
+            cost = available[cid].get("cost")
+            if cost is not None:
+                if type(cost) is not int or not 0 <= cost <= 999:
+                    raise ValueError("基础费用须为 0–999 的整数。")
+                costs[cid] = cost
+        data[key] = pile
+    if data["hand"].count("decoy_card") > 1:
+        raise ValueError("手牌中最多一张草木皆兵。")
+    return data, costs
+
+
+def _prepare(root: Path, temp: Path, data: dict, costs: dict):
+    # No imported cache, previous editor settings or user scripts outside the project.
+    shutil.copytree(
+        root / "game",
+        temp,
+        dirs_exist_ok=True,
+        ignore=shutil.ignore_patterns(".godot", ".git", "*.tmp", "*.pck", "override.cfg"),
+    )
+    config = temp / "project.godot"
+    text = config.read_text("utf-8")
+    if "[application]" not in text:
+        raise RuntimeError("缺少游戏配置，无法隔离演武场存档。")
+    text = re.sub(
+        r"^config/(?:use_custom_user_dir|custom_user_dir_name|name)=.*$", "", text, flags=re.MULTILINE
+    )
+    config.write_text(
+        text.replace(
+            "[application]",
+            '[application]\nconfig/name="Yixing Workshop"\n'
+            'config/use_custom_user_dir=true\nconfig/custom_user_dir_name="YixingWorkshopPreview"',
+        ),
+        encoding="utf-8",
+    )
+    # Change only a numeric literal in the scratch copy. Never insert user text into scripts.
+    found = set()
+
+    def patch(m):
+        cid = m.group(1)
+        if cid not in costs:
+            return m[0]
+        found.add(cid)
+        return m[0][: m.start(2) - m.start()] + str(costs[cid])
+
+    for file, section in (("main.gd", "CARDS"), ("treasure_system.gd", "TEMP_CARDS")):
+        path = temp / file
+        src = path.read_text("utf-8")
+        head, sep, body = src.partition("const " + section + " = {")
+        block, end, tail = body.partition("\n}")
+        if sep and end:
+            path.write_text(head + sep + COST.sub(patch, block) + end + tail, encoding="utf-8")
+    if set(costs) - found:
+        raise ValueError("本地 game 版本尚未包含所选卡牌或其费用格式已更改，请先同步对应实现。")
+    shutil.copyfile(Path(__file__).with_name("training_entry.gd"), temp / "training_entry.gd")
+    (temp / "workshop.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+def _cleanup(process, temp):
+    process.wait()
+    shutil.rmtree(temp, ignore_errors=True)
+
+
+def launch(root: Path, preset: dict, cards: list[dict]) -> dict:
+    engine = _engine(root)
+    if not engine:
+        raise RuntimeError(info(root)["message"])
+    data, costs = _validate(preset, cards)
+    temp = Path(tempfile.mkdtemp(prefix="yixing-preview-"))
+    process = None
+    opened = False
+    try:
+        _prepare(root, temp, data, costs)
+        cmd = [str(engine), "--path", str(temp)]
+        subprocess.run(
+            [*cmd, "--headless", "--import"],
+            cwd=temp,
+            timeout=90,
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+        process = subprocess.Popen([*cmd, "--script", "res://training_entry.gd"], cwd=temp)
+        # Wait for the Godot editor logic, not just for a successful process spawn.
+        deadline = time.monotonic() + 30
+        ready = temp / "preview-ready.json"
+        while time.monotonic() < deadline and process.poll() is None:
+            if ready.exists() and ready.stat().st_size:
+                reply = json.loads(ready.read_text("utf-8"))
+                if reply.get("error"):
+                    raise ValueError(reply["error"])
+                opened = True
+                return {"message": "已打开独立演武场，可调整棋子、宝物与牌序后开始试演。"}
+            time.sleep(0.1)
+        raise RuntimeError("演武场未就绪，请在工坊启动窗口查看引擎日志。")
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError("无法准备演武场，请检查游戏资源和 Godot 4.6.3。") from exc
+    finally:
+        if process is None:
+            shutil.rmtree(temp, ignore_errors=True)
+        else:
+            if not opened and process.poll() is None:
+                process.terminate()
+            threading.Thread(target=_cleanup, args=(process, temp), daemon=True).start()

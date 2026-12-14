@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "enemy_001",
+    "name": "添卒",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "敌方河岸外侧增加一卒。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：绕过它，或借它作炮架。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_001",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_002",
+    "name": "并卒",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "同一侧两条相邻纵线各加一卒。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：让它们靠近，再用范围牌。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_002",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_003",
+    "name": "入宫",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "在九宫合法空位加一士，最多双士。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：从另一翼抢入，避免久留宫心。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_003",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_004",
+    "name": "伏象",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "在敌方半场的合法象位加一象。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：堵象眼，或趁它不能过河时换线。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_004",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_005",
+    "name": "侧骑",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "在敌阵侧翼加一匹两命马。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：观察马腿，逼它被自家卒挡住。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_005",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_006",
+    "name": "隔岸炮",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "加一门后排炮，与一枚卒对齐。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：拆卒或另塞一子，破坏炮线。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_006",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_007",
+    "name": "巡边车",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "加一辆边车，首轮不得直指玩家。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "应对思路：借现有棋子遮线，从侧面切入。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_007",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_008",
+    "name": "迟援",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "第 3 个敌方回合结束后，标记点到一卒。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：提前取将。落点被占则本战援军取消。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_008",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_009",
+    "name": "抢渡",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "最靠边的一卒前移至河岸，仍未过河。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：抢先清掉它，避免过河后横攻。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_009",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_010",
+    "name": "催阵",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "指定一卒初始移动倒计时减 1，最低为 1。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：预览提前亮起的落点，不提前结算攻击。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_010",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_011",
+    "name": "护驾",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "一名士初始生命加 1。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：绕士取将，或用单次重击。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_011",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_012",
+    "name": "坚城",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "敌将生命加 1，每局最多一次。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "应对思路：保留爆发牌，在同回合完成击杀。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_012",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_013",
+    "name": "中路拒马",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "开战在中线放一根中立木桩，存续两轮。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：绕行，或利用木桩隔子攻击。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_013",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_014",
+    "name": "收阵",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "把一枚外侧守军移到九宫入口的合法空位。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：边路更空，先从外侧绕过。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_014",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_015",
+    "name": "双翼齐进",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "两翼各一卒的首次移动提前一轮，最低为 1。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "应对思路：选一边突破，禁止与催阵叠到同一枚卒。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_015",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_016",
+    "name": "炮随卒进",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "首卒过河后，敌炮下次合法移动优先借该卒架炮。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：错开纵线，让跟进的炮离开后排。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_016",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_017",
+    "name": "窄袖",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "手牌上限由 6 变为 5，超出时自己弃。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：先打低费牌，腾出手位。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_017",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_018",
+    "name": "缓报",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每战首张抽到的非移动牌可看，下一回合才可用。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：只在有额外起手资源时提供。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_018",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_019",
+    "name": "缺页",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每战开局自选一张非核心牌暂时封存，战后归还。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：也能精简牌组，观察是否反成奖励。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_019",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_020",
+    "name": "断简",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "下次三张专属牌照常亮出，随机封住一张。选完或跳过即解除。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：仍有两张可选。仅剩决战时不出现。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_020",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_021",
+    "name": "重囊",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每战洗牌堆底放一张「行囊」，抽到后可 0 气移除，不补抽。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：短战能赶在抽到它之前结束。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_021",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_022",
+    "name": "留一手",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每回合结束最多保留三张普通手牌，其余自选弃置。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：提前使用延续牌，保留下一步的组合。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_022",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_023",
+    "name": "气短",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每战第 2 回合少回 1 气，提前一回合显示。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：把高费动作留给首轮或第 3 轮。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_023",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_024",
+    "name": "拖泥",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每回合第二张有费用的移动牌额外花 1 气。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：先用免费步，或分回合推进。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_024",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_025",
+    "name": "重甲",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战前两回合，帅步与其他主动位移合计每回合限一次。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：选好落点再出手，第三轮恢复连走。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_025",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_026",
+    "name": "孤旗",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战第一次使用续命后，下回合少回 1 气。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：在威胁较小的回合治疗。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_026",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_027",
+    "name": "钝锋",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战第一次横扫最多命中两子，由玩家圈选。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：优先打掉炮架和近身卒。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_027",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_028",
+    "name": "困守",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "固守生效期间不能主动位移。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：先走位，再防守。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_028",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_029",
+    "name": "折缰",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战马行和车行合计最多成功使用两次。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：保留最后一次给九宫，帅步照常。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_029",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_030",
+    "name": "破旗",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战第一次受到实际伤害后，本战治疗上限降低 1，最低为 1。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "应对思路：提前用固守。额度恢复时不额外回血。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_030",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_031",
+    "name": "惜力",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "每战最多三次额外主动位移，免费马步不计。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：保留一次给进击收尾，计数按动作。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_031",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_032",
+    "name": "缓蹄",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "进击击杀后仍进格，但该次不计入连袭加伤。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：用其他移动叠伤，或先打连袭。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_032",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_033",
+    "name": "勒马",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "每回合第二次主动位移后，不能再主动位移。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：先规划终点，连袭仍吃两次加成。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_033",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_034",
+    "name": "疲骑",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "每战第二次用疾行仍可走，但不抽牌。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：用追斩击杀补抽。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_034",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_035",
+    "name": "狭道",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "首轮在一个合法马腿格放木桩，回合末撤去。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：换一侧起跳，至少保留两个落点。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_035",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_036",
+    "name": "远袭",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "本战第三次起，每次攻击附带的主动位移额外花 1 气。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "应对思路：仅当击杀进格确定时预报费用，避免暗扣。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_036",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "enemy_037",
+    "name": "慢展",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "每战第一次展开只抽两张，仍进入攻击姿态。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：先移动补牌再展开。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_037",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_038",
+    "name": "重轴",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "每战第一回合，行军免费步最远一格。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：先校准纵线，第二回合恢复。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_038",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_039",
+    "name": "短桩",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "普通架炮的木桩由三回合缩短至两回合。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：晚一轮再架，或改借敌卒。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_039",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_040",
+    "name": "换防",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "每回合第二次切换姿态额外花 1 气。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：提前决定落脚姿态，转进仍不重置免费步。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_040",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_041",
+    "name": "余震",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "每战首次攻击姿态炮击后，当回合不能转进。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：先挪到能安全收手的位置。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_041",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "enemy_042",
+    "name": "散药",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "本战装填击杀仍有增伤，取消击杀补抽。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：用展开补牌，装填留给高血量目标。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": false,
+    "status": "待审查",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_042",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    }
+  }
+]

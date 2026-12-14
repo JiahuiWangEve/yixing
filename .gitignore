@@ -7,3 +7,8 @@ verification/latest/
 .DS_Store
 
 __pycache__/
+
+# Local-only desktop workshop files
+bin/godot.exe
+bin/Godot_v4.6.3-stable_*.exe
+workshop/.local-only
