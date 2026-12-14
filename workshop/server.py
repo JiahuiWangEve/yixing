@@ -14,8 +14,9 @@ from pathlib import Path
 
 import sync_repo
 import training
+import trial_rules
 import uvicorn
-from catalog import PATHS, Store, expect, lookup, mutate, revision, verify
+from catalog import ACTIVE, PATHS, Store, expect, lookup, mutate, revision, verify
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
@@ -50,6 +51,11 @@ def app_for(root, open_browser=False):
             git=git or sync_repo.status(root),
             token=token,
             training=training.info(root),
+            previewKeys=[
+                c["key"]
+                for c in data["changes"]
+                if trial_rules.guard_variant(c) and c["status"] in ("待审查", "待实现")
+            ],
             folder=str(root),
         )
 
@@ -119,8 +125,21 @@ def app_for(root, open_browser=False):
                 return state(repo.load(), info)
             if path == "train":
                 items = data["official"][:]
+                items.extend(
+                    c
+                    for group in ACTIVE
+                    for c in data[group]
+                    if c["status"] == "待验收" and c["side"] == "敌策"
+                )
                 if req.get("key"):
                     _, override = lookup(data, req["key"])
+                    if (
+                        trial_rules.guard_variant(override)
+                        and override.get("base")
+                        and override["status"] in ("待审查", "待实现")
+                    ):
+                        # Only the trial can exercise the pending design. No catalog status change.
+                        override = dict(override, implemented=True)
                     expect(
                         override["implemented"] and override["side"] == "玩家",
                         "此牌尚无可试玩的实现",

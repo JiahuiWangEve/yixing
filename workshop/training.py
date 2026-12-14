@@ -13,6 +13,8 @@ import time
 from functools import lru_cache
 from pathlib import Path
 
+import trial_rules
+
 ROLES = {"将": "king", "马": "horse", "炮车": "artillery"}
 TEMPORARY = {"treasure_king_step", "treasure_transfer", "decoy_card"}
 COST = re.compile(r'^\s*"([a-z0-9_]+)"\s*:\s*\[\s*"[^"]+"\s*,\s*(\d+)', re.MULTILINE)
@@ -69,7 +71,9 @@ def _validate(preset: dict, cards: list[dict]) -> tuple[dict, dict]:
         if type(value) is not int or not (int(field == "lives") <= value <= 999):
             raise ValueError("命数须为 1–999，气须为 0–999。")
         data[field] = value
-    available = {c["id"]: c for c in cards if c.get("implemented") is True}
+    available = {
+        c["id"]: c for c in cards if c.get("implemented") is True and c.get("side") != "敌策"
+    }
     costs = {}
     for key in ("hand", "deck"):
         pile = preset.get(key, [])
@@ -90,6 +94,8 @@ def _validate(preset: dict, cards: list[dict]) -> tuple[dict, dict]:
         data[key] = pile
     if data["hand"].count("decoy_card") > 1:
         raise ValueError("手牌中最多一张草木皆兵。")
+    data["stationary_guard"] = trial_rules.guard_variant(available.get("guard", {}))
+    trial_rules.validate(preset, cards, data)
     return data, costs
 
 
@@ -106,7 +112,10 @@ def _prepare(root: Path, temp: Path, data: dict, costs: dict):
     if "[application]" not in text:
         raise RuntimeError("缺少游戏配置，无法隔离演武场存档。")
     text = re.sub(
-        r"^config/(?:use_custom_user_dir|custom_user_dir_name|name)=.*$", "", text, flags=re.MULTILINE
+        r"^config/(?:use_custom_user_dir|custom_user_dir_name|name)=.*$",
+        "",
+        text,
+        flags=re.MULTILINE,
     )
     config.write_text(
         text.replace(
@@ -135,6 +144,7 @@ def _prepare(root: Path, temp: Path, data: dict, costs: dict):
             path.write_text(head + sep + COST.sub(patch, block) + end + tail, encoding="utf-8")
     if set(costs) - found:
         raise ValueError("本地 game 版本尚未包含所选卡牌或其费用格式已更改，请先同步对应实现。")
+    trial_rules.install(temp, data.get("stationary_guard", False))
     shutil.copyfile(Path(__file__).with_name("training_entry.gd"), temp / "training_entry.gd")
     (temp / "workshop.json").write_text(json.dumps(data), encoding="utf-8")
 

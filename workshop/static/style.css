@@ -873,3 +873,33 @@ input.changed {
 .detail h3 {
   margin-top: 10px;
 }
+.trial {
+  margin-top: 18px;
+  padding: 8px 16px 14px;
+  border-radius: 8px;
+  background: #f5f2ea;
+}
+.trial select {
+  min-width: 180px;
+}
+.rline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--sand);
+}
+.rline b {
+  color: #854532;
+  min-width: 5em;
+}
+.rline span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+label.rline {
+  cursor: pointer;
+}
+label.rline:has(:checked) {
+  background: #edf3ee;
+}

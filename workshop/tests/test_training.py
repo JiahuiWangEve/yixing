@@ -1,6 +1,7 @@
 """Training editor bridge. The integration test needs the repository's Godot 4.6.3."""
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -48,6 +49,38 @@ class TrainingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             training._validate(self.spec, self.cards)
 
+    def test_trial_rules(self):
+        def enemy(cid, role="通用", **args):
+            return dict(id=cid, name="试验", implemented=True, side="敌策", role=role, **args)
+
+        cards = self.cards + [
+            enemy("enemy_019"),
+            enemy("enemy_021", cap=3),
+            enemy("enemy_035", "马"),
+            enemy("enemy_038", "炮车"),
+            enemy("enemy_012", enabled=False),
+            enemy("enemy_009"),
+        ]
+        for bad in [
+            dict(rules=["enemy_019"]),
+            dict(rules=["enemy_019"], seal="spear"),
+            dict(rules=["enemy_021"] * 4),
+            dict(rules=["enemy_038"]),
+            dict(rules=["enemy_012"]),
+            dict(rules=["enemy_009"]),
+            dict(rules=["sword"]),
+            dict(hand=["enemy_019"]),
+            dict(rules="enemy_021"),
+            dict(rules=[[]]),
+        ]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                training._validate({**self.spec, **bad}, cards)
+        rules = ["enemy_021"] * 3 + ["enemy_035", "enemy_019"]
+        data, _ = training._validate(dict(self.spec, rules=rules, seal="sword"), cards)
+        self.assertTrue(data["fixed_role"])
+        self.assertEqual(data["seal"], "sword")
+        self.assertEqual(data["rules"], rules)
+
     def test_missing_engine(self):
         with patch.object(training, "_engine", return_value=None):
             self.assertFalse(training.info(ROOT)["available"])
@@ -92,6 +125,17 @@ class TrainingTests(unittest.TestCase):
                     "costs": {"sword": 0, "chain_assault": 2},
                 },
             )
+            shutil.copyfile(Path(__file__).with_name("trial_checks.gd"), folder / "trial_checks.gd")
+            result = subprocess.run(
+                [*cmd, "--script", "res://trial_checks.gd", "--quit-after", "150"],
+                cwd=folder,
+                capture_output=True,
+                encoding="utf-8",
+                timeout=40,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertNotIn("ERROR:", result.stderr)
+            self.assertRegex(result.stdout, r"WORKSHOP assertions [0-9]+ failed 0")
         self.assertEqual((ROOT / "game/main.gd").read_bytes(), original)
 
 

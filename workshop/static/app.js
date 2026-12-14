@@ -444,7 +444,16 @@ function detail() {
   const dup = D.official.find((x) => x.id !== c.id && (x.name === c.name || x.effect === c.effect));
   const line = (label, text) => (text ? `<h3>${label}</h3><div class="txt">${e(text)}</div>` : '');
   const face = neg
-    ? { 侧骑: '马', 隔岸炮: '炮', 添卒: '卒', 巡边车: '车', 伏象: '象', 入宫: '士' }[c.name] || '策'
+    ? {
+        骑兵: '马',
+        骑兵增援: '马',
+        隔岸炮: '炮',
+        增援: '卒',
+        抢渡: '卒',
+        巡边车: '车',
+        象兵: '象',
+        守卫: '士',
+      }[c.name] || '策'
     : c.role === '炮车'
       ? '炮'
       : c.role === '通用'
@@ -454,7 +463,7 @@ function detail() {
     `<div class="flex">${pill(status(c))}<i class="grow"></i><small>${c.key ? (c.base ? '修改' : '新增') + ' · ' : ''}${e(c.source)} · ${e(c.side)}</small></div>
  <div class="card ${neg ? 'foe' : ''}"><div class="chess">${face}</div><span class="meta">${e(meta)}</span><h2>${e(title(c))}</h2><p>${e(c.effect || '未填写')}</p></div>
  <p class="hint">${e(c.batch)}　·　${c.implemented ? '已实现' : '待开发'}</p><p class="mono">${e(c.id)}</p>
- <div class="actions">${c.status === '待确认' ? button('answer', '回答问题', 'primary') : ''}${closed ? '' : button('edit', existing ? '查看提案' : !c.key ? '提出修改' : draft ? '继续填写' : '编辑', '', existing ? 'data-link="' + existing.key + '"' : '')}${button('copy', '复制新建')}${isImpl(c) && !closed ? button('try', '试用') : ''}</div>
+ <div class="actions">${c.status === '待确认' ? button('answer', '回答问题', 'primary') : ''}${closed ? '' : button('edit', existing ? '查看提案' : !c.key ? '提出修改' : draft ? '继续填写' : '编辑', '', existing ? 'data-link="' + existing.key + '"' : '')}${button('copy', '复制新建')}${(isImpl(c) || isRule(c) || S.previewKeys?.includes(c.key)) && !closed ? button('try', '试用') : ''}</div>
  ${c.key && !closed && !draft ? '<div class="actions">' + decisions([c]) + '</div>' : ''}${draft ? button('delDraft', '删除草稿', 'danger') : ''}
  ${diff(c)}${line('设计说明', c.detail)}${line('效果参数', Object.keys(c.params || {}).length ? val(c.params) : '')}${line('备注', c.note)}${line('审查意见', c.feedback)}${line('实现记录', c.proof)}
  ${dup ? '<p class="msg warn">与「' + e(dup.name) + '」存在同名或相同效果，请核对。</p>' : ''}
@@ -829,8 +838,109 @@ function syncPanel() {
     }
   };
 }
+const isRule = (c) => c.side === '敌策' && c.implemented && c.enabled && (!c.key || c.status === '待验收');
+const rulesFor = (role) =>
+  [...D.official, ...active()].filter((c) => isRule(c) && ['通用', role].includes(c.role));
+const starters = (role) =>
+  D.official.filter((c) => c.enabled && isImpl(c)).flatMap((c) => Array(D.pools[c.id][role][0]).fill(c.id));
+
+function trialScene(c) {
+  const role = c.role === '通用' ? '将' : c.role;
+  const s = { role, lives: role === '将' ? 5 : 3, energy: 3, hand: [c.id], deck: [], rules: [], key: c.key };
+  if (S.previewKeys?.includes(c.key)) s.hand = ['guard', 'straight', 'sword'];
+  if (!isRule(c)) return s;
+  delete s.key;
+  s.rules.push(c.id);
+  const preset = {
+    enemy_017: ['sword', 'sword', 'spear', 'horse', 'straight'],
+    enemy_022: ['sword', 'sword', 'spear', 'horse', 'straight', 'life'],
+    enemy_024: ['straight', 'straight', 'straight', 'straight'],
+    enemy_025: ['straight', 'straight', 'straight'],
+    enemy_026: ['life', 'life'],
+    enemy_029: ['straight', 'horse', 'straight'],
+    enemy_031: ['straight', 'straight', 'straight', 'straight'],
+    enemy_032: ['straight', 'straight', 'straight', 'chain_assault', 'spear'],
+    enemy_033: ['straight', 'straight', 'straight'],
+    enemy_039: ['stake', 'permanent_stake'],
+    enemy_040: ['deploy', 'pack'],
+    enemy_041: ['deploy', 'stake', 'cannon_shot', 'pack'],
+  }[c.id];
+  const base = starters(role);
+  s.hand = preset || base.slice(0, 4);
+  s.deck = preset ? base : base.slice(4);
+  if (!s.deck.length) s.deck.push('sword', 'spear');
+  if (c.id === 'enemy_018') s.deck = ['sword', ...s.deck];
+  if (c.id === 'enemy_021') s.deck = [];
+  if (c.id === 'enemy_026') s.lives = 3;
+  if (preset) s.energy = 8;
+  return s;
+}
+
+function rulePanel(name) {
+  const all = rulesFor(scene.role);
+  const find = (id) => all.find((c) => c.id === id);
+  const chosen = scene.rules.map(find);
+  const allowed = all.filter((c) => scene.rules.filter((id) => id === c.id).length < (c.cap || 1));
+  const sealable = [...new Set([...scene.hand, ...scene.deck])].filter(
+    (id) => !['decoy_card', 'treasure_transfer', 'treasure_king_step'].includes(id),
+  );
+  if (!sealable.includes(scene.seal)) scene.seal = sealable[0];
+  return `<section class="trial"><div class="actions"><h3>敌策 · ${chosen.length}</h3>
+    <select id="ruleChoice" aria-label="选择敌策">${allowed.map((c) => `<option value="${e(c.id)}">${e(c.name)} · ${e(c.role)}</option>`).join('')}</select>
+    ${button('ruleAdd', '＋ 叠加敌策', '', allowed.length ? '' : 'disabled')}${button('awards', '模拟战后选牌')}${chosen.length ? button('ruleClear', '移除全部', 'flat') : ''}</div>
+    ${chosen.map((c, i) => `<div class="rline"><b>${e(c?.name || '已失效')}</b><span>${e(c?.effect || '请移除这条敌策')}</span>${button('ruleRm', '移除', 'flat', `data-idx="${i}"`)}</div>`).join('')}
+    ${scene.rules.includes('enemy_019') ? `<label class="form">缺页 · 仅封存本场的一张牌，优先封存手牌<select id="seal">${sealable.map((id) => `<option value="${e(id)}" ${id === scene.seal ? 'selected' : ''}>${e(name(id))}</option>`).join('') || '<option>请先添加一张普通牌</option>'}</select></label>` : ''}
+    ${scene.rules.includes('c_bb4f35688666') ? '<p class="hint">默认一卒已过河、一卒在河边。搭配「抢渡」时，所有卒会先排到河边。</p>' : ''}
+    ${scene.rules.includes('enemy_020') ? '<p class="hint">点击「模拟战后选牌」可检查断简对两组候选数量的影响。</p>' : ''}
+    </section>`;
+}
+
+function awards() {
+  const n = Math.max(1, 3 - scene.rules.filter((id) => id === 'enemy_020').length);
+  function draw(pool) {
+    const picked = [];
+    while (pool.length && picked.length < n) {
+      const weights = pool.map((c) => (c.pool || D.pools[c.id])[scene.role][1]);
+      let v = Math.random() * weights.reduce((a, b) => a + b, 0);
+      const idx = weights.findIndex((w) => (v -= w) < 0);
+      picked.push(pool.splice(idx, 1)[0]);
+    }
+    return picked;
+  }
+  const eligible = (c) => (c.pool || D.pools[c.id])[scene.role][1] > 0;
+  const good = draw(D.official.filter((c) => c.enabled && isImpl(c) && c.role === scene.role && eligible(c)));
+  const bad = draw(
+    rulesFor(scene.role).filter(
+      (c) => eligible(c) && scene.rules.filter((id) => id === c.id).length < (c.cap || 1),
+    ),
+  );
+  function block(list, title, group) {
+    return `<section><h3>${title} · ${list.length} 选 1</h3>${list.map((c) => `<label class="rline"><input type="radio" name="${group}" value="${e(c.id)}"><b>${e(c.name)}</b><span>${e(c.effect)}</span></label>`).join('') || '无可用候选'}</section>`;
+  }
+  show(
+    '模拟战后选牌',
+    `<p class="msg">每组最多 ${n} 张${n < 3 ? ' · 断简已生效' : ''}。可以跳过，也可以各选一张加入下一次试演。不会修改牌库或存档。</p>` +
+      block(good, '专属牌', 'good') +
+      block(bad, '敌策', 'bad'),
+    button('close', '跳过') + button('reroll', '重新抽取') + button('pair', '加入试演', 'primary'),
+    true,
+    {
+      reroll: awards,
+      pair: () => {
+        const a = $('[name=good]:checked')?.value,
+          b = $('[name=bad]:checked')?.value;
+        if (!a || !b) throw Error('请同时选择一张专属牌和一条敌策，或直接跳过。');
+        scene.deck.push(a);
+        scene.rules.push(b);
+        modal.close();
+        practice();
+      },
+    },
+  );
+}
+
 function practice() {
-  if (!scene) scene = { role: '将', lives: 5, energy: 3, hand: ['sword'], deck: ['spear'] };
+  if (!scene) scene = { role: '将', lives: 5, energy: 3, hand: ['sword'], deck: ['spear'], rules: [] };
   const cards = [...D.official.filter(isImpl)];
   const override = active().find((c) => c.key === scene.key);
   if (override) cards.unshift(override);
@@ -838,18 +948,21 @@ function practice() {
   const name = (i) => cards.find((c) => c.id === i)?.name || i;
   $('#body').innerHTML =
     `<div class="panel"><h2>试演设置</h2><div class="msg ${S.training.available ? '' : 'warn'}">${e(S.training.message)}</div>
- ${override ? '<p class="msg">试用提案 · ' + e(override.name) + '。按游戏 ID 载入原有实现，使用提案基础费用。名称和描述仍为游戏原文。</p>' : ''}
+ ${S.previewKeys?.includes(scene.key) ? '<p class="msg">临时试演「固守」调整 · 本回合无法主动移动，抵挡一次受击。提案状态与正式库不变。</p>' : override ? '<p class="msg">试用提案 · ' + e(override.name) + '。按游戏 ID 载入原有实现，使用提案基础费用。名称和描述仍为游戏原文。</p>' : ''}
  <div class="fgrid"><label class="form">职业<select id="role">${options(roles, scene.role)}</select></label>
  <label class="form">生命<input type="number" min="1" max="999" id="hp" value="${scene.lives}"></label>
  <label class="form">气<input type="number" min="0" max="999" id="qi" value="${scene.energy}"></label></div>
+ ${rulePanel(name)}
  <section><h3>添加已实现的牌</h3><div class="actions"><select id="trainCard">${list.map((i) => `<option value="${i}">${e(name(i))}</option>`).join('')}</select>
  ${button('addHand', '＋ 手牌')}${button('addDeck', '＋ 抽牌堆')}${button('restoreDeck', '载入起始牌')}${button('wipe', '清空')}</div></section>
  ${['hand', 'deck'].map((k, i) => `<section><h3>${i ? '抽牌堆' : '起手'} · ${scene[k].length}</h3><div class="actions">${scene[k].map((v, j) => button('rmCard', e(name(v)) + '　×', '', `data-pile="${k}" data-idx="${j}"`)).join('') || '尚未放牌'}</div></section>`).join('')}
- <section class="hint">点击牌名移除，免费步由游戏自动发放。可在演武场调整棋子、宝物并保存预设。敌策提案需有游戏实现并完成整合后才能实测。</section></div>`;
+ <section class="hint">点击牌名移除，免费步由游戏自动发放。可在演武场调整棋子、宝物并保存预设。敌策在开始试演时生效。保存的摆棋预设不包含工坊敌策。</section></div>`;
+  if ($('#seal')) $('#seal').onchange = (ev) => (scene.seal = ev.target.value);
   $('#role').onchange = (ev) => {
     scene.role = ev.target.value;
     scene.lives = scene.role === '将' ? 5 : 3;
-    $('#hp').value = scene.lives;
+    scene.rules = scene.rules.filter((id) => rulesFor(scene.role).some((c) => c.id === id));
+    practice();
   };
   $('#hp').oninput = (ev) => (scene.lives = +ev.target.value);
   $('#qi').oninput = (ev) => (scene.energy = +ev.target.value);
@@ -860,7 +973,8 @@ function guide() {
     `<h3>1　先检查同步</h3><p class="txt">「获取更新」从独立 workshop 分支快进，网络不可用时仍可在本地工作。两端都有修改时会停止同步，请导出备份后核对两个版本。</p>
  <h3>2　录入与交接</h3><p class="txt">新建时只写效果也可以。选「保存本机草稿」只留在本机，加入开发队列后，还需点「提交修改」并确认推送。成功后在对话中告诉 AI 处理 workshop 队列。回复问题后同样需要提交。</p>
  <h3>3　审查与入库</h3><p class="txt">「通过」让新机制进入待实现。对已有实现的修改或验收通过的牌，系统才会更新工坊正式库。效果文字、消耗规则和参数改变会重新要求实现。游戏源码与发布仍需单独整合。</p>
- <h3>4　快捷操作</h3><p class="txt">双击表格行编辑，按 / 搜索，Esc 关闭。备选库可筛选搁置项。历史版本可以恢复到本机，草稿不随 Git 更新。</p>`,
+ <h3>4　验收敌策</h3><p class="txt">在「工作台」选中敌策，点「试用」。演武场可组合敌策，设置手牌与棋局，或用「模拟战后选牌」检查奖励。双击编辑后选「保存并通过」会直接生效。</p>
+ <h3>5　快捷操作</h3><p class="txt">双击表格行编辑，按 / 搜索，Esc 关闭。备选库可筛选搁置项。历史版本可以恢复到本机，草稿不随 Git 更新。</p>`,
     button('close', '知道了', 'primary'),
   );
 }
@@ -936,18 +1050,20 @@ async function action(act, x) {
     case 'pull':
       if (!S.git.ready) return syncPanel();
       return sync('pull');
-    case 'try': {
-      const c = current();
-      scene = {
-        role: c.role === '通用' ? '将' : c.role,
-        lives: ['马', '炮车'].includes(c.role) ? 3 : 5,
-        energy: 3,
-        hand: [c.id],
-        deck: [],
-        key: c.key,
-      };
+    case 'try':
+      scene = trialScene(current());
       return nav('train');
-    }
+    case 'ruleAdd':
+      if ($('#ruleChoice').value) scene.rules.push($('#ruleChoice').value);
+      return practice();
+    case 'ruleClear':
+      scene.rules = [];
+      return practice();
+    case 'ruleRm':
+      scene.rules.splice(+x.idx, 1);
+      return practice();
+    case 'awards':
+      return awards();
     case 'addHand':
     case 'addDeck':
       scene[act === 'addHand' ? 'hand' : 'deck'].push($('#trainCard').value);
@@ -958,9 +1074,7 @@ async function action(act, x) {
       delete scene.key;
       return practice();
     case 'restoreDeck':
-      scene.deck = D.official
-        .filter((c) => c.enabled && isImpl(c))
-        .flatMap((c) => Array(D.pools[c.id][scene.role][0]).fill(c.id));
+      scene.deck = starters(scene.role);
       return practice();
     case 'rmCard':
       scene[x.pile].splice(+x.idx, 1);
