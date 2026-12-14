@@ -1,5 +1,1587 @@
 [
   {
+    "id": "enemy_008",
+    "name": "迟援",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "开局标出一格。第 3 个敌方回合结束时，若该格仍为空，就在那里增加一卒。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "红圈数字表示援兵还有几个敌方回合到达。到达时若格子被占，本战取消这次增援。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_008",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "feedback": "增兵的牌可以增加权重/加得狠一点。1个卒干不了什么，你多提几个加兵力的负面牌。",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "original": {
+      "name": "迟援",
+      "effect": "第 3 个敌方回合结束后，标记点到一卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前取将。落点被占则本战援军取消。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_013",
+    "name": "中路拒马",
+    "cost": null,
+    "role": "马",
+    "type": "阵势",
+    "effect": "开战在中线放一根中立木桩，存续两轮。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：绕行，或利用木桩隔子攻击。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已否决",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_013",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "feedback": "感觉和狭道重了，删去",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "original": {
+      "name": "中路拒马",
+      "effect": "开战在中线放一根中立木桩，存续两轮。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：绕行，或利用木桩隔子攻击。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "name": "抢渡",
+    "effect": "开局时所有敌卒都站在敌方河岸，尚未过河。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "包括急行卒和开局新增的卒。优先保留原列，冲突时移到河岸最近空位。和「骑兵增援」同时生效时，要等卒真正过河才会增援。",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "c_5a80711959d6",
+    "key": "c_cd74b9136c93",
+    "batch": "手动录入 · 1214-2331",
+    "source": "我",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "已入库",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "original": {
+      "name": "过河？",
+      "effect": "所有卒初始已过河",
+      "role": "通用",
+      "side": "敌策",
+      "type": "待定",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加卒在战斗时的参与感，与增加卒个数的卡可以联动，但要注意增加卒之后多出来的卒落在哪，避免出bug——要不还是算了，改成初始站在河边",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "骑兵增援",
+    "effect": "每枚卒首次过河时，敌方最上排增加一匹 2 命马。开局已过河的卒也各触发一次。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "",
+    "consume": false,
+    "enabled": true,
+    "detail": "普通卒、急行卒都计入。最上排没有空位时暂缓，之后每次敌方行动结束时补位。每枚卒只触发一次。",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "c_bb4f35688666",
+    "key": "c_6b7a1970d679",
+    "batch": "手动录入 · 1214-2346",
+    "source": "我",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "已入库",
+    "original": {
+      "name": "骑兵增援",
+      "effect": "每有一卒过河，棋盘的最上部增加一匹2命马",
+      "role": "通用",
+      "side": "玩家",
+      "type": "待定",
+      "cost": null,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加卒的存在感",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_041",
+    "name": "余震",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "每战首次攻击姿态炮击后，当回合不能转进。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：先挪到能安全收手的位置。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_041",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_040",
+    "name": "换防",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "每回合第二次切换姿态额外花 1 气。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：提前决定落脚姿态，转进仍不重置免费步。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_040",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_039",
+    "name": "短桩",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "普通架炮的木桩由三回合缩短至两回合。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：晚一轮再架，或改借敌卒。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_039",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "短桩",
+      "effect": "普通架炮的木桩由三回合缩短至两回合。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：晚一轮再架，或改借敌卒。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_038",
+    "name": "重轴",
+    "cost": null,
+    "role": "炮车",
+    "type": "限制",
+    "effect": "每战前2回合，行军免费步最远一格。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：先校准纵线，第 3 回合恢复正常行军距离。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_038",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "重轴",
+      "effect": "每战第一回合，行军免费步最远一格。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先校准纵线，第二回合恢复。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_035",
+    "name": "狭道",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "开局在马正上方一格放置木桩，挡住向前的马腿。首轮结束时撤去。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "可以向侧面跳。若正上方已有棋子或超出棋盘，不重复放置，也不改放到其他方向。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_035",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "feedback": "改成在马正上方放木桩，使得第一回合没法往前跳，只能往侧面跳，“卡一下”",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "original": {
+      "name": "狭道",
+      "effect": "首轮在一个合法马腿格放木桩，回合末撤去。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：换一侧起跳，至少保留两个落点。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_033",
+    "name": "疲倦",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "每回合前两次主动位移照常抽牌，从第 3 次起，位移不再附带抽牌。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_033",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "original": {
+      "name": "勒马",
+      "effect": "每回合第二次主动位移后，不能再主动位移。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先规划终点，连袭仍吃两次加成。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "feedback": "可以把名字改成疲倦之类的"
+  },
+  {
+    "id": "enemy_032",
+    "name": "远袭",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "每回合从第 3 次主动位移完成起，本回合造成的伤害减 1，最低为 0。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "再移动不叠加，下一回合清零。先移动再攻击的回马枪按移动后的次数结算。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_032",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "original": {
+      "name": "缓蹄",
+      "effect": "进击击杀后仍进格，但该次不计入连袭加伤。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：用其他移动叠伤，或先打连袭。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_031",
+    "name": "惜力",
+    "cost": null,
+    "role": "马",
+    "type": "限制",
+    "effect": "每战最多三次额外主动位移，免费马步不计。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：保留一次给进击收尾，计数按动作。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_031",
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "original": {
+      "name": "惜力",
+      "effect": "每战最多三次额外主动位移，免费马步不计。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：保留一次给进击收尾，计数按动作。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_030",
+    "name": "破旗",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战第一次受到实际伤害后，生命上限降低 1，最低为 1。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "应对思路：提前用固守。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_030",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "original": {
+      "name": "破旗",
+      "effect": "每战第一次受到实际伤害后，本战治疗上限降低 1，最低为 1。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前用固守。额度恢复时不额外回血。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_029",
+    "name": "折缰",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战马行和车行合计最多成功使用两次。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：保留最后一次给九宫，帅步照常。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_029",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "original": {
+      "name": "折缰",
+      "effect": "每战马行和车行合计最多成功使用两次。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：保留最后一次给九宫，帅步照常。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_026",
+    "name": "孤旗",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战第一次使用续命后，下回合少回 1 气。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：在威胁较小的回合治疗。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_026",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_025",
+    "name": "重甲",
+    "cost": null,
+    "role": "将",
+    "type": "限制",
+    "effect": "每战前三回合，主动位移合计每回合限2次。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_025",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "original": {
+      "name": "重甲",
+      "effect": "每战前两回合，帅步与其他主动位移合计每回合限一次。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：选好落点再出手，第三轮恢复连走。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_024",
+    "name": "拖泥",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每回合第三张移动牌额外花 1 气。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "只加价第三张，第四张恢复原价。免费步和攻击附带的位移不计入移动牌张数。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_024",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "拖泥",
+      "effect": "每回合第二张有费用的移动牌额外花 1 气。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先用免费步，或分回合推进。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_023",
+    "name": "气短",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每逢第 3、6、9…回合少回 1 气，提前一回合提示。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "应对思路：把高费动作留给前两轮。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_023",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "气短",
+      "effect": "每战第 2 回合少回 1 气，提前一回合显示。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：把高费动作留给首轮或第 3 轮。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_022",
+    "name": "留一手",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每回合结束最多保留四张普通手牌，其余自选弃置。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：提前使用延续牌，保留下一步的组合。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_022",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "留一手",
+      "effect": "每回合结束最多保留三张普通手牌，其余自选弃置。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前使用延续牌，保留下一步的组合。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_021",
+    "name": "行囊",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每战洗牌堆底放一张「杂物」，抽到后可 0 气移除，不补抽。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：短战能赶在抽到它之前结束。“行囊”牌可以反复选择，导致牌堆冗杂。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_021",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "重囊",
+      "effect": "每战洗牌堆底放一张「行囊」，抽到后可 0 气移除，不补抽。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：短战能赶在抽到它之前结束。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 3
+  },
+  {
+    "id": "enemy_020",
+    "name": "断简",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "专属牌和负面牌可选数量-1，最低1",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "在演武场点「模拟战后选牌」，两组候选各减少一张，最低保留一张。可跳过，或同时选一张专属牌和一条敌策。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_020",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "断简",
+      "effect": "下次三张专属牌照常亮出，随机封住一张。选完或跳过即解除。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：仍有两张可选。仅剩决战时不出现。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/static/app.js · awards · 浏览器验证两组各 2 选 1、只选一组拦截、成对加入及跳过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_019",
+    "name": "缺页",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每战开局从自己的牌组中自选一张牌暂时封存，战后归还。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "在试演设置中自选一张牌。若手牌和牌堆中有同名牌，优先封存手牌中的一张，原始预设不变。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_019",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "缺页",
+      "effect": "每战开局自选一张非核心牌暂时封存，战后归还。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：也能精简牌组，观察是否反成奖励。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_018",
+    "name": "缓报",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "每战首张抽到的非移动牌可看，下一回合才可用。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "按实际抽到的那张牌计算。同名牌仍可使用，起手直接配好的牌不计入。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_018",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "缓报",
+      "effect": "每战首张抽到的非移动牌可看，下一回合才可用。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：只在有额外起手资源时提供。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_017",
+    "name": "窄袖",
+    "cost": null,
+    "role": "通用",
+    "type": "手牌",
+    "effect": "手牌上限由 6 变为 5，超出时自己弃。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：先打低费牌，腾出手位。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_017",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_012",
+    "name": "坚城",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "敌将生命加 5",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "可以用于在后期增加过关难度，比如固定在第三关刷出三张一样的“坚城”，实际效果就是在第三关之后敌将生命上限增加",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_012",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "坚城",
+      "effect": "敌将生命加 1，每局最多一次。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：保留爆发牌，在同回合完成击杀。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 5
+  },
+  {
+    "id": "enemy_011",
+    "name": "护驾",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "所有士和象初始生命加 1。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：绕士取将，或用单次重击。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_011",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "护驾",
+      "effect": "一名士初始生命加 1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：绕士取将，或用单次重击。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_010",
+    "name": "催阵",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "敌方棋子的初始移动倒计时和后续移动间隔各减 1，最低为 1。",
+    "side": "敌策",
+    "risk": "重",
+    "consume": false,
+    "detail": "",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_010",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "催阵",
+      "effect": "指定一卒初始移动倒计时减 1，最低为 1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：预览提前亮起的落点，不提前结算攻击。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_007",
+    "name": "巡边车",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "加一辆边车，首轮不得直指玩家。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：借现有棋子遮线，从侧面切入。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_007",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "original": {
+      "name": "巡边车",
+      "effect": "加一辆边车，首轮不得直指玩家。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：借现有棋子遮线，从侧面切入。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_006",
+    "name": "隔岸炮",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "加一门后排炮，与一枚卒对齐。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：拆卒或另塞一子，破坏炮线。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_006",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+  },
+  {
+    "id": "enemy_005",
+    "name": "骑兵",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "在敌阵侧翼加两匹两命马。",
+    "side": "敌策",
+    "risk": "中",
+    "consume": false,
+    "detail": "应对思路：观察马腿，逼它被自家卒挡住。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_005",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "侧骑",
+      "effect": "在敌阵侧翼加一匹两命马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：观察马腿，逼它被自家卒挡住。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_004",
+    "name": "象兵",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "在敌方半场的合法象位加一象。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：堵象眼，或趁它不能过河时换线。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_004",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "feedback": "同样是效果可以，名字奇怪，什么叫“伏”象？就叫象兵，或者之类的，至少名字要通顺",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "original": {
+      "name": "伏象",
+      "effect": "在敌方半场的合法象位加一象。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：堵象眼，或趁它不能过河时换线。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_003",
+    "name": "守卫",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "在九宫合法空位加一士，最多双士。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：从另一翼抢入，避免久留宫心。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_003",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "feedback": "效果可以，名字有点不知所云，可以换成“守卫”，或者类似“有死士回来守护将”的意思",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "original": {
+      "name": "入宫",
+      "effect": "在九宫合法空位加一士，最多双士。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：从另一翼抢入，避免久留宫心。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "enemy_001",
+    "name": "增援",
+    "cost": null,
+    "role": "通用",
+    "type": "增兵",
+    "effect": "敌方河岸外侧增加二卒。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "应对思路：绕过它，或借它作炮架。",
+    "source": "AI",
+    "note": "",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_001",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "添卒",
+      "effect": "敌方河岸外侧增加一卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：绕过它，或借它作炮架。",
+      "note": ""
+    },
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
     "id": "enemy_009",
     "name": "抢渡",
     "cost": null,

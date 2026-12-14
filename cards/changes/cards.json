@@ -1,16 +1,88 @@
 [
   {
+    "name": "护驾",
+    "effect": "所有士和象初始生命加 3。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：绕士取将，或用单次重击。",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_011",
+    "implemented": false,
+    "source": "我",
+    "batch": "正式库调整",
+    "proof": "",
+    "base": {
+      "name": "护驾",
+      "effect": "所有士和象初始生命加 1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：绕士取将，或用单次重击。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_011",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_7bed1a0fe173",
+    "status": "待审查"
+  },
+  {
     "id": "guard",
     "name": "固守",
     "cost": 1,
     "role": "将",
     "type": "辅助",
-    "effect": "下个玩家回合开始前无法移动，抵御一次受击；消耗",
+    "effect": "下个玩家回合开始前无法移动，抵御3次受击；消耗",
     "side": "玩家",
     "consume": true,
     "enabled": true,
     "implemented": false,
-    "detail": "下个玩家回合开始前抵挡1次实际受击，不掉命、不转移。未触发也到期失效；重复使用只刷新1次。",
+    "detail": "下个玩家回合开始前抵挡3次实际受击，不掉命、不转移。未触发也到期失效；重复使用只刷新1次。",
     "note": "",
     "source": "我",
     "batch": "正式库调整",
@@ -59,7 +131,7 @@
       ]
     },
     "key": "c_29c69b3f4dae",
-    "status": "待审查",
+    "status": "待实现",
     "proof": "",
     "risk": "",
     "params": {},
