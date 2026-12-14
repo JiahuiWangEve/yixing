@@ -19,7 +19,12 @@ func _open_editor():
     editor.state.hand = spec.hand
     editor.state.deck = spec.deck
     editor.state.player = Vector2i(4, 6)
-    if spec.rules.is_empty():
+    if spec.stationary_guard and "guard" in spec.hand and spec.rules.is_empty():
+        # Three simultaneous threats let the reviewer verify all three charges in one turn.
+        editor.state.enemies.append(editor.make_piece(8, Vector2i(4, 5), 2))
+        editor.state.enemies.append(editor.make_piece(8, Vector2i(3, 6), 3))
+        editor.state.enemies.append(editor.make_piece(8, Vector2i(5, 6), 4))
+    elif spec.rules.is_empty():
         editor.state.enemies.append(editor.make_piece(8, Vector2i(4, 5), 2))
         editor.state.enemies.append(editor.make_piece(8, Vector2i(3, 5), 3))
     else:

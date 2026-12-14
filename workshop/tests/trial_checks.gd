@@ -42,7 +42,7 @@ func start(ids, hand = [], deck = [], role = "king", enemies = []):
 	verify(t.play(), "start %s" % str(ids))
 
 func army():
-	start([1,3,4,5,6,7,10,11,12,12,13,BANK], [], [], "horse", [[8,2,3],[8,6,3]])
+	start([1,3,4,5,6,7,10,11,12,12,BANK], [], [], "horse", [[8,2,3],[8,6,3]])
 	verify(count("p")==4 and g.enemies.all(func(e): return e.kind!="p" or e.pos.y==4), "all on bank")
 	var used = [g.player]
 	for e in g.enemies:
@@ -52,20 +52,38 @@ func army():
 	verify(count("h")==2 and first("h").hp==2, "cavalry")
 	verify(first("c").pos.x in [0,2,6,8] and not g.R.attacks(first("r"),g.player,g.enemies), "aligned cannon and safe rook")
 	verify(first("g").hp==13 and first("g").max_hp==13 and first("p").cd==1 and first("p").period==1, "fortress and timer")
-	verify(first("stake").pos.x==4 and first("stake").ttl==2, "central stake")
 	start([3],[],[],"king",[[1,3,0],[1,5,0]])
 	verify(count("a")==2,"only two guards")
-	start([8])
-	var cell = g.trial.state.arrival
-	g.end_turn();g.end_turn()
-	verify(count("p")==0, "delayed")
+	g.trial.settings.escort_bonus = 3
+	start([11,46],[],[],"king",[[1,3,0],[2,2,0]])
+	verify(count("a")==2 and count("e")==2,"palace fills only missing units")
+	verify(g.enemies.all(func(e): return e.kind=="g" or (e.max_hp==e.hp and e.hp==(4 if e.kind=="a" else 6))),"escort +3 current and max")
+	g.trial.settings.escort_bonus = 1
+	start([43,1,AID,BANK],[],[],"king",[[8,2,3],[8,6,3]])
+	verify(count("q")==3 and count("p")==4 and count("h")==0,"rush on bank")
+	verify(g.enemies.all(func(e):return e.kind!="q" or (e.pos.y==4 and e.period==1)), "rush cadence")
+	start([44],[],[],"king",[[8,2,3],[8,6,3]])
+	verify(count("c")==2 and count("p")==4,"double cannon pairs")
+	for e in g.enemies:
+		if e.kind=="c": verify(g.R.occupied(Vector2i(e.pos.x,3),g.enemies)>=0,"matching screen")
+	start([45,5,7])
+	verify(count("r")==2 and count("h")==4,"reinforcements stack")
+	var occupied = [HERE]
+	for e in g.enemies:
+		verify(e.pos not in occupied and g.R.inside(e.pos), "flank placement")
+		occupied.append(e.pos)
+		if e.kind=="r": verify(not g.R.attacks(e,HERE,g.enemies),"safe edge")
+	start([47])
 	g.end_turn()
-	verify(count("p")==1 and first("p").pos==cell, "arrival")
-	start([8])
-	g.add_enemy("stake",g.trial.state.arrival,0)
-	g.enemies.back().permanent = true
-	for i in 4: g.end_turn()
-	verify(count("p")==0, "arrival cancelled")
+	verify(count("h")==1 and count("q")==1,"wave one")
+	g.end_turn()
+	verify(count("h")==1 and count("q")==1,"no wave two")
+	g.end_turn()
+	verify(count("h")==2 and count("q")==2,"wave three")
+	g.clear_effects();g.input_lock=0;g.navigation_lock=0
+	verify(g.undo_action() and count("h")==1 and count("q")==1,"undo wave")
+	g.end_turn()
+	verify(count("h")==2 and count("q")==2,"replay wave")
 	start([AID],[],[],"king",[[8,1,5],[9,7,5]])
 	verify(count("h")==2, "both spawn on start")
 	g.end_turn()
@@ -74,7 +92,15 @@ func army():
 	g.end_turn()
 	verify(first("p").pos.y==5 and count("h")==1,"actual crossing")
 	g.end_turn()
-	verify(first("p").period==2 and first("p").cd==2,"two moves only")
+	verify(first("p").period==1 and first("p").cd==1,"third move still fast")
+	g.end_turn()
+	verify(first("p").period==2 and first("p").cd==2 and first("p").ws_steps==3,"third move restores cadence")
+	start([10,15],[],[],"king",[[8,0,2],[9,8,2]])
+	first("p").stun = 1
+	g.end_turn()
+	verify(first("p").ws_steps==0 and first("q").ws_steps==1,"stun does not spend quota")
+	for i in 3: g.end_turn()
+	verify(first("p").period==1 and first("q").period==1,"floor with haste")
 	start([AID],[],[],"king",[[8,0,5],[8,0,0],[8,1,0],[8,2,0],[8,3,0],[8,5,0],[8,6,0],[8,7,0],[8,8,0]])
 	verify(count("h")==0 and g.trial.state.waiting==1,"full back rank")
 	g.enemies.pop_back()
@@ -158,6 +184,17 @@ func guard_variant():
 	verify(g.card_legal("sword",Vector2i(4,5)), "guard permits normal attacks")
 	g.end_turn()
 	verify(g.lives==5 and g.basic_legal(Vector2i(3,6)) and "guard" not in g.discard, "guard absorbs and expires")
+	start([],["guard","guard","straight"],[],"king",[[8,4,5],[8,3,6],[8,5,6]])
+	g.play_card(0,HERE)
+	verify(g.shield_charges==3, "three blocks ready")
+	g.play_card(0,HERE)
+	verify(g.shield_charges==3 and not g.basic_legal(Vector2i(4,7)), "replay refreshes not stacks")
+	g.end_turn()
+	verify(g.lives==5 and g.player==HERE and g.shield_charges==0 and g.basic_legal(Vector2i(4,7)),"three attacks absorbed and expires")
+	start([],["guard"],[],"king",[[8,4,5],[8,3,6],[8,5,6],[6,4,9]])
+	g.play_card(0,HERE)
+	g.end_turn()
+	verify(g.lives==4,"fourth hit penetrates")
 	g.trial.settings.stationary_guard = false
 
 func horse():

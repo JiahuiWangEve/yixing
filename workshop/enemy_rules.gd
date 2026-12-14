@@ -32,7 +32,8 @@ func check(preset: Dictionary) -> String:
 		if has(35) and preset.player.y == 5 and R.occupied(preset.player + Vector2i.UP, preset.enemies) < 0: available -= 1
 		for e in preset.enemies:
 			if e.kind in PAWNS or e.pos.y == 4: available -= 1
-		if available < (2 if has(1) else 0): return "河岸空位不足，请减少棋子。"
+		var required = 2 * int(has(1)) + 3 * int(has(43)) + 2 * int(has(44))
+		if available < required: return "河岸空位不足，请减少棋子。"
 	return ""
 
 func seal(preset: Dictionary):
@@ -85,6 +86,52 @@ func bank():
 		e.original_spawn = cell
 		e.visual = g.cell_pos(cell)
 
+const PALACE = [Vector2i(3,0), Vector2i(5,0), Vector2i(4,1), Vector2i(3,2), Vector2i(5,2)]
+const ELEPHANT = [Vector2i(2,0), Vector2i(6,0), Vector2i(4,2), Vector2i(0,2), Vector2i(8,2), Vector2i(2,4), Vector2i(6,4)]
+
+func flank_horses():
+	for x in [1, 7]:
+		var cells = []
+		for file in [x, x - 1, x + 1]:
+			for y in [1,0,2]: cells.append(Vector2i(file,y))
+		spawn("h", cells)
+
+func flank_rook():
+	var cells = []
+	for y in 4:
+		for x in [0, 8]:
+			var p = Vector2i(x, y)
+			if vacant(p) and p.x != g.player.x and p.y != g.player.y: cells.append(p)
+	spawn("r", cells)
+
+func paired_cannons():
+	# Reserve a whole file per pair. Never create an unpaired fallback cannon.
+	var used = []
+	var rank = 4 if RIVER in settings.rules else 3
+	for left in [true, false]:
+		for i in [0,2,1,3,4,6,5,7,8]:
+			var x = i if left else 8-i
+			var screen = Vector2i(x,rank)
+			if x in used or not vacant(screen): continue
+			var back = first_free([Vector2i(x,0),Vector2i(x,1),Vector2i(x,2)])
+			if back == NONE: continue
+			spawn("p",[screen],2)
+			spawn("c",[back])
+			used.append(x)
+			break
+
+func reserve_wave():
+	if g.turn in [1,3]: state.reserve.append_array(["h","q"])
+	for kind in state.reserve.duplicate():
+		var cells = []
+		var rows = [0,1,2] if kind == "h" else [3,2,1]
+		for y in rows:
+			for x in [2,6,0,8,4,1,7,3,5]: cells.append(Vector2i(x,y))
+		var e = spawn(kind, cells, 3 if kind == "h" else 1)
+		if not e.is_empty():
+			state.reserve.erase(kind)
+			speed(e)
+
 func initial_pieces():
 	if has(35): post(g.player + Vector2i.UP, 1)
 	if has(1):
@@ -92,31 +139,31 @@ func initial_pieces():
 			var cells = []
 			for i in 9: cells.append(Vector2i(i if x == 0 else 8-i, 4))
 			spawn("p", cells, 2)
+	if has(43):
+		var cells = []
+		for x in [0,4,8,2,6,1,7,3,5]: cells.append(Vector2i(x,4))
+		for i in 3: spawn("q", cells, 1)
+	if has(44): paired_cannons()
 	if RIVER in settings.rules: bank()
-	if has(13): post(first_free([Vector2i(4,4), Vector2i(4,5), Vector2i(4,3)]), 2)
 	if has(3) and g.enemies.filter(func(e): return e.kind == "a").size() < 2:
-		spawn("a", [Vector2i(3,0), Vector2i(5,0), Vector2i(4,1), Vector2i(3,2), Vector2i(5,2)])
-	if has(4):
-		spawn("e", [Vector2i(2,0), Vector2i(6,0), Vector2i(4,2), Vector2i(0,2), Vector2i(8,2), Vector2i(2,4), Vector2i(6,4)])
-	if has(5):
-		for x in [1, 7]: spawn("h", [Vector2i(x,1), Vector2i(x,0), Vector2i(x,2)])
+		spawn("a", PALACE)
+	if has(4): spawn("e", ELEPHANT)
+	if has(46):
+		var advisors = g.enemies.filter(func(e): return e.kind == "a" and e.pos.x in [3,4,5] and e.pos.y <= 2).size()
+		var elephants = g.enemies.filter(func(e): return e.kind == "e" and e.pos.y <= 4).size()
+		for i in maxi(0, 2-advisors): spawn("a", PALACE)
+		for i in maxi(0, 2-elephants): spawn("e", ELEPHANT)
+	if has(5): flank_horses()
 	if has(6):
 		var cells = []
 		for e in g.enemies:
 			if e.kind in PAWNS:
 				for y in mini(3, e.pos.y): cells.append(Vector2i(e.pos.x,y))
 		spawn("c", cells)
-	if has(7):
-		var cells = []
-		for y in 4:
-			for x in [0, 8]:
-				var p = Vector2i(x, y)
-				if vacant(p) and p.x != g.player.x and p.y != g.player.y: cells.append(p)
-		spawn("r", cells)
-	if has(8):
-		var cells = []
-		for x in [4,2,6,0,8,3,5,1,7]: cells.append(Vector2i(x,3))
-		state.arrival = first_free(cells)
+	if has(7): flank_rook()
+	if has(45):
+		flank_rook()
+		flank_horses()
 
 func speed(e: Dictionary):
 	if e.kind in ["stake", "decoy"]: return
@@ -144,7 +191,7 @@ func cavalry():
 		state.waiting -= 1
 
 func begin():
-	g.encounter_state.workshop = {"rules": settings.rules.duplicate(), "waiting": 0, "arrival": NONE,
+	g.encounter_state.workshop = {"rules": settings.rules.duplicate(), "waiting": 0, "reserve": [],
 		"moves": 0, "extra": 0, "rides": 0, "changes": 0, "frozen": -1, "thaw": 0,
 		"ending": false, "life_turn": -1, "shot": -1, "hurt": false}
 	if settings.rules.is_empty(): return
@@ -152,7 +199,7 @@ func begin():
 	for e in g.enemies:
 		var bonus = 0
 		if e.kind == "g": bonus = 5 * settings.rules.count("enemy_012")
-		if has(11) and e.kind in ["a", "e"]: bonus = 1
+		if has(11) and e.kind in ["a", "e"]: bonus = int(settings.escort_bonus)
 		e.hp += bonus
 		e.max_hp += bonus
 		speed(e)
@@ -167,13 +214,10 @@ func arrivals():
 		for e in g.enemies:
 			if e.has("ws_steps") and e.get("ws_last", e.pos) != e.pos:
 				e.ws_steps += 1
-				if e.ws_steps == 2:
+				if e.ws_steps == 3:
 					e.period = e.ws_period
 					e.cd = e.period
-	if has(8) and g.turn == 3:
-		var e = spawn("p", [state.arrival], 2)
-		if not e.is_empty(): speed(e)
-		state.arrival = NONE
+	if has(47): reserve_wave()
 	cavalry()
 
 func hit():
@@ -278,17 +322,13 @@ func next_turn() -> int:
 	state.moves = 0
 	return int(has(23) and g.turn % 3 == 0) + int(state.life_turn + 1 == g.turn)
 
-func draw_mark():
-	if has(8) and state.get("arrival", NONE) != NONE:
-		var p = g.cell_pos(state.arrival)
-		g.draw_arc(p, g.CELL * 0.34, 0, TAU, 28, g.RED, 2)
-		g.text_at(p + Vector2(-5, 6), str(4 - g.turn), 17, g.RED)
-
 func title():
 	if settings.rules.is_empty() and not settings.stationary_guard: return
 	var parts = ["弈行 · 工坊"]
 	if g.screen == "game" and not state.is_empty():
-		if immobile(): parts.append("固守 · 本回合不能主动移动")
+		if immobile(): parts.append("固守 · 余%d次 · 不能主动移动" % g.shield_charges)
+		if has(47) and g.turn <= 3: parts.append("第%d轮末增援" % (1 if g.turn == 1 else 3))
+		if has(11): parts.append("士象生命 +%d" % int(settings.escort_bonus))
 		if has(23) and g.turn % 3 == 2: parts.append("下回合少回 1 气")
 		if has(18) and frozen(g.hand_ids.find(state.frozen)): parts.append("缓报 · 第 %d 张下回合可用" % (g.hand_ids.find(state.frozen)+1))
 		if state.ending: parts.append("留一手 · 弃至 4 张")

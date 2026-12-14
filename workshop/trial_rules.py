@@ -14,11 +14,9 @@ RULES = {
         5,
         6,
         7,
-        8,
         10,
         11,
         12,
-        13,
         15,
         17,
         18,
@@ -44,12 +42,35 @@ RULES = {
 } | {RIVER, HORSES}
 
 
+# Only let a proposal run an explicitly matched prototype. It is never sampled
+# in ordinary enemy draws before review. No executable code comes from form data.
+PROTOTYPES = {
+    "enemy_011": "所有士和象初始生命加 3。",
+    "enemy_043": "开局在敌方河岸增派 3 枚急行卒，每轮都能移动。",
+    "enemy_044": "开局增加 2 门后排炮，各配 1 枚同列的卒作为炮架。",
+    "enemy_045": "开局增加 1 辆边车和 2 匹两命马。边车起手不与玩家同行或同列。",
+    "enemy_046": "开局将九宫内的士和敌方半场的象各补足到 2 枚。已有的棋子保留。",
+    "enemy_047": "第 1、3 个敌方回合结束时，各增援 1 匹两命马和 1 枚急行卒。",
+}
+RULES.update(PROTOTYPES)
+
+
+def prototype(c):
+    return (
+        c.get("side") == "敌策"
+        and c.get("enabled")
+        and c.get("status") in ("待审查", "待实现")
+        and c.get("id") in PROTOTYPES
+        and c.get("effect") == PROTOTYPES[c["id"]]
+    )
+
+
 def guard_variant(c):
     return (
         c.get("id") == "guard"
         and c.get("side") == "玩家"
         and c.get("consume") is True
-        and c.get("effect") == "下个玩家回合开始前无法移动，抵御一次受击；消耗"
+        and c.get("effect") == "下个玩家回合开始前无法移动，抵御3次受击；消耗"
     )
 
 
@@ -66,6 +87,8 @@ def validate(preset, cards, data):
             raise ValueError("敌策已停用或职业不符")
         if rules.count(cid) > c.get("cap", 1):
             raise ValueError("敌策超过叠加上限")
+    escort = choices.get("enemy_011", {})
+    data["escort_bonus"] = 3 if escort.get("effect") == PROTOTYPES["enemy_011"] else 1
     data["rules"] = rules
     data["titles"] = [choices[c]["name"] for c in rules]
     data["fixed_role"] = any(choices[c]["role"] != "通用" for c in rules)
@@ -94,10 +117,22 @@ def install(temp: Path, stationary_guard=False):
 
     if stationary_guard:
         adapt(
+            "main.gd",
+            [
+                ("抵挡下次受击，至下个玩家回合开始；消耗", "本回合不能主动移动，抵挡3次受击；消耗"),
+                (
+                    "下个玩家回合开始前抵挡1次实际受击",
+                    "下个玩家回合开始前不能主动移动，抵挡3次实际受击",
+                ),
+                ("重复使用只刷新1次。", "重复使用刷新至3次，不叠加。"),
+            ],
+        )
+        adapt(
             "card_description.gd",
             [
-                ("抵挡下次受击1次", "无法移动，抵挡1次受击"),
-                ("抵挡下次受击，不掉命", "本回合不能主动移动。抵挡下次受击，不掉命"),
+                ("抵挡下次受击1次", "不可移动，抵挡3次受击"),
+                ("抵挡下次受击，不掉命", "本回合不能主动移动。抵挡3次受击，不掉命"),
+                ("重复使用只刷新1次。", "重复使用刷新至3次，不叠加。"),
             ],
         )
     adapt(
@@ -199,7 +234,14 @@ def install(temp: Path, stationary_guard=False):
                 '- hand.count("fatigue"))\n\tbasic_used',
                 '- hand.count("fatigue") - trial.next_turn())\n\tbasic_used',
             ),
-            ("var attack_index = selected", "trial.draw_mark()\n\tvar attack_index = selected"),
+            (
+                "shield_charges = 1\n",
+                "shield_charges = 3 if trial.settings.stationary_guard else 1\n",
+            ),
+            (
+                "shield_charges = 0;blocked_attackers.append(e)",
+                "shield_charges -= 1;blocked_attackers.append(e)",
+            ),
             ("func _process(delta):", "func _process(delta):\n\ttrial.title()"),
         ],
     )

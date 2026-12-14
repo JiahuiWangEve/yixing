@@ -52,9 +52,7 @@ def app_for(root, open_browser=False):
             token=token,
             training=training.info(root),
             previewKeys=[
-                c["key"]
-                for c in data["changes"]
-                if trial_rules.guard_variant(c) and c["status"] in ("待审查", "待实现")
+                c["key"] for group in ACTIVE for c in data[group] if trial_rules.prototype(c)
             ],
             folder=str(root),
         )
@@ -129,19 +127,25 @@ def app_for(root, open_browser=False):
                     c
                     for group in ACTIVE
                     for c in data[group]
-                    if c["status"] == "待验收" and c["side"] == "敌策"
+                    if c["status"] == "待验收" and c["side"] == "敌策" and not c.get("base")
                 )
                 if req.get("key"):
                     _, override = lookup(data, req["key"])
-                    if (
-                        trial_rules.guard_variant(override)
-                        and override.get("base")
-                        and override["status"] in ("待审查", "待实现")
-                    ):
+                    if trial_rules.prototype(override):
                         # Only the trial can exercise the pending design. No catalog status change.
                         override = dict(override, implemented=True)
                     expect(
-                        override["implemented"] and override["side"] == "玩家",
+                        override["implemented"]
+                        and (
+                            override["side"] == "玩家"
+                            or (
+                                override["id"] in req["preset"].get("rules", [])
+                                and (
+                                    trial_rules.prototype(override)
+                                    or override["status"] == "待验收"
+                                )
+                            )
+                        ),
                         "此牌尚无可试玩的实现",
                     )
                     items.append(override)

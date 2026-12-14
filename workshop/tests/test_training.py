@@ -12,6 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "workshop"))
 import training
+import trial_rules
 
 
 class TrainingTests(unittest.TestCase):
@@ -60,6 +61,8 @@ class TrainingTests(unittest.TestCase):
             enemy("enemy_038", "炮车"),
             enemy("enemy_012", enabled=False),
             enemy("enemy_009"),
+            enemy("enemy_008"),
+            enemy("enemy_013"),
         ]
         for bad in [
             dict(rules=["enemy_019"]),
@@ -68,6 +71,8 @@ class TrainingTests(unittest.TestCase):
             dict(rules=["enemy_038"]),
             dict(rules=["enemy_012"]),
             dict(rules=["enemy_009"]),
+            dict(rules=["enemy_008"]),
+            dict(rules=["enemy_013"]),
             dict(rules=["sword"]),
             dict(hand=["enemy_019"]),
             dict(rules="enemy_021"),
@@ -80,6 +85,47 @@ class TrainingTests(unittest.TestCase):
         self.assertTrue(data["fixed_role"])
         self.assertEqual(data["seal"], "sword")
         self.assertEqual(data["rules"], rules)
+
+    def test_approval_is_separate_from_trial(self):
+        old = dict(
+            id="enemy_011",
+            role="通用",
+            side="敌策",
+            implemented=True,
+            name="护驾",
+            effect="所有士和象初始生命加 1。",
+        )
+        proposal = dict(
+            old,
+            implemented=False,
+            status="待审查",
+            enabled=True,
+            effect=trial_rules.PROTOTYPES["enemy_011"],
+        )
+        spec = dict(self.spec, rules=["enemy_011"])
+        self.assertTrue(trial_rules.prototype(proposal))
+        self.assertFalse(trial_rules.prototype(dict(proposal, effect="完全不同的效果")))
+        self.assertFalse(trial_rules.prototype(dict(proposal, status="已否决")))
+        for cards, bonus in [([old, proposal], 1), ([old, dict(proposal, implemented=True)], 3)]:
+            data, _ = training._validate(spec, self.cards + cards)
+            self.assertEqual(data["escort_bonus"], bonus)
+        guard = dict(
+            id="guard",
+            cost=1,
+            implemented=True,
+            side="玩家",
+            consume=True,
+            effect="下个玩家回合开始前无法移动，抵御3次受击；消耗",
+        )
+        spec = dict(self.spec, role="将", hand=["guard"])
+        data, costs = training._validate(spec, self.cards + [guard])
+        self.assertEqual(costs["guard"], 1)
+        self.assertTrue(data["stationary_guard"])
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            training._prepare(ROOT, folder, data, costs)
+            self.assertIn("抵挡3次受击", (folder / "card_description.gd").read_text("utf8"))
+            self.assertIn('"guard": ["固守", 1,', (folder / "main.gd").read_text("utf8"))
 
     def test_missing_engine(self):
         with patch.object(training, "_engine", return_value=None):

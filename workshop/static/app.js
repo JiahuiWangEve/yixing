@@ -462,7 +462,7 @@ function detail() {
   $('#detail').innerHTML =
     `<div class="flex">${pill(status(c))}<i class="grow"></i><small>${c.key ? (c.base ? '修改' : '新增') + ' · ' : ''}${e(c.source)} · ${e(c.side)}</small></div>
  <div class="card ${neg ? 'foe' : ''}"><div class="chess">${face}</div><span class="meta">${e(meta)}</span><h2>${e(title(c))}</h2><p>${e(c.effect || '未填写')}</p></div>
- <p class="hint">${e(c.batch)}　·　${c.implemented ? '已实现' : '待开发'}</p><p class="mono">${e(c.id)}</p>
+ <p class="hint">${e(c.batch)}　·　${c.implemented ? '已实现' : S.previewKeys?.includes(c.key) ? '可试用 · 尚未入库' : '待开发'}</p><p class="mono">${e(c.id)}</p>
  <div class="actions">${c.status === '待确认' ? button('answer', '回答问题', 'primary') : ''}${closed ? '' : button('edit', existing ? '查看提案' : !c.key ? '提出修改' : draft ? '继续填写' : '编辑', '', existing ? 'data-link="' + existing.key + '"' : '')}${button('copy', '复制新建')}${(isImpl(c) || isRule(c) || S.previewKeys?.includes(c.key)) && !closed ? button('try', '试用') : ''}</div>
  ${c.key && !closed && !draft ? '<div class="actions">' + decisions([c]) + '</div>' : ''}${draft ? button('delDraft', '删除草稿', 'danger') : ''}
  ${diff(c)}${line('设计说明', c.detail)}${line('效果参数', Object.keys(c.params || {}).length ? val(c.params) : '')}${line('备注', c.note)}${line('审查意见', c.feedback)}${line('实现记录', c.proof)}
@@ -839,17 +839,24 @@ function syncPanel() {
   };
 }
 const isRule = (c) => c.side === '敌策' && c.implemented && c.enabled && (!c.key || c.status === '待验收');
-const rulesFor = (role) =>
-  [...D.official, ...active()].filter((c) => isRule(c) && ['通用', role].includes(c.role));
+const trialOverride = () => active().find((c) => c.key === scene?.key);
+function rulesFor(role) {
+  const available = [...D.official, ...active().filter((c) => !c.base)].filter(
+    (c) => isRule(c) && ['通用', role].includes(c.role),
+  );
+  const variant = trialOverride();
+  if (variant?.side !== '敌策' || !['通用', role].includes(variant.role)) return available;
+  return [variant, ...available.filter((c) => c.id !== variant.id)];
+}
 const starters = (role) =>
   D.official.filter((c) => c.enabled && isImpl(c)).flatMap((c) => Array(D.pools[c.id][role][0]).fill(c.id));
 
 function trialScene(c) {
   const role = c.role === '通用' ? '将' : c.role;
   const s = { role, lives: role === '将' ? 5 : 3, energy: 3, hand: [c.id], deck: [], rules: [], key: c.key };
-  if (S.previewKeys?.includes(c.key)) s.hand = ['guard', 'straight', 'sword'];
-  if (!isRule(c)) return s;
-  delete s.key;
+  if (c.id === 'guard' && c.key) s.hand = ['guard', 'straight', 'sword', 'guard'];
+  if (c.side !== '敌策') return s;
+  if (!c.base && !S.previewKeys?.includes(c.key)) delete s.key;
   s.rules.push(c.id);
   const preset = {
     enemy_017: ['sword', 'sword', 'spear', 'horse', 'straight'],
@@ -911,7 +918,7 @@ function awards() {
   const good = draw(D.official.filter((c) => c.enabled && isImpl(c) && c.role === scene.role && eligible(c)));
   const bad = draw(
     rulesFor(scene.role).filter(
-      (c) => eligible(c) && scene.rules.filter((id) => id === c.id).length < (c.cap || 1),
+      (c) => isRule(c) && eligible(c) && scene.rules.filter((id) => id === c.id).length < (c.cap || 1),
     ),
   );
   function block(list, title, group) {
@@ -942,13 +949,17 @@ function awards() {
 function practice() {
   if (!scene) scene = { role: '将', lives: 5, energy: 3, hand: ['sword'], deck: ['spear'], rules: [] };
   const cards = [...D.official.filter(isImpl)];
-  const override = active().find((c) => c.key === scene.key);
-  if (override) cards.unshift(override);
+  let override = trialOverride();
+  if (override?.side === '敌策' && !scene.rules.includes(override.id)) {
+    delete scene.key;
+    override = undefined;
+  }
+  if (override?.side === '玩家') cards.unshift(override);
   const list = [...new Set(cards.map((c) => c.id))];
   const name = (i) => cards.find((c) => c.id === i)?.name || i;
   $('#body').innerHTML =
     `<div class="panel"><h2>试演设置</h2><div class="msg ${S.training.available ? '' : 'warn'}">${e(S.training.message)}</div>
- ${S.previewKeys?.includes(scene.key) ? '<p class="msg">临时试演「固守」调整 · 本回合无法主动移动，抵挡一次受击。提案状态与正式库不变。</p>' : override ? '<p class="msg">试用提案 · ' + e(override.name) + '。按游戏 ID 载入原有实现，使用提案基础费用。名称和描述仍为游戏原文。</p>' : ''}
+ ${override ? '<p class="msg">试用提案 · ' + e(override.name) + '　' + e(override.effect) + '　仅本场生效，正式库不变。</p>' : ''}
  <div class="fgrid"><label class="form">职业<select id="role">${options(roles, scene.role)}</select></label>
  <label class="form">生命<input type="number" min="1" max="999" id="hp" value="${scene.lives}"></label>
  <label class="form">气<input type="number" min="0" max="999" id="qi" value="${scene.energy}"></label></div>
@@ -1071,7 +1082,7 @@ async function action(act, x) {
     case 'wipe':
       scene.hand = [];
       scene.deck = [];
-      delete scene.key;
+      if (trialOverride()?.side !== '敌策') delete scene.key;
       return practice();
     case 'restoreDeck':
       scene.deck = starters(scene.role);
