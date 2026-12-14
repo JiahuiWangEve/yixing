@@ -81,8 +81,8 @@
     "side": "玩家",
     "consume": true,
     "enabled": true,
-    "implemented": false,
-    "detail": "下个玩家回合开始前抵挡3次实际受击，不掉命、不转移。未触发也到期失效；重复使用只刷新1次。",
+    "implemented": true,
+    "detail": "打出后至下个玩家回合开始前，不能主动移动，最多抵挡 3 次实际受击。抵挡时不掉命、不撤退，不抵消主动命耗。重复打出刷新到 3 次，不叠加。下回合开始时剩余次数清零。",
     "note": "",
     "source": "我",
     "batch": "正式库调整",
@@ -131,11 +131,27 @@
       ]
     },
     "key": "c_29c69b3f4dae",
-    "status": "待实现",
-    "proof": "",
+    "status": "待验收",
+    "proof": "工坊 053db02d · workshop/trial_rules.py、enemy_rules.gd。Godot 4.6.3 已验证三次抵挡、第四击受伤、重复刷新及下回合恢复移动。试用时可以直接结束回合，观察三卒齐攻。",
     "risk": "",
     "params": {},
     "first": 1,
-    "cap": 1
+    "cap": 1,
+    "original": {
+      "name": "固守",
+      "effect": "下个玩家回合开始前无法移动，抵御3次受击；消耗",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "risk": "",
+      "consume": true,
+      "enabled": true,
+      "detail": "下个玩家回合开始前抵挡3次实际受击，不掉命、不转移。未触发也到期失效；重复使用只刷新1次。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
   }
 ]

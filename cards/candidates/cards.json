@@ -1,5 +1,185 @@
 [
   {
+    "name": "急行营",
+    "effect": "开局在敌方河岸增派 3 枚急行卒，每轮都能移动。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "优先从左、中、右三路压上。配合「骑兵增援」，每漏掉一枚急行卒就可能多一匹马。",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_043",
+    "key": "c_de8837fa58ab",
+    "batch": "首城 · 增兵 02",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "status": "待审查"
+  },
+  {
+    "name": "双炮压阵",
+    "effect": "开局增加 2 门后排炮，各配 1 枚同列的卒作为炮架。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "两门炮分列两侧，各自带一个炮架。优先拆掉一侧的卒，留出安全的走位空间。",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_044",
+    "key": "c_5304adfe3ede",
+    "batch": "首城 · 增兵 02",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待审查"
+  },
+  {
+    "name": "车马夹击",
+    "effect": "开局增加 1 辆边车和 2 匹两命马。边车起手不与玩家同行或同列。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "边车封线，双马从侧翼切入。可以借已有的卒挡车，先解决靠近自己的马。",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_045",
+    "key": "c_71d177c6382c",
+    "batch": "首城 · 增兵 02",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待审查"
+  },
+  {
+    "name": "御林军",
+    "effect": "开局将九宫内的士和敌方半场的象各补足到 2 枚。已有的棋子保留。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "按当前阵容补齐，不重复添加已有的士和象。与「护驾」叠加时，补入的棋子也获得额外生命。",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_046",
+    "key": "c_f1831ef1c7b9",
+    "batch": "首城 · 增兵 02",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "status": "待审查"
+  },
+  {
+    "name": "后军",
+    "effect": "第 1、3 个敌方回合结束时，各增援 1 匹两命马和 1 枚急行卒。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "总共两波、四枚棋子。马由后排入场，急行卒由敌方半场入场。入场当轮不行动，位置不足时顺延到下一次敌方回合结束。",
+    "note": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_047",
+    "key": "c_faee92b526f9",
+    "batch": "首城 · 增兵 02",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待审查"
+  },
+  {
     "id": "enemy_015",
     "name": "冲锋",
     "cost": null,
@@ -13,8 +193,8 @@
     "source": "AI",
     "note": "",
     "enabled": true,
-    "implemented": false,
-    "status": "待实现",
+    "implemented": true,
+    "status": "待验收",
     "batch": "首城 · 敌策 01",
     "key": "enemy_015",
     "pool": {
@@ -44,7 +224,7 @@
       "detail": "应对思路：选一边突破，禁止与催阵叠到同一枚卒。",
       "note": ""
     },
-    "proof": "",
+    "proof": "工坊 053db02d · workshop/enemy_rules.gd。Godot 4.6.3 已验证每卒独立计数，定身不扣次数，第 3 次移动后恢复原间隔，与催阵叠加时最低为 1。",
     "params": {},
     "first": 1,
     "cap": 1
