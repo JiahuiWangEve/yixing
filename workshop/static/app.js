@@ -586,11 +586,6 @@ function editor(card, copy = false) {
         '已生成修改提案，请审查后通过',
         'desk',
       );
-    if (
-      mode === 'approve' &&
-      !confirm('确认通过当前设计？已实现的牌将进入正式库，新增或变更效果的牌将进入开发队列。')
-    )
-      return;
     const op = mode === 'approve' ? '保存并通过' : draft && mode !== 'draft' ? '提交草稿' : '保存';
     await edit({ op, row, key: c.key, pool, batch: b }, '已保存 · ' + op);
   }
