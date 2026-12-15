@@ -51,7 +51,7 @@ const pages = {
   review: ['备选库', '查看 AI 提出的新卡、正式牌调整及搁置的设计。'],
   official: ['正式库', '已通过的策划数据。调整先生成提案，游戏版本需另行整合。'],
   pool: ['牌池管理', '修改职业初始数量和奖励权重。保存后进入审查，权重为 0 表示不参加抽取。'],
-  changes: ['本次变更', '按批次审查所有未结项的设计，含新增与正式牌调整。'],
+  changes: ['本次变更', '按牌组、建议或批次审查。初始牌组里的卡与战斗牌共用同一份提案。'],
   train: ['演武场', '用本地 Godot 打开独立演武场，自由调整棋盘、敌人和牌序。'],
   archive: ['归档', '已入库与否决记录保留在这里，可复制为新设计。'],
   history: ['历史版本', '查看操作记录、本机快照和 GitHub 提交。恢复不会直接推送。'],
@@ -79,6 +79,101 @@ const active = () => [...D.changes, ...D.candidates, ...D.submissions];
 const questions = (c) => D.questions.filter((q) => q.key === c.key);
 const isImpl = (c) => c.implemented && c.side === '玩家' && !c.id.startsWith('__free_');
 const reviewable = (c) => ['待审查', '待验收'].includes(c.status);
+// Keep older workshop clones able to validate and pull the same JSON files.
+// Tags in review notes describe the proposal, never the trial's rules.
+const reviewTags = (c) => c.note?.match(/^【(保留|调整|暂退|在审|新增|宝物转入) · ([^】]+)】/) || [];
+const deckOf = (c) => (c.side === '敌策' ? '敌策' : c.params?.牌库 === '状态牌' ? '状态牌' : '战斗牌');
+const isStarter = (c, role) => deckOf(c) === '战斗牌' && (c.pool || D.pools[c.id])?.[role]?.[0] > 0;
+function facet(c, key) {
+  switch (key) {
+    case 'status':
+      return status(c);
+    case 'verdict':
+      return reviewTags(c)[1] || '';
+    case 'rank':
+      return c.side === '敌策' ? c.risk : c.params?.等级 || reviewTags(c)[2];
+    case 'family':
+      return c.side === '敌策' ? c.params?.分类 || reviewTags(c)[2] || c.type : '';
+    case 'type':
+      if (filter.deck === '敌策') return facet(c, 'family');
+      return deckOf(c) === '状态牌' ? '状态牌' : c.type;
+    default:
+      return c[key];
+  }
+}
+function offerText(c) {
+  if (!reviewTags(c).length) return '';
+  if (facet(c, 'verdict') === '暂退') return '九战暂不投放，保留原版试演';
+  if (c.id.startsWith('__free_')) return '每回合自动生成，不占手牌位';
+  if (facet(c, 'rank') === '衍生') return '仅由其他效果生成';
+  const pool = c.pool || D.pools[c.id];
+  if (!roles.some((r) => pool?.[r]?.[1])) return '不进奖励池';
+  const rank = facet(c, 'rank');
+  const battle = c.side === '敌策' && rank === '重' ? Math.max(5, c.first || 1) : c.first || 1;
+  const rule =
+    c.side === '敌策'
+      ? c.cap > 1
+        ? '最多选' + c.cap + '次'
+        : '同名限一次'
+      : { 普通: '配任一敌策', 稀有: '配中或重敌策', 传说: '配重敌策' }[rank] || '';
+  const extra = deckOf(c) === '状态牌' ? ' · 同名唯一' : '';
+  return '建议第' + battle + '战胜后起 · ' + rule + extra;
+}
+function matchFacet(c, k, v) {
+  if (!v || k === 'q') return true;
+  if (k === 'deck') return v === '初始牌组' ? roles.some((r) => isStarter(c, r)) : deckOf(c) === v;
+  if (k === 'role' && filter.deck === '初始牌组') return isStarter(c, v);
+  return facet(c, k) === v;
+}
+function starterSummary() {
+  const before = new Map(D.official.map((c) => [c.id, c]));
+  const after = new Map(before);
+  for (const c of active()) if (c.status !== '搁置') after.set(c.id, c);
+  const lines = roles.map((role) => {
+    const size = (cards) =>
+      [...cards.values()].reduce(
+        (n, c) => n + (c.enabled && isStarter(c, role) ? (c.pool || D.pools[c.id])[role][0] : 0),
+        0,
+      );
+    const list = [...after.values()]
+      .filter((c) => c.enabled && isStarter(c, role))
+      .map((c) => {
+        const count = (c.pool || D.pools[c.id])[role][0];
+        return e(c.name) + (count > 1 ? '×' + count : '');
+      });
+    return (
+      '<div><b>' +
+      role +
+      '　' +
+      size(before) +
+      ' → ' +
+      size(after) +
+      ' 张</b>' +
+      (list.join('、') || '空') +
+      '</div>'
+    );
+  });
+  return (
+    '<div class="deck-summary">' +
+    lines.join('') +
+    '<small>正式 → 提案，含所有未搁置的设计。免费步单独生成。下表按该职业实际起始牌数筛选，重复牌共用一条提案。</small></div>'
+  );
+}
+function reviewBar(cards) {
+  if (!['desk', 'changes', 'review', 'queue'].includes(pg)) return '';
+  if (!cards.some((c) => reviewTags(c).length) && !filter.deck) return '';
+  const tabs = ['', '初始牌组', '战斗牌', '状态牌', '敌策']
+    .map((k) =>
+      button(
+        'deck',
+        (k || '全部') + ' <small>' + cards.filter((c) => matchFacet(c, 'deck', k)).length + '</small>',
+        (filter.deck || '') === k ? 'on' : '',
+        'data-deck="' + k + '"',
+      ),
+    )
+    .join('');
+  return '<div class="deck-tabs">' + tabs + '</div>' + (filter.deck === '初始牌组' ? starterSummary() : '');
+}
 const nav = (p, f = {}) => {
   pg = p;
   sortBy = '';
@@ -261,24 +356,28 @@ function render() {
           .join('') +
         '</div>'
       : '') +
-    `<div class="layout"><div class="panel sheet"><div class="tools" id="tools"></div><div id="selection"></div><div class="scroll"><table><thead></thead><tbody></tbody></table></div><div class="tablefoot"></div></div><section id="detail" class="panel detail"></section></div>`;
+    `<div class="layout"><div class="panel sheet">${reviewBar(rows())}<div class="tools" id="tools"></div><div id="selection"></div><div class="scroll"><table><thead></thead><tbody></tbody></table></div><div class="tablefoot"></div></div><section id="detail" class="panel detail"></section></div>`;
   filters();
   list();
 }
 function filters() {
-  const a = rows();
+  const a = rows().filter((c) => matchFacet(c, 'deck', filter.deck));
   $('#tools').innerHTML =
     `<input id="query" type="search" placeholder="搜索牌名、效果、ID" aria-label="搜索" value="${e(filter.q)}">` +
     Object.entries({
       status: '状态',
-      side: '阵营',
+      ...(!filter.deck && !$('.deck-tabs') ? { side: '阵营' } : {}),
       role: '职业',
-      type: '类型',
+      ...($('.deck-tabs') ? { verdict: '建议', rank: '等级 / 强度' } : {}),
+      ...(filter.deck === '敌策' ? { family: '敌策分类' } : { type: '类型' }),
       source: '来源',
       batch: '批次',
     })
       .map(([k, l]) => {
-        const vals = [...new Set(a.map((c) => (k === 'status' ? status(c) : c[k])))];
+        const vals =
+          k === 'role' && filter.deck === '初始牌组'
+            ? [...roles]
+            : [...new Set(a.map((c) => facet(c, k)).filter(Boolean))];
         if (!vals.includes(filter[k]) && filter[k]) vals.push(filter[k]);
         return vals.length > 1
           ? `<select data-f="${k}" aria-label="${l}"><option value="">${l}</option>${options(vals, filter[k])}</select>`
@@ -304,13 +403,15 @@ function list() {
   const q = (filter.q || '').trim().toLowerCase();
   shown = rows().filter(
     (c) =>
-      [c.name, c.id, c.effect, c.note, c.detail, c.feedback, c.batch].join(' ').toLowerCase().includes(q) &&
-      Object.entries(filter).every(([k, v]) => !v || k === 'q' || (k === 'status' ? status(c) : c[k]) === v),
+      [c.name, c.id, c.effect, c.note, c.detail, c.feedback, c.batch, ...Object.values(c.params || {})]
+        .join(' ')
+        .toLowerCase()
+        .includes(q) && Object.entries(filter).every(([k, v]) => matchFacet(c, k, v)),
   );
   if (!shown.some((c) => id(c) === focus)) focus = shown.length ? id(shown[0]) : '';
   if (sortBy)
     shown.sort((a, b) => {
-      const get = (c) => String(sortBy === 'status' ? status(c) : (c[sortBy] ?? ''));
+      const get = (c) => String(facet(c, sortBy) ?? '');
       return get(a).localeCompare(get(b), 'zh-CN', { numeric: true }) * (asc ? 1 : -1);
     });
   const check = !['archive', 'official'].includes(pg);
@@ -321,7 +422,7 @@ function list() {
       .map(
         (c, i) => `<tr data-focus="${id(c)}" class="${id(c) === focus ? 'sel' : ''}">
  <td class="compact">${check ? (c.status === '草稿' ? '' : `<input type="checkbox" aria-label="选择 ${e(c.name)}" data-sel="${id(c)}" ${selected.has(id(c)) ? 'checked' : ''}>`) : i + 1}</td>
- <td class="name">${e(title(c))}${c.base ? ' <small>改</small>' : ''}</td><td class="compact">${e(c.role)}</td><td class="optional compact">${e(c.type)}</td><td class="compact">${c.cost ?? '—'}</td>
+ <td class="name">${e(title(c))}${c.base && !reviewTags(c).length ? ' <small>改</small>' : ''}${reviewTags(c).length ? '<small class="suggest">' + e([facet(c, 'verdict'), facet(c, 'rank')].filter(Boolean).join(' · ')) + '</small>' : ''}</td><td class="compact">${e(c.role)}</td><td class="optional compact">${e(filter.deck === '敌策' ? facet(c, 'family') : facet(c, 'type'))}</td><td class="compact">${deckOf(c) === '状态牌' ? '—' : (c.cost ?? '—')}</td>
  <td class="effect"><span class="clip" title="${e(c.effect)}">${e(c.effect)}</span></td><td class="compact">${pill(status(c))}</td></tr>`,
       )
       .join('') ||
@@ -436,7 +537,13 @@ function detail() {
   const closed = pg === 'archive',
     draft = c.status === '草稿',
     neg = c.side === '敌策',
-    meta = [c.role, c.type, c.risk || (!neg && c.cost != null ? c.cost + ' 气' : ''), c.consume ? '消耗' : '']
+    passive = deckOf(c) === '状态牌',
+    meta = [
+      c.role,
+      facet(c, 'type'),
+      passive ? '常驻' : c.risk || (!neg && c.cost != null ? c.cost + ' 气' : ''),
+      c.consume ? '消耗' : '',
+    ]
       .filter(Boolean)
       .join(' · ');
   const q = questions(c),
@@ -465,7 +572,8 @@ function detail() {
  <p class="hint">${e(c.batch)}　·　${c.implemented ? '已实现' : S.previewKeys?.includes(c.key) ? '可试用 · 尚未入库' : '待开发'}</p><p class="mono">${e(c.id)}</p>
  <div class="actions">${c.status === '待确认' ? button('answer', '回答问题', 'primary') : ''}${closed ? '' : button('edit', existing ? '查看提案' : !c.key ? '提出修改' : draft ? '继续填写' : '编辑', '', existing ? 'data-link="' + existing.key + '"' : '')}${button('copy', '复制新建')}${(isImpl(c) || isRule(c) || S.previewKeys?.includes(c.key)) && !closed ? button('try', '试用') : ''}</div>
  ${c.key && !closed && !draft ? '<div class="actions">' + decisions([c]) + '</div>' : ''}${draft ? button('delDraft', '删除草稿', 'danger') : ''}
- ${diff(c)}${line('设计说明', c.detail)}${line('效果参数', Object.keys(c.params || {}).length ? val(c.params) : '')}${line('备注', c.note)}${line('审查意见', c.feedback)}${line('实现记录', c.proof)}
+ ${reviewTags(c).length ? '<div class="msg">' + e(offerText(c)) + '</div>' + line('可行性与建议', c.note) : ''}
+ ${diff(c)}${line('设计说明', c.detail)}${line('效果参数', Object.keys(c.params || {}).length ? val(c.params) : '')}${!reviewTags(c).length ? line('备注', c.note) : ''}${line('审查意见', c.feedback)}${line('实现记录', c.proof)}
  ${dup ? '<p class="msg warn">与「' + e(dup.name) + '」存在同名或相同效果，请核对。</p>' : ''}
  ${q.map((t) => line('待确认', t.ask) + line('回复', t.answer)).join('')}
  ${existing ? '<p class="msg">已有同一张牌的修改提案。</p>' : ''}
@@ -534,7 +642,7 @@ function editor(card, copy = false) {
           : `<input name="${k}" value="${e(v)}" type="${mode}" min="${k === 'cost' ? 0 : 1}" max="99" maxlength="60">`;
     return `<label class="form ${cls}">${labels[k]}${k === 'effect' ? ' · 提交必填' : ''}${input}</label>`;
   };
-  const body = `<div id="editor"><div class="fgrid">
+  const body = `<div id="editor">${deckOf(c) === '状态牌' ? '<p class="msg">状态牌每战自动生效。旧版工坊按辅助牌保存，费用填 0，不占手牌。可在下方效果参数里调整等级。</p>' : ''}<div class="fgrid">
  ${field('name', null, 'two')}${field('side', ['玩家', '敌策'])}${field('role', ['通用', ...roles])}
  ${field('type', types)}${field('cost', null, '', 'number')}${field('consume', null, '', 'check')}${field('enabled', null, '', 'check')}
  ${field('effect', null, 'full', 'area')}${field('detail', null, 'two', 'area')}${field('note', null, 'two', 'area')}
@@ -1005,6 +1113,8 @@ async function action(act, x) {
   switch (act) {
     case 'go':
       return nav(x.p);
+    case 'deck':
+      return nav(pg, { deck: x.deck });
     case 'clear':
       return nav(pg);
     case 'stat':

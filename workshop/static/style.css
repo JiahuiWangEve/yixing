@@ -903,3 +903,52 @@ label.rline {
 label.rline:has(:checked) {
   background: #edf3ee;
 }
+
+/* Proposal views share the existing review actions and record IDs. */
+.deck-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+  background: #fafaf5;
+  border-bottom: 1px solid var(--sand);
+}
+.deck-tabs button {
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.deck-tabs button:hover {
+  background: #edf3e9;
+  color: var(--deep);
+}
+.deck-tabs button.on {
+  background: var(--jade);
+  color: white;
+}
+.deck-tabs small {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.deck-summary {
+  padding: 10px 17px;
+  font-size: 13px;
+  line-height: 1.85;
+  background: #eff5ec;
+}
+.deck-summary b {
+  display: inline-block;
+  min-width: 128px;
+  color: var(--jade);
+}
+td.name .suggest {
+  display: block;
+  line-height: 1.6;
+  font-size: 11px;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--muted);
+}

@@ -10,7 +10,7 @@
     "consume": false,
     "enabled": true,
     "detail": "应对思路：绕士取将，或用单次重击。",
-    "note": "",
+    "note": "【在审 · 生命强化】在审版每枚加3命，正式版加1命。双士双象时两版相差8命，建议与御林军一同试演，若战斗拖长再调高档次。",
     "params": {},
     "first": 1,
     "cap": 1,
@@ -83,7 +83,7 @@
     "enabled": true,
     "implemented": true,
     "detail": "打出后至下个玩家回合开始前，不能主动移动，最多抵挡 3 次实际受击。抵挡时不掉命、不撤退，不抵消主动命耗。重复打出刷新到 3 次，不叠加。下回合开始时剩余次数清零。",
-    "note": "",
+    "note": "【在审 · 普通】沿用待验收的1气版。锁定位置后仍可攻击，适合配合被将时的收益，须观察能否过于轻松地硬扛。 九战建议允许重复获取。同回合再打出时刷新至3次，不能叠加。",
     "source": "我",
     "batch": "正式库调整",
     "base": {
@@ -148,6 +148,5765 @@
       "consume": true,
       "enabled": true,
       "detail": "下个玩家回合开始前抵挡3次实际受击，不掉命、不转移。未触发也到期失效；重复使用只刷新1次。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "id": "sword",
+    "name": "短剑",
+    "cost": 1,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "对正交相邻敌子造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】沿用单体攻击。低费能与长枪或第二张短剑合用，适合检验守卫是否过强。\n不进入目标格。对尚有1甲的目标，第一剑破甲，同回合第二剑伤血。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "sword",
+      "name": "短剑",
+      "cost": 1,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "对正交相邻敌子造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        2,
+        2
+      ],
+      "马": [
+        2,
+        2
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        2,
+        2
+      ],
+      "马": [
+        2,
+        2
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "key": "c_21052817c91d",
+    "status": "待审查",
+    "original": {
+      "name": "短剑",
+      "effect": "对正交相邻敌子造成1点伤害",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "spear",
+    "name": "长枪",
+    "cost": 2,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "直线两格内造成1点伤害，不穿透",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】沿用直线判定。保留隔格打击优势，观察2气只破甲时玩家是否总想删它。\n只能命中该方向第一枚敌子。木桩和草人也会阻挡。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "spear",
+      "name": "长枪",
+      "cost": 2,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "直线两格内造成1点伤害，不穿透",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        1,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        1,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "key": "c_27c770742f99",
+    "status": "待审查",
+    "original": {
+      "name": "长枪",
+      "effect": "直线两格内造成1点伤害，不穿透",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "sweep",
+    "name": "横扫",
+    "cost": 2,
+    "role": "将",
+    "type": "攻击",
+    "effect": "对自身周围3×3内所有敌子各造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】已有范围攻击可用。同步判甲能避免遍历顺序决定哪枚守军先死。\n按出牌时的阵型同时判定各自守卫。至少有一个目标，不伤木桩与草人。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "sweep",
+      "name": "横扫",
+      "cost": 2,
+      "role": "将",
+      "type": "攻击",
+      "effect": "对自身周围3×3内所有敌子各造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_30aadc931a34",
+    "status": "待审查",
+    "original": {
+      "name": "横扫",
+      "effect": "对自身周围3×3内所有敌子各造成1点伤害",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "advance",
+    "name": "进击",
+    "cost": 1,
+    "role": "马",
+    "type": "攻击",
+    "effect": "正交相邻一敌受1伤。击杀后进入其位置并抽1张。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "破甲未杀则原地停留，不抽牌。击杀后的进格只算一次主动位移。",
+    "note": "【调整 · 普通】把抽牌接到击杀进格。适合先破甲再收尾，避免在原地白拿移动收益。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 马",
+    "base": {
+      "id": "advance",
+      "name": "进击",
+      "cost": 1,
+      "role": "马",
+      "type": "攻击",
+      "effect": "正交相邻敌子1伤；击杀后进入其位置，不抽牌",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        1,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        1,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_7c166fcdf725",
+    "status": "待审查",
+    "original": {
+      "name": "进击",
+      "effect": "正交相邻敌子1伤；击杀后进入其位置，不抽牌",
+      "role": "马",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "cannon_shot",
+    "name": "炮击",
+    "cost": 2,
+    "role": "炮车",
+    "type": "攻击",
+    "effect": "直线隔恰好一子；行军2费1伤，攻击1费2伤",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】可沿用双形态费用。让炮的单发能穿过1甲，车保留应急输出。\n任一棋子、木桩或草人均可作炮架。只命中炮架后首枚敌子，击杀奖励由其他牌提供。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "cannon_shot",
+      "name": "炮击",
+      "cost": 2,
+      "role": "炮车",
+      "type": "攻击",
+      "effect": "直线隔恰好一子；行军2费1伤，攻击1费2伤",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "key": "c_4de11724e130",
+    "status": "待审查",
+    "original": {
+      "name": "炮击",
+      "effect": "直线隔恰好一子；行军2费1伤，攻击1费2伤",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "grappling_hook",
+    "name": "钩爪",
+    "cost": 1,
+    "role": "通用",
+    "type": "移动",
+    "effect": "钩住周围5×5内一枚棋子或障碍，越障移到它靠近自己一侧的空格。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "斜向可选择靠近自己的相邻空格，不可留在原位。马与车移后抽1张，帅与炮不抽。",
+    "note": "【调整 · 普通】已有两步选点可复用。试从训练限定转为通用奖励，用敌子当支点切断保护线。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "grappling_hook",
+      "name": "钩爪",
+      "cost": 1,
+      "role": "通用",
+      "type": "移动",
+      "effect": "钩住周围5×5内物体，越障移动至朝向自己一侧的空格；斜向需选择落点",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_73d46c88b222",
+    "status": "待审查",
+    "original": {
+      "name": "钩爪",
+      "effect": "钩住周围5×5内物体，越障移动至朝向自己一侧的空格；斜向需选择落点",
+      "role": "通用",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "decoy_card",
+    "name": "草木皆兵",
+    "cost": 0,
+    "role": "通用",
+    "type": "辅助",
+    "effect": "周围5×5空格放置2血草人；场上最多1个，持续本战；手牌跨回合保留",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 衍生】可保留草人实体与原有引敌规则。仅随状态生成，避免重复抽到无法放置的牌。\n由疑兵虎符生成，手中至多一张，跨回合保留。草人可挡路和作炮架，不能提供守卫。使用或主动弃置后移除。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 衍生",
+    "base": {
+      "id": "decoy_card",
+      "name": "草木皆兵",
+      "cost": 0,
+      "role": "通用",
+      "type": "辅助",
+      "effect": "周围5×5空格放置2血草人；场上最多1个，持续本战；手牌跨回合保留",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_4cb626cb57d7",
+    "status": "待审查",
+    "original": {
+      "name": "草木皆兵",
+      "effect": "周围5×5空格放置2血草人；场上最多1个，持续本战；手牌跨回合保留",
+      "role": "通用",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "consume": true,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "blood_edge",
+    "name": "血锋",
+    "cost": 1,
+    "role": "将",
+    "type": "攻击",
+    "effect": "自损1命，选一个正交方向，沿线3格内的敌子各受2伤。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "沿线贯穿，不移动，须有敌子，不伤木桩或草人。主动命耗不触发撤退，固守不抵消。先结算替命金符，若仍为0命则落败，优先于斩将。",
+    "note": "【调整 · 普通】可沿用现有命耗与贯穿判定。一次打穿多枚1甲敌子，给帅主动冒险的理由。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "blood_edge",
+      "name": "血锋",
+      "cost": 1,
+      "role": "将",
+      "type": "攻击",
+      "effect": "自损1命；选正交方向，连续3格敌子各2伤",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "自损1命。点正交1–3格选方向，该方向3格内所有敌子各2伤，贯穿、不移动。须有敌人，不伤木桩。护盾不抵消自损；命归零直接失败。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_3c58d4b43c8f",
+    "status": "待审查",
+    "original": {
+      "name": "血锋",
+      "effect": "自损1命；选正交方向，连续3格敌子各2伤",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "自损1命。点正交1–3格选方向，该方向3格内所有敌子各2伤，贯穿、不移动。须有敌人，不伤木桩。护盾不抵消自损；命归零直接失败。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "blood_break",
+    "name": "浴血破阵",
+    "cost": 3,
+    "role": "将",
+    "type": "攻击",
+    "effect": "自损1命，四个正交方向各2格内的敌子各受3伤。消耗。",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": false,
+    "detail": "不打斜角，不移动，不跳过下一回合。须有敌子，不伤木桩或草人。主动命耗不触发撤退，固守不抵消。先结算替命金符，若仍为0命则落败，优先于斩将。",
+    "note": "【调整 · 稀有】可复用现有十字范围。花整回合的气换近身爆发，单战一次约束密集阵中的收益。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "blood_break",
+      "name": "浴血破阵",
+      "cost": 3,
+      "role": "将",
+      "type": "攻击",
+      "effect": "自损1命；四正交各2格敌子各3伤；消耗",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "自损1命；四正交各2格敌子各3伤，不含斜角，须有敌人。不移动、不跳过回合。护盾不抵消自损；命归零直接失败。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_0b49202ceb80",
+    "status": "待审查",
+    "original": {
+      "name": "浴血破阵",
+      "effect": "自损1命；四正交各2格敌子各3伤；消耗",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 3,
+      "consume": true,
+      "enabled": true,
+      "detail": "自损1命；四正交各2格敌子各3伤，不含斜角，须有敌人。不移动、不跳过回合。护盾不抵消自损；命归零直接失败。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "稀有"
+    },
+    "first": 3,
+    "cap": 8
+  },
+  {
+    "id": "last_stand",
+    "name": "背水斩",
+    "cost": 1,
+    "role": "将",
+    "type": "攻击",
+    "effect": "正交邻敌1伤；出牌时仅1命则3伤",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "选正交相邻一敌造成1伤；出牌时自身恰好1命则3伤。不自损、不移动。",
+    "note": "【保留 · 普通】沿用生命判定。保留低血时先打还是先救的选择，避免和主动扣命牌同质。\n按出牌前实际生命判定，不自损，不移动。攻击后再回血不会降低本次伤害。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "last_stand",
+      "name": "背水斩",
+      "cost": 1,
+      "role": "将",
+      "type": "攻击",
+      "effect": "正交邻敌1伤；出牌时仅1命则3伤",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "选正交相邻一敌造成1伤；出牌时自身恰好1命则3伤。不自损、不移动。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_a156bdd3eb70",
+    "status": "待审查",
+    "original": {
+      "name": "背水斩",
+      "effect": "正交邻敌1伤；出牌时仅1命则3伤",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "选正交相邻一敌造成1伤；出牌时自身恰好1命则3伤。不自损、不移动。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "airdrop",
+    "name": "空投",
+    "cost": 3,
+    "role": "将",
+    "type": "攻击",
+    "effect": "飞到任意其他空格，自损1命，落点周围3×3敌子各受3伤。下回合停行动。消耗。",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": false,
+    "detail": "固守期间不可用。落地后重算守卫，本回合可继续行动。下回合不能出牌或移动，被动效果与敌方行动照常。主动命耗不触发撤退，固守不抵消。先结算替命金符，若仍为0命则落败，优先于斩将。",
+    "note": "【调整 · 传说】落地会改变保护线，攻击预览需重算。能越过整支守军直取敌将，建议只在后段出现。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "airdrop",
+      "name": "空投",
+      "cost": 3,
+      "role": "将",
+      "type": "攻击",
+      "effect": "飞至任意空格，周围3×3各3伤；命-1，下一回合停行动；消耗",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "将专属。落点必须是其他空格，不能是敌子或木桩。落地周围3×3的每个敌子受3伤，自身扣1命（不被固守抵挡、不撤退）。命归零立即失败，即使同时击杀敌将。当前回合可继续；下一玩家回合不能移动或出牌，仍正常结算敌方与被动效果。消耗：本场移除，下场恢复。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_2a4239010cfa",
+    "status": "待审查",
+    "original": {
+      "name": "空投",
+      "effect": "飞至任意空格，周围3×3各3伤；命-1，下一回合停行动；消耗",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 3,
+      "consume": true,
+      "enabled": true,
+      "detail": "将专属。落点必须是其他空格，不能是敌子或木桩。落地周围3×3的每个敌子受3伤，自身扣1命（不被固守抵挡、不撤退）。命归零立即失败，即使同时击杀敌将。当前回合可继续；下一玩家回合不能移动或出牌，仍正常结算敌方与被动效果。消耗：本场移除，下场恢复。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "传说"
+    },
+    "first": 6,
+    "cap": 8
+  },
+  {
+    "id": "fatigue",
+    "name": "疲惫",
+    "cost": 2,
+    "role": "通用",
+    "type": "负面",
+    "effect": "抽到时能量-1；留手每轮-1，最低0。打出弃置",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "负面牌。抽到时立即扣1能量，能量为0则不扣、不欠费。每个后续玩家回合开始，仍在手中时再扣1；多张分别结算。花2费打出后正常弃置，已扣能量不返还；不是消耗牌。",
+    "note": "【暂退 · 衍生】原有扣费可用，但1气主动弃牌比2气打出更划算。暂缓投放，避免制造无意义的费用选择。\n保留旧版试演。已扣的气不返还，多张各自计算，不进入九战初始或奖励牌池。",
+    "source": "AI",
+    "batch": "九战 · 暂退 · 玩家",
+    "base": {
+      "id": "fatigue",
+      "name": "疲惫",
+      "cost": 2,
+      "role": "通用",
+      "type": "负面",
+      "effect": "抽到时能量-1；留手每轮-1，最低0。打出弃置",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "负面牌。抽到时立即扣1能量，能量为0则不扣、不欠费。每个后续玩家回合开始，仍在手中时再扣1；多张分别结算。花2费打出后正常弃置，已扣能量不返还；不是消耗牌。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_0ad007702e77",
+    "status": "待审查",
+    "original": {
+      "name": "疲惫",
+      "effect": "抽到时能量-1；留手每轮-1，最低0。打出弃置",
+      "role": "通用",
+      "side": "玩家",
+      "type": "负面",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "负面牌。抽到时立即扣1能量，能量为0则不扣、不欠费。每个后续玩家回合开始，仍在手中时再扣1；多张分别结算。花2费打出后正常弃置，已扣能量不返还；不是消耗牌。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "sword_plus",
+    "name": "短剑·淬锋",
+    "cost": 1,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "对正交相邻敌子造成2点伤害（强化）",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【暂退 · 衍生】原数值可供对照。直接投放会取代同费用短剑，削弱破甲和补刀的配合。\n仅保留旧强化记录与演武场对照。九战不提供强化入口，也不直接发放此牌。",
+    "source": "AI",
+    "batch": "九战 · 暂退 · 玩家",
+    "base": {
+      "id": "sword_plus",
+      "name": "短剑·淬锋",
+      "cost": 1,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "对正交相邻敌子造成2点伤害（强化）",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_46f48cec6047",
+    "status": "待审查",
+    "original": {
+      "name": "短剑·淬锋",
+      "effect": "对正交相邻敌子造成2点伤害（强化）",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "spear_plus",
+    "name": "长枪·淬锋",
+    "cost": 2,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "直线两格内造成2点伤害，不穿透（强化）",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【暂退 · 衍生】现有射程与伤害易复用。暂退能单独观察长枪面对守卫时是否值得2气。\n仅保留旧强化记录与演武场对照。九战不从基础长枪升级，也不加入奖励池。",
+    "source": "AI",
+    "batch": "九战 · 暂退 · 玩家",
+    "base": {
+      "id": "spear_plus",
+      "name": "长枪·淬锋",
+      "cost": 2,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "直线两格内造成2点伤害，不穿透（强化）",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_41e8bed2da01",
+    "status": "待审查",
+    "original": {
+      "name": "长枪·淬锋",
+      "effect": "直线两格内造成2点伤害，不穿透（强化）",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "diagonal",
+    "name": "斜斩",
+    "cost": 1,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "对斜角相邻敌子造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】现有斜向判断即可。保留从侧面拆守卫的便宜选择，与短剑互补。\n仅限四个对角格。攻击后留在原位，正交相邻敌子不可选。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "diagonal",
+      "name": "斜斩",
+      "cost": 1,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "对斜角相邻敌子造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "key": "c_f9e4666dbae6",
+    "status": "待审查",
+    "original": {
+      "name": "斜斩",
+      "effect": "对斜角相邻敌子造成1点伤害",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "horse",
+    "name": "马行",
+    "cost": 1,
+    "role": "通用",
+    "type": "移动",
+    "effect": "按马步移动到空格，遵守蹩马腿。帅不抽牌，马移后抽1张。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "帅的借马起始牌。移动与免费步相互独立。若马职业使用，按主动位移规则抽1张，仅结算一次。",
+    "note": "【调整 · 普通】移除牌面统一抽牌。帅保留序章借招，马也可在奖励中补基础马行，方便搭配落点状态。\n《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "horse",
+      "name": "马行",
+      "cost": 1,
+      "role": "将",
+      "type": "移动",
+      "effect": "按马步移动，遵守蹩马腿；抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+      "source": "AI",
+      "batch": "序章 · 借招"
+    },
+    "basePool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_80d443ffb6e9",
+    "status": "待审查",
+    "original": {
+      "name": "马行",
+      "effect": "按马步移动，遵守蹩马腿；抽1张",
+      "role": "将",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。"
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "cannon",
+    "name": "投石",
+    "cost": 2,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "直线隔恰好一子，造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 基础】共用隔子判定即可。保留教学中的远程解法，同时让炮车拥有独立的输出优势。\n帅的借炮起始牌。木桩、草人均可作炮架。无炮车姿态变化，不享受专指「炮击」的加成。\n《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "cannon",
+      "name": "投石",
+      "cost": 2,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "直线隔恰好一子，造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+      "source": "AI",
+      "batch": "序章 · 借招"
+    },
+    "basePool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_d9b08e843bfa",
+    "status": "待审查",
+    "original": {
+      "name": "投石",
+      "effect": "直线隔恰好一子，造成1点伤害",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。"
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "straight",
+    "name": "车行",
+    "cost": 1,
+    "role": "通用",
+    "type": "移动",
+    "effect": "正交直线移动1至2格，不能穿透。马移后抽1张，帅不抽。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "帅的借车起始牌，同时属于马的奖励池。不得停在原格，不占免费步，按一次主动位移计算。",
+    "note": "【调整 · 普通】一张牌有两种使用者，抽牌需按当前职业判断。保留给马微调落点的选择。\n《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "straight",
+      "name": "车行",
+      "cost": 1,
+      "role": "马",
+      "type": "移动",
+      "effect": "直线移动至多两格，不穿透；抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+      "source": "AI",
+      "batch": "序章 · 借招"
+    },
+    "basePool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_e884f08605c7",
+    "status": "待审查",
+    "original": {
+      "name": "车行",
+      "effect": "直线移动至多两格，不穿透；抽1张",
+      "role": "马",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。"
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "life",
+    "name": "续命",
+    "cost": 2,
+    "role": "将",
+    "type": "辅助",
+    "effect": "回复1命，不超过当前生命上限。消耗。",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": false,
+    "detail": "满命不可用，正常上限5。受击存活后的安全撤退属于通用规则，使用续命本身不移动。",
+    "note": "【调整 · 普通】沿用治疗与上限判定，去掉容易误读的撤退说明。每战一次能控制跨战续航。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "life",
+      "name": "续命",
+      "cost": 2,
+      "role": "将",
+      "type": "辅助",
+      "effect": "生命+1（上限5，本关消耗）；受击存活时转移安全格",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "生命+1（上限5，本关消耗）。受击后若仍有生命，转移到最近的安全空位；同距随机，没有安全空位则失败。转移不抽牌。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_786f58fe3b8d",
+    "status": "待审查",
+    "original": {
+      "name": "续命",
+      "effect": "生命+1（上限5，本关消耗）；受击存活时转移安全格",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 2,
+      "consume": true,
+      "enabled": true,
+      "detail": "生命+1（上限5，本关消耗）。受击后若仍有生命，转移到最近的安全空位；同距随机，没有安全空位则失败。转移不抽牌。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "stake",
+    "name": "架炮",
+    "cost": 1,
+    "role": "炮车",
+    "type": "辅助",
+    "effect": "两格内空位放木桩，挡路作炮架；持续3回合",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】已有计时木桩可用。应预览敌我炮线，避免误把敌炮架好。\n横纵距离之和为1或2。木桩计入双方炮架与阻挡判定，不能主动保护敌子。每个敌方回合结束扣1轮。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "stake",
+      "name": "架炮",
+      "cost": 1,
+      "role": "炮车",
+      "type": "辅助",
+      "effect": "两格内空位放木桩，挡路作炮架；持续3回合",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "key": "c_e5ba2c0a929d",
+    "status": "待审查",
+    "original": {
+      "name": "架炮",
+      "effect": "两格内空位放木桩，挡路作炮架；持续3回合",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "pierce",
+    "name": "流血",
+    "cost": 1,
+    "role": "将",
+    "type": "攻击",
+    "effect": "正交相邻敌子，本回合末和下回合末各受到1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "对一个正交相邻敌子施加流血。本回合末和下回合末、敌方攻击前各受到1伤。跟随同一敌子，可叠加；目标死亡则剩余流血失效。",
+    "note": "【保留 · 普通】已有延迟伤害可用，需与守卫刷新对齐。预先破甲能让第一跳稳定伤血。\n敌方攻击前结算，沿用当回合剩余护甲。跟随目标，重复施加分别结算，目标死亡即终止。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "pierce",
+      "name": "流血",
+      "cost": 1,
+      "role": "将",
+      "type": "攻击",
+      "effect": "正交相邻敌子，本回合末和下回合末各受到1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "对一个正交相邻敌子施加流血。本回合末和下回合末、敌方攻击前各受到1伤。跟随同一敌子，可叠加；目标死亡则剩余流血失效。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_d018843649de",
+    "status": "待审查",
+    "original": {
+      "name": "流血",
+      "effect": "正交相邻敌子，本回合末和下回合末各受到1点伤害",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "对一个正交相邻敌子施加流血。本回合末和下回合末、敌方攻击前各受到1伤。跟随同一敌子，可叠加；目标死亡则剩余流血失效。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "suppress",
+    "name": "镇四方",
+    "cost": 3,
+    "role": "将",
+    "type": "辅助",
+    "effect": "抽1张，正交相邻所有敌子的移动倒计时各加2。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "先打出腾出位置，再抽至多1张，手满即停。只延后移动，已经形成的攻击和守卫照常生效。",
+    "note": "【调整 · 普通】沿用原有的延后移动效果，改为手满停止抽牌。花3气后仍可能被将，预览要标清当前威胁。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "suppress",
+      "name": "镇四方",
+      "cost": 3,
+      "role": "将",
+      "type": "辅助",
+      "effect": "抽1张；正交相邻所有敌子移动倒计时+2",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "先抽1张，再使正交相邻所有敌子的移动倒计时+2。不造成伤害，不影响敌方攻击；不消耗。手牌超限时效果仍完整结算后再弃牌。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_982b0397716f",
+    "status": "待审查",
+    "original": {
+      "name": "镇四方",
+      "effect": "抽1张；正交相邻所有敌子移动倒计时+2",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 3,
+      "consume": false,
+      "enabled": true,
+      "detail": "先抽1张，再使正交相邻所有敌子的移动倒计时+2。不造成伤害，不影响敌方攻击；不消耗。手牌超限时效果仍完整结算后再弃牌。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "chain_assault",
+    "name": "连袭",
+    "cost": 2,
+    "role": "马",
+    "type": "攻击",
+    "effect": "选周围3×3内一敌，造成1点伤害。本回合每成功主动位移一次，伤害再加1。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "免费步、移动牌和击杀进格都算，按位移次数计。「千里行」两步计2次，直行3格计1次。撤退、移动失败、切换形态不计。",
+    "note": "【调整 · 普通】沿用位移计数。保留积累移动换单体伤害的终结牌，重点测试回气与连续位移能否循环。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 马",
+    "base": {
+      "id": "chain_assault",
+      "name": "连袭",
+      "cost": 2,
+      "role": "马",
+      "type": "攻击",
+      "effect": "周围3×3内选一个敌子，造成1+本回合主动位移次数伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "在自身周围3×3内选择一个敌子，造成1+本回合此前成功主动位移次数的伤害。免费移动、移动牌与攻击附带位移均计入，每次行动计1次，不按格数；受击转移、失败移动与姿态切换不计。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_6042fc5985a6",
+    "status": "待审查",
+    "original": {
+      "name": "连袭",
+      "effect": "周围3×3内选一个敌子，造成1+本回合主动位移次数伤害",
+      "role": "马",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "在自身周围3×3内选择一个敌子，造成1+本回合此前成功主动位移次数的伤害。免费移动、移动牌与攻击附带位移均计入，每次行动计1次，不按格数；受击转移、失败移动与姿态切换不计。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "permanent_stake",
+    "name": "机关炮架",
+    "cost": 1,
+    "role": "炮车",
+    "type": "辅助",
+    "effect": "两格内空位放永久木桩，持续本场战斗；消耗",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": true,
+    "detail": "与架炮相同，曼哈顿距离两格内的空位放木桩，挡路并作炮架。不会按回合消失，战斗结束清除；本关消耗。",
+    "note": "【保留 · 稀有】已有永久木桩可复用。长期改变守卫关系，需保留敌方也能利用它的代价。\n横纵距离之和为1或2。木桩可阻挡车线、马腿和象眼，也可作双方炮架，战斗结束清除。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "permanent_stake",
+      "name": "机关炮架",
+      "cost": 1,
+      "role": "炮车",
+      "type": "辅助",
+      "effect": "两格内空位放永久木桩，持续本场战斗；消耗",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "与架炮相同，曼哈顿距离两格内的空位放木桩，挡路并作炮架。不会按回合消失，战斗结束清除；本关消耗。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "key": "c_ccd811307369",
+    "status": "待审查",
+    "original": {
+      "name": "机关炮架",
+      "effect": "两格内空位放永久木桩，持续本场战斗；消耗",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "consume": true,
+      "enabled": true,
+      "detail": "与架炮相同，曼哈顿距离两格内的空位放木桩，挡路并作炮架。不会按回合消失，战斗结束清除；本关消耗。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 3,
+    "cap": 8
+  },
+  {
+    "id": "reload",
+    "name": "装填",
+    "cost": 1,
+    "role": "炮车",
+    "type": "辅助",
+    "effect": "本回合下次炮击伤害+1；若击杀，抽1张",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "只强化本回合下一张成功打出的炮击，不强化其他攻击。无效目标不消耗装填；击杀时抽1张。未使用则回合结束失效，重复使用刷新1次，不叠加。",
+    "note": "【保留 · 普通】沿用单次加伤与击杀回调。给炮形态提供有条件补牌，避免把击杀抽牌设为常驻能力。\n仅成功打出炮击才消耗增益。重复使用只刷新，不叠加。未使用则回合结束清除，满手不补抽。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "reload",
+      "name": "装填",
+      "cost": 1,
+      "role": "炮车",
+      "type": "辅助",
+      "effect": "本回合下次炮击伤害+1；若击杀，抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "只强化本回合下一张成功打出的炮击，不强化其他攻击。无效目标不消耗装填；击杀时抽1张。未使用则回合结束失效，重复使用刷新1次，不叠加。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "key": "c_d0d8309f6790",
+    "status": "待审查",
+    "original": {
+      "name": "装填",
+      "effect": "本回合下次炮击伤害+1；若击杀，抽1张",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "只强化本回合下一张成功打出的炮击，不强化其他攻击。无效目标不消耗装填；击杀时抽1张。未使用则回合结束失效，重复使用刷新1次，不叠加。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "pursuit",
+    "name": "追斩",
+    "cost": 1,
+    "role": "马",
+    "type": "攻击",
+    "effect": "相邻敌子1点伤害；仅击杀时抽1张",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】沿用击杀事件。与进击同为补刀，一张留位，一张进格，便于规避危险落点。\n破甲未击杀不抽牌。保持原位，不增加主动位移次数，也不触发落点状态。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 马",
+    "base": {
+      "id": "pursuit",
+      "name": "追斩",
+      "cost": 1,
+      "role": "马",
+      "type": "攻击",
+      "effect": "相邻敌子1点伤害；仅击杀时抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_7ea9fde4808f",
+    "status": "待审查",
+    "original": {
+      "name": "追斩",
+      "effect": "相邻敌子1点伤害；仅击杀时抽1张",
+      "role": "马",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "shock",
+    "name": "震退",
+    "cost": 1,
+    "role": "将",
+    "type": "攻击",
+    "effect": "周围3×3或正交2格选一敌子，1伤并推1格",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】复用推离判定拆阵。需要同步预览推后是否露出新的车线或炮线。\n先按原位置结算伤害。目标存活且后方为空才推动，伤害被护甲挡完仍可推。推动后重算保护线。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "shock",
+      "name": "震退",
+      "cost": 1,
+      "role": "将",
+      "type": "攻击",
+      "effect": "周围3×3或正交2格选一敌子，1伤并推1格",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_3103374732fa",
+    "status": "待审查",
+    "original": {
+      "name": "震退",
+      "effect": "周围3×3或正交2格选一敌子，1伤并推1格",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "breath",
+    "name": "调息",
+    "cost": 0,
+    "role": "通用",
+    "type": "辅助",
+    "effect": "当前能量+1；本关消耗",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】一次性回气可直接沿用。允许多打一张低费牌，同时限制无限循环。\n立即生效，剩余气不保留至下回合。本战用后移除，不能经洗牌再次抽回。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "breath",
+      "name": "调息",
+      "cost": 0,
+      "role": "通用",
+      "type": "辅助",
+      "effect": "当前能量+1；本关消耗",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "key": "c_f52220636bab",
+    "status": "待审查",
+    "original": {
+      "name": "调息",
+      "effect": "当前能量+1；本关消耗",
+      "role": "通用",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "consume": true,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "retreat_strike",
+    "name": "回马枪",
+    "cost": 1,
+    "role": "马",
+    "type": "攻击",
+    "effect": "选正交相邻一敌，向反方向退1格并抽1张，再对该敌造成1伤。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "退路必须为空。按移动后的保护关系与落点效果结算攻击。是否击杀均只计一次主动位移。",
+    "note": "【调整 · 普通】现有先退后攻可复用，补上位移抽牌。退步可能截断守卫，使选方向有实际价值。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 马",
+    "base": {
+      "id": "retreat_strike",
+      "name": "回马枪",
+      "cost": 1,
+      "role": "马",
+      "type": "攻击",
+      "effect": "向目标反方向退1格再造成1伤，退路需空；不抽牌",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_fb753882b417",
+    "status": "待审查",
+    "original": {
+      "name": "回马枪",
+      "effect": "向目标反方向退1格再造成1伤，退路需空；不抽牌",
+      "role": "马",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "knight_assault",
+    "name": "马踏连营",
+    "cost": 2,
+    "role": "马",
+    "type": "攻击",
+    "effect": "攻击合法马步上的一敌，造成2伤。击杀后进入其位置并抽1张。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "遵守蹩马腿。先扣护甲再判击杀，未击杀不进格、不抽牌。落地后再触发位置状态。",
+    "note": "【调整 · 稀有】沿用击杀进格，新增抽牌。兼有突进和破甲能力，建议中段开始出现。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 马",
+    "base": {
+      "id": "knight_assault",
+      "name": "马踏连营",
+      "cost": 2,
+      "role": "马",
+      "type": "攻击",
+      "effect": "马步攻击2伤，遵守蹩腿；击杀后进入目标格，不抽牌",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_4956272a458d",
+    "status": "待审查",
+    "original": {
+      "name": "马踏连营",
+      "effect": "马步攻击2伤，遵守蹩腿；击杀后进入目标格，不抽牌",
+      "role": "马",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "稀有"
+    },
+    "first": 3,
+    "cap": 8
+  },
+  {
+    "id": "deploy",
+    "name": "展开",
+    "cost": 1,
+    "role": "炮车",
+    "type": "辅助",
+    "effect": "由车转为炮。每战首次打出「展开」抽至多3张。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "只在车形态使用。手满停止，未抽的留在牌库。切换不算移动，不重置免费步。本牌可循环抽回。",
+    "note": "【调整 · 普通】取消原消耗，首次奖励改按战记录。转进之后能够再次架炮，反复切换不能反复抽3张。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "deploy",
+      "name": "展开",
+      "cost": 1,
+      "role": "炮车",
+      "type": "辅助",
+      "effect": "行军→攻击；本回合首次展开抽3张；消耗",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "仅炮车行军姿态可用。进入攻击姿态；每回合首次进入时抽3张，超出6张需弃牌。使用后本关移除，下关恢复。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "key": "c_a04be5896359",
+    "status": "待审查",
+    "original": {
+      "name": "展开",
+      "effect": "行军→攻击；本回合首次展开抽3张；消耗",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "consume": true,
+      "enabled": true,
+      "detail": "仅炮车行军姿态可用。进入攻击姿态；每回合首次进入时抽3张，超出6张需弃牌。使用后本关移除，下关恢复。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "pack",
+    "name": "转进",
+    "cost": 2,
+    "role": "炮车",
+    "type": "移动",
+    "effect": "炮形态正交移动1格后转成车，不抽牌。车形态直走1至2格，抽1张。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "加入炮车初始牌组1张。按移动前形态确定距离与抽牌，沿途及落点须空。移动成功后切姿态，不占用也不刷新免费步。",
+    "note": "【调整 · 普通】沿用转进的牌号，改为选落点。让炮能脱离阵地，车开局抽到也有用途，须校验无路时不能原地切换。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "pack",
+      "name": "转进",
+      "cost": 0,
+      "role": "炮车",
+      "type": "辅助",
+      "effect": "攻击→行军；不抽牌，保留免费移动额度",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "key": "c_7ab2d63c945f",
+    "status": "待审查",
+    "original": {
+      "name": "转进",
+      "effect": "攻击→行军；不抽牌，保留免费移动额度",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "普通"
+    },
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "tuna",
+    "name": "吐纳",
+    "cost": 3,
+    "role": "将",
+    "type": "辅助",
+    "effect": "下回合起连续3回合能量+1；消耗",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": true,
+    "detail": "使用当回合不返还能量。接下来3个玩家回合各以4能量开始；再次使用延长3回合，不叠加增量。过关清除。消耗：使用后本关移除，下关恢复。",
+    "note": "【保留 · 普通】已有持续计时可复用。赶路时提早投入，换取接敌后的连续爆发，短战有明显机会成本。\n当回合不返气。重复使用延长3回合，不叠加每回合增量，战斗结束清除。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "tuna",
+      "name": "吐纳",
+      "cost": 3,
+      "role": "将",
+      "type": "辅助",
+      "effect": "下回合起连续3回合能量+1；消耗",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "使用当回合不返还能量。接下来3个玩家回合各以4能量开始；再次使用延长3回合，不叠加增量。过关清除。消耗：使用后本关移除，下关恢复。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_6ab005534014",
+    "status": "待审查",
+    "original": {
+      "name": "吐纳",
+      "effect": "下回合起连续3回合能量+1；消耗",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 3,
+      "consume": true,
+      "enabled": true,
+      "detail": "使用当回合不返还能量。接下来3个玩家回合各以4能量开始；再次使用延长3回合，不叠加增量。过关清除。消耗：使用后本关移除，下关恢复。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "treasure_king_step",
+    "name": "将步",
+    "cost": 0,
+    "role": "通用",
+    "type": "移动",
+    "effect": "临时正交移动1格，不占免费步，不抽牌。",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": false,
+    "detail": "由行军虎符生成，落点须空。使用、过牌或回合末移除，不入牌库。花3气过牌仍抽1张。",
+    "note": "【调整 · 衍生】可沿用临时牌生命周期。继续允许帅额外调整站位，维持移动与抽牌分离。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 衍生",
+    "base": {
+      "id": "treasure_king_step",
+      "name": "将步",
+      "cost": 0,
+      "role": "通用",
+      "type": "移动",
+      "effect": "临时：正交移动1格，不占移动额度；使用不抽牌，使用或回合末移除；过牌仍3费抽1张且移除",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_4526176df3b8",
+    "status": "待审查",
+    "original": {
+      "name": "将步",
+      "effect": "临时：正交移动1格，不占移动额度；使用不抽牌，使用或回合末移除；过牌仍3费抽1张且移除",
+      "role": "通用",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 0,
+      "consume": true,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "衍生"
+    },
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "treasure_transfer",
+    "name": "转移",
+    "cost": 0,
+    "role": "通用",
+    "type": "移动",
+    "effect": "临时正交移动1格，不占免费步。车形态抽1张，炮形态不抽。",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": false,
+    "detail": "由游击轮轴生成，按打出时的形态判定。使用、过牌或回合末移除，不入牌库。花3气过牌仍抽1张。",
+    "note": "【调整 · 衍生】沿用临时牌并接入车的移动抽牌。每回合生成次数由状态限制，避免反复切形态刷牌。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 衍生",
+    "base": {
+      "id": "treasure_transfer",
+      "name": "转移",
+      "cost": 0,
+      "role": "通用",
+      "type": "移动",
+      "effect": "临时：正交移动1格，不占移动额度；使用不抽牌，使用或回合末移除；过牌仍3费抽1张且移除",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_3db19a387cf8",
+    "status": "待审查",
+    "original": {
+      "name": "转移",
+      "effect": "临时：正交移动1格，不占移动额度；使用不抽牌，使用或回合末移除；过牌仍3费抽1张且移除",
+      "role": "通用",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 0,
+      "consume": true,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "衍生"
+    },
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "__free_king",
+    "name": "帅步",
+    "cost": 0,
+    "role": "将",
+    "type": "移动",
+    "effect": "每回合免费正交移动1格，移动不抽牌。回合结束抽至多2张。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "零手牌开局。免费步独立生成，不占手牌位。不论是否移动均在回合结束补牌，满手停止。 马行、车行等额外位移也不抽牌。",
+    "note": "【调整 · 基础】分离移动与补牌，减少原地往返。需更新首回合提示及教学给牌顺序。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 基础行动",
+    "base": {
+      "id": "__free_king",
+      "name": "帅步",
+      "cost": 0,
+      "role": "将",
+      "type": "移动",
+      "effect": "免费正交走1格，每回合1次，移动抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "按回合生成，不占用抽牌堆。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_80ad33c3c065",
+    "status": "待审查",
+    "original": {
+      "name": "帅步",
+      "effect": "免费正交走1格，每回合1次，移动抽1张",
+      "role": "将",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 0,
+      "consume": false,
+      "enabled": true,
+      "detail": "按回合生成，不占用抽牌堆。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "基础"
+    },
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "__free_horse",
+    "name": "马步",
+    "cost": 0,
+    "role": "马",
+    "type": "移动",
+    "effect": "每回合免费走一次马步，遵守蹩马腿。移动抽1张，回合结束不抽。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "开局0手牌，免费步独立生成。每次主动位移成功抽1张，击杀进格也算。手满仍可移动，受击撤退不抽。",
+    "note": "【调整 · 基础】保留现有马步判定，统一接入主动位移抽牌。可测被堵腿时能否用3气过牌解围。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 基础行动",
+    "base": {
+      "id": "__free_horse",
+      "name": "马步",
+      "cost": 0,
+      "role": "马",
+      "type": "移动",
+      "effect": "免费马步，遵守蹩腿，每回合1次，移动抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "按回合生成，不占用抽牌堆。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_16f31feb5d0b",
+    "status": "待审查",
+    "original": {
+      "name": "马步",
+      "effect": "免费马步，遵守蹩腿，每回合1次，移动抽1张",
+      "role": "马",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 0,
+      "consume": false,
+      "enabled": true,
+      "detail": "按回合生成，不占用抽牌堆。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "基础"
+    },
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "__free_artillery_march",
+    "name": "行军",
+    "cost": 0,
+    "role": "炮车",
+    "type": "移动",
+    "effect": "车形态免费正交直走1至3格，不能穿透，移后抽1张。回合结束抽至多1张。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "零手牌以车形态开局。与炮步共享每回合一次免费步。回合结束两形态合计只补1张，手满停止。",
+    "note": "【调整 · 基础】把两格改成三格，扩大横向找炮线的范围。应同步调整落点高亮和路径判断。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 基础行动",
+    "base": {
+      "id": "__free_artillery_march",
+      "name": "行军",
+      "cost": 0,
+      "role": "炮车",
+      "type": "移动",
+      "effect": "免费正交走1–2格，不穿透，每回合1次，移动抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "按回合生成，不占用抽牌堆。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_96a550c591ea",
+    "status": "待审查",
+    "original": {
+      "name": "行军",
+      "effect": "免费正交走1–2格，不穿透，每回合1次，移动抽1张",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 0,
+      "consume": false,
+      "enabled": true,
+      "detail": "按回合生成，不占用抽牌堆。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "基础"
+    },
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "__free_artillery_attack",
+    "name": "炮步",
+    "cost": 0,
+    "role": "炮车",
+    "type": "移动",
+    "effect": "炮形态免费正交移动1格，移动不抽牌。回合结束抽至多1张。",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": false,
+    "detail": "与行军共享每回合一次免费步。切形态不增加次数，回合末只补一次。炮击击杀补牌需另有牌效。",
+    "note": "【调整 · 基础】保留炮的小步修正，关闭移动抽牌。回合末补给可防止缺少转进时断抽。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 基础行动",
+    "base": {
+      "id": "__free_artillery_attack",
+      "name": "炮步",
+      "cost": 0,
+      "role": "炮车",
+      "type": "移动",
+      "effect": "攻击姿态免费正交走1格，移动抽1张，每回合一次",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "按回合生成，不占用抽牌堆。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_70279aa84b5c",
+    "status": "待审查",
+    "original": {
+      "name": "炮步",
+      "effect": "攻击姿态免费正交走1格，移动抽1张，每回合一次",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 0,
+      "consume": false,
+      "enabled": true,
+      "detail": "按回合生成，不占用抽牌堆。",
+      "note": ""
+    },
+    "proof": "",
+    "risk": "",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "基础"
+    },
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "name": "增援",
+    "effect": "敌方河岸外侧增加二卒。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "每取一次再增两卒。与「抢渡」同时存在时，先核对敌方河岸能否容纳全部开局卒。",
+    "note": "【调整 · 增兵】试演已有两卒布阵。需按份数逐次放置，让玩家能主动堆出适合范围攻击的密集阵容。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 1,
+    "cap": 3,
+    "id": "enemy_001",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 增兵",
+    "proof": "",
+    "base": {
+      "name": "增援",
+      "effect": "敌方河岸外侧增加二卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：绕过它，或借它作炮架。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_001",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_39d1382ec9a8",
+    "status": "待审查",
+    "original": {
+      "name": "增援",
+      "effect": "敌方河岸外侧增加二卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：绕过它，或借它作炮架。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "宫卫",
+    "effect": "在九宫合法空位加一士，最多双士。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "每份补一士，仍以两士为限。士按斜走一步的吃法提供守卫，能否护将取决于实际站位。",
+    "note": "【调整 · 增兵】旧名「守卫」易与基础规则混淆，建议改名「宫卫」。双士已齐就跳过本候选。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 1,
+    "cap": 2,
+    "id": "enemy_003",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 增兵",
+    "proof": "",
+    "base": {
+      "name": "守卫",
+      "effect": "在九宫合法空位加一士，最多双士。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：从另一翼抢入，避免久留宫心。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_003",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_f552a573239f",
+    "status": "待审查",
+    "original": {
+      "name": "守卫",
+      "effect": "在九宫合法空位加一士，最多双士。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：从另一翼抢入，避免久留宫心。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "象兵",
+    "effect": "在敌方半场的合法象位加一象。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "每份在空的合法象位增一象。堵住象眼就能切断该方向的保护。",
+    "note": "【调整 · 增兵】可沿用现有象位表，需逐份找空位。象的生命较厚，重复上限先试两份。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 1,
+    "cap": 2,
+    "id": "enemy_004",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 增兵",
+    "proof": "",
+    "base": {
+      "name": "象兵",
+      "effect": "在敌方半场的合法象位加一象。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：堵象眼，或趁它不能过河时换线。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_004",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_7af7130e8082",
+    "status": "待审查",
+    "original": {
+      "name": "象兵",
+      "effect": "在敌方半场的合法象位加一象。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：堵象眼，或趁它不能过河时换线。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "骑兵",
+    "effect": "在敌阵侧翼加两匹两命马。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "每份左右各添一马，分别占用空位。两命为基础生命，后续照常计入马的加命效果。",
+    "note": "【调整 · 增兵】现有侧翼布阵可扩为两批。四马同时封点有风险，预览要标出起步时仍可走的安全格。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 1,
+    "cap": 2,
+    "id": "enemy_005",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 增兵",
+    "proof": "",
+    "base": {
+      "name": "骑兵",
+      "effect": "在敌阵侧翼加两匹两命马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：观察马腿，逼它被自家卒挡住。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_005",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_b4aeaebf3c7a",
+    "status": "待审查",
+    "original": {
+      "name": "骑兵",
+      "effect": "在敌阵侧翼加两匹两命马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：观察马腿，逼它被自家卒挡住。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "隔岸炮",
+    "effect": "加一门后排炮，与一枚卒对齐。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "每份选一枚卒所在的列放一门炮，优先选择不同列。炮与目标之间恰有一子才能提供保护。",
+    "note": "【调整 · 增兵】已有按卒选列的逻辑。需排除缺卒和无合法后排位的阵容，重复时可让玩家决定是否接受多条炮线。",
+    "id": "enemy_006",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 增兵",
+    "proof": "",
+    "base": {
+      "name": "隔岸炮",
+      "effect": "加一门后排炮，与一枚卒对齐。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：拆卒或另塞一子，破坏炮线。",
+      "note": "",
+      "id": "enemy_006",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_46f7a6a99fcc",
+    "status": "待审查",
+    "original": {
+      "name": "隔岸炮",
+      "effect": "加一门后排炮，与一枚卒对齐。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：拆卒或另塞一子，破坏炮线。",
+      "note": ""
+    },
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 1,
+    "cap": 2
+  },
+  {
+    "name": "巡边车",
+    "effect": "加一辆边车，首轮不得直指玩家。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "两次选取优先分居两翼。每辆新车都要避开与玩家起点同一行或列。",
+    "note": "【调整 · 增兵】现成边车布阵可复用。双车会同时封线和保护同排友军，须检验开局退路。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 1,
+    "cap": 2,
+    "id": "enemy_007",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 增兵",
+    "proof": "",
+    "base": {
+      "name": "巡边车",
+      "effect": "加一辆边车，首轮不得直指玩家。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：借现有棋子遮线，从侧面切入。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_007",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_8eea5a90b621",
+    "status": "待审查",
+    "original": {
+      "name": "巡边车",
+      "effect": "加一辆边车，首轮不得直指玩家。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：借现有棋子遮线，从侧面切入。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "催阵",
+    "effect": "敌方棋子的初始移动倒计时和后续移动间隔各减 1，最低为 1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "新援军同样生效。只改变移动节奏，倒计时归零也不追加一次即时攻击。",
+    "note": "【调整 · 其他机制】试演支持全军加速。兵多后收益成倍增加，放至第5战胜后，避免过早覆盖「冲锋」的作用。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "其他机制"
+    },
+    "first": 5,
+    "cap": 1,
+    "id": "enemy_010",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 其他机制",
+    "proof": "",
+    "base": {
+      "name": "催阵",
+      "effect": "敌方棋子的初始移动倒计时和后续移动间隔各减 1，最低为 1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_010",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_5987aa330d61",
+    "status": "待审查",
+    "original": {
+      "name": "催阵",
+      "effect": "敌方棋子的初始移动倒计时和后续移动间隔各减 1，最低为 1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "坚城",
+    "effect": "敌将生命加 5",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "每份令敌将的初始生命和生命上限各加5，累计最多加25。选取前显示下一战敌将的总生命。",
+    "note": "【调整 · 生命强化】试演已按份数叠加。第3战胜后再开放，给玩家先拿到两轮输出牌的机会，避免开局只靠短剑刮血。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "生命强化"
+    },
+    "first": 3,
+    "cap": 5,
+    "id": "enemy_012",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 生命强化",
+    "proof": "",
+    "base": {
+      "name": "坚城",
+      "effect": "敌将生命加 5",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "可以用于在后期增加过关难度，比如固定在第三关刷出三张一样的“坚城”，实际效果就是在第三关之后敌将生命上限增加",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 5,
+      "id": "enemy_012",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_1364fc2b4e6d",
+    "status": "待审查",
+    "original": {
+      "name": "坚城",
+      "effect": "敌将生命加 5",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "可以用于在后期增加过关难度，比如固定在第三关刷出三张一样的“坚城”，实际效果就是在第三关之后敌将生命上限增加",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 5
+    }
+  },
+  {
+    "name": "窄袖",
+    "effect": "手牌上限由 6 变为 5，超出时自己弃。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "手牌",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：先打低费牌，腾出手位。",
+    "note": "【暂退 · 其他机制】强制弃牌与满手停抽冲突。先在演武场保留五张上限作为容量测试。\n旧版超过五张需手动弃牌，若复测应改成五张时停止抽牌，未抽的牌留在牌库。",
+    "id": "enemy_017",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 通用敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "窄袖",
+      "effect": "手牌上限由 6 变为 5，超出时自己弃。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先打低费牌，腾出手位。",
+      "note": "",
+      "id": "enemy_017",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_d139ee9bb26c",
+    "status": "待审查",
+    "original": {
+      "name": "窄袖",
+      "effect": "手牌上限由 6 变为 5，超出时自己弃。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先打低费牌，腾出手位。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "name": "缓报",
+    "effect": "每战首张抽到的非移动牌可看，下一回合才可用。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "手牌",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "按实际抽到的那张牌计算。同名牌仍可使用，起手直接配好的牌不计入。",
+    "note": "【暂退 · 其他机制】试演可按单张牌冻结，但马首轮通常只抽一张，容易整回合失去攻击选择。\n仅冻结首次抽到的那张非移动牌，同名其他牌不受影响。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_018",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 通用敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "缓报",
+      "effect": "每战首张抽到的非移动牌可看，下一回合才可用。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "按实际抽到的那张牌计算。同名牌仍可使用，起手直接配好的牌不计入。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_018",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_e19b79c53360",
+    "status": "待审查",
+    "original": {
+      "name": "缓报",
+      "effect": "每战首张抽到的非移动牌可看，下一回合才可用。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "按实际抽到的那张牌计算。同名牌仍可使用，起手直接配好的牌不计入。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "缺页",
+    "effect": "每战开局从自己的牌组中自选一张牌暂时封存，战后归还。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "手牌",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "在试演设置中自选一张牌。若手牌和牌堆中有同名牌，优先封存手牌中的一张，原始预设不变。",
+    "note": "【暂退 · 其他机制】已有封存逻辑。玩家可反复封掉基础牌来精简牌组，收益接近免费删牌，难以作为稳定代价。\n开战前自选一张牌暂时移出本战，结束后归还，牌组不永久改变。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_019",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 通用敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "缺页",
+      "effect": "每战开局从自己的牌组中自选一张牌暂时封存，战后归还。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "在试演设置中自选一张牌。若手牌和牌堆中有同名牌，优先封存手牌中的一张，原始预设不变。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_019",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_0f51b130f4ee",
+    "status": "待审查",
+    "original": {
+      "name": "缺页",
+      "effect": "每战开局从自己的牌组中自选一张牌暂时封存，战后归还。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "在试演设置中自选一张牌。若手牌和牌堆中有同名牌，优先封存手牌中的一张，原始预设不变。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "断简",
+    "effect": "专属牌和负面牌可选数量-1，最低1",
+    "role": "通用",
+    "side": "敌策",
+    "type": "手牌",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "在演武场点「模拟战后选牌」，两组候选各减少一张，最低保留一张。可跳过，或同时选一张专属牌和一条敌策。",
+    "note": "【暂退 · 其他机制】现有逻辑只在工坊模拟选牌中生效。减少选项会让高级奖励失去合法搭配，九战先停抽。\n旧版同时缩减两组候选。新版战后必须选敌策，回血或删牌也要能看全三项。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_020",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 通用敌策",
+    "proof": "工坊 fe18da31 · workshop/static/app.js · awards · 浏览器验证两组各 2 选 1、只选一组拦截、成对加入及跳过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "断简",
+      "effect": "专属牌和负面牌可选数量-1，最低1",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "在演武场点「模拟战后选牌」，两组候选各减少一张，最低保留一张。可跳过，或同时选一张专属牌和一条敌策。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_020",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/static/app.js · awards · 浏览器验证两组各 2 选 1、只选一组拦截、成对加入及跳过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_f5dc7d95dc4c",
+    "status": "待审查",
+    "original": {
+      "name": "断简",
+      "effect": "专属牌和负面牌可选数量-1，最低1",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "在演武场点「模拟战后选牌」，两组候选各减少一张，最低保留一张。可跳过，或同时选一张专属牌和一条敌策。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "行囊",
+    "effect": "每战洗牌堆底放一张「杂物」，抽到后可 0 气移除，不补抽。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "手牌",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：短战能赶在抽到它之前结束。“行囊”牌可以反复选择，导致牌堆冗杂。",
+    "note": "【暂退 · 其他机制】演武场已有叠加逻辑。四张起步的马比七张起步的帅更早摸到杂物，职业代价相差过大。\n每份在牌堆底加一张杂物，抽到后可免费移除，不补抽。",
+    "params": {},
+    "first": 1,
+    "cap": 3,
+    "id": "enemy_021",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 通用敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "行囊",
+      "effect": "每战洗牌堆底放一张「杂物」，抽到后可 0 气移除，不补抽。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：短战能赶在抽到它之前结束。“行囊”牌可以反复选择，导致牌堆冗杂。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 3,
+      "id": "enemy_021",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_d93e586bd71e",
+    "status": "待审查",
+    "original": {
+      "name": "行囊",
+      "effect": "每战洗牌堆底放一张「杂物」，抽到后可 0 气移除，不补抽。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：短战能赶在抽到它之前结束。“行囊”牌可以反复选择，导致牌堆冗杂。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 3
+    }
+  },
+  {
+    "name": "留一手",
+    "effect": "每回合结束最多保留四张普通手牌，其余自选弃置。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "手牌",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：提前使用延续牌，保留下一步的组合。",
+    "note": "【暂退 · 其他机制】与满手停抽和花1气主动弃牌的时机冲突，且会让赶路中的帅反复处理弃牌。\n旧版在结束回合时强制把普通手牌弃至四张，临时牌不计。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_022",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 通用敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "留一手",
+      "effect": "每回合结束最多保留四张普通手牌，其余自选弃置。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前使用延续牌，保留下一步的组合。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_022",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_2e45e08445cc",
+    "status": "待审查",
+    "original": {
+      "name": "留一手",
+      "effect": "每回合结束最多保留四张普通手牌，其余自选弃置。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前使用延续牌，保留下一步的组合。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "气短",
+    "effect": "每逢第 3、6、9…回合少回 1 气，提前一回合提示。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "手牌",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：把高费动作留给前两轮。",
+    "note": "【暂退 · 其他机制】已有周期计数，但固定少1气会让所有3气牌在这些回合都难以使用。改用敌军定时进场施压更直观。\n旧版按战斗回合计数，第3、6、9等回合少回1气，提前一轮提示。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_023",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 通用敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "气短",
+      "effect": "每逢第 3、6、9…回合少回 1 气，提前一回合提示。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：把高费动作留给前两轮。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_023",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_80c3fb32945c",
+    "status": "待审查",
+    "original": {
+      "name": "气短",
+      "effect": "每逢第 3、6、9…回合少回 1 气，提前一回合提示。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：把高费动作留给前两轮。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "拖泥",
+    "effect": "每回合第三张移动牌额外花 1 气。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "手牌",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "只加价第三张，第四张恢复原价。免费步和攻击附带的位移不计入移动牌张数。",
+    "note": "【暂退 · 其他机制】需区分移动牌、免费步和附带位移。马为获得落点奖励主动多走时被加价，会压缩移动构筑。\n只对当回合第三张移动牌加价，免费步和攻击附带的位移不计。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_024",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 通用敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "拖泥",
+      "effect": "每回合第三张移动牌额外花 1 气。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "只加价第三张，第四张恢复原价。免费步和攻击附带的位移不计入移动牌张数。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_024",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_01e17bdf5b91",
+    "status": "待审查",
+    "original": {
+      "name": "拖泥",
+      "effect": "每回合第三张移动牌额外花 1 气。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "手牌",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "只加价第三张，第四张恢复原价。免费步和攻击附带的位移不计入移动牌张数。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "重甲",
+    "effect": "每战前三回合，主动位移合计每回合限2次。",
+    "role": "将",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "",
+    "note": "【暂退 · 其他机制】现有计数可保留试演。帅初期很少连走三次，后期却会直接压制玩家刚构筑出的突进组合。\n前三回合每轮计两次主动位移，受击撤退不计。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_025",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 将敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "重甲",
+      "effect": "每战前三回合，主动位移合计每回合限2次。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_025",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_6426b8f2df2b",
+    "status": "待审查",
+    "original": {
+      "name": "重甲",
+      "effect": "每战前三回合，主动位移合计每回合限2次。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "孤旗",
+    "effect": "每战第一次使用续命后，下回合少回 1 气。",
+    "role": "将",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：在威胁较小的回合治疗。",
+    "note": "【暂退 · 其他机制】试演有单卡触发记录。删掉续命便能规避全部代价，也削弱帅主动安排失血与回复的乐趣。\n仅每战首次使用续命会影响下一轮，其他治疗不触发。",
+    "id": "enemy_026",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 将敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "孤旗",
+      "effect": "每战第一次使用续命后，下回合少回 1 气。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：在威胁较小的回合治疗。",
+      "note": "",
+      "id": "enemy_026",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_c9486e211cb0",
+    "status": "待审查",
+    "original": {
+      "name": "孤旗",
+      "effect": "每战第一次使用续命后，下回合少回 1 气。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：在威胁较小的回合治疗。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "name": "折缰",
+    "effect": "每战马行和车行合计最多成功使用两次。",
+    "role": "将",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：保留最后一次给九宫，帅步照常。",
+    "note": "【暂退 · 其他机制】现有试演按牌名计数。在帅移动已不抽牌的条件下再限次，会让两张初始牌长期滞留手中。\n马行和车行共用两次额度，帅的免费步照常。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_029",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 将敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "折缰",
+      "effect": "每战马行和车行合计最多成功使用两次。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：保留最后一次给九宫，帅步照常。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_029",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_c35779a69e21",
+    "status": "待审查",
+    "original": {
+      "name": "折缰",
+      "effect": "每战马行和车行合计最多成功使用两次。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：保留最后一次给九宫，帅步照常。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "破旗",
+    "effect": "每战第一次受到实际伤害后，生命上限降低 1，最低为 1。",
+    "role": "将",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：提前用固守。",
+    "note": "【暂退 · 其他机制】旧试演按战斗记录。跨战保留生命后，结算上限恢复会增加额外解释成本，且削弱帅的回血空间。\n仅受敌方攻击实际掉命时触发，主动命耗与固守抵挡不计。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_030",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 将敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "破旗",
+      "effect": "每战第一次受到实际伤害后，生命上限降低 1，最低为 1。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前用固守。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_030",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_94df828fc61c",
+    "status": "待审查",
+    "original": {
+      "name": "破旗",
+      "effect": "每战第一次受到实际伤害后，生命上限降低 1，最低为 1。",
+      "role": "将",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前用固守。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "惜力",
+    "effect": "每战最多三次额外主动位移，免费马步不计。",
+    "role": "马",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：保留一次给进击收尾，计数按动作。",
+    "note": "【暂退 · 其他机制】试演有逐次记录。限制整场位移会让后半场的移动抽牌体系提前停转。\n按成功位移次数消耗额度，免费马步不计，击杀进格也会占用一次。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_031",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 马敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "惜力",
+      "effect": "每战最多三次额外主动位移，免费马步不计。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：保留一次给进击收尾，计数按动作。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_031",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_c194573f3add",
+    "status": "待审查",
+    "original": {
+      "name": "惜力",
+      "effect": "每战最多三次额外主动位移，免费马步不计。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：保留一次给进击收尾，计数按动作。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "远袭",
+    "effect": "每回合从第 3 次主动位移完成起，本回合造成的伤害减 1，最低为 0。",
+    "role": "马",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "再移动不叠加，下一回合清零。先移动再攻击的回马枪按移动后的次数结算。",
+    "note": "【暂退 · 其他机制】保留已确认的单次扣减规则。与新守卫同时出现会让多次移动后的低伤连击过难破甲，先留作压力测试。\n本回合从第3次主动位移后每次造成的伤害只减1，最低0。继续位移不增加减值，下回合清零。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_032",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 马敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "远袭",
+      "effect": "每回合从第 3 次主动位移完成起，本回合造成的伤害减 1，最低为 0。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "再移动不叠加，下一回合清零。先移动再攻击的回马枪按移动后的次数结算。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_032",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_d1e7a10bd1f2",
+    "status": "待审查",
+    "original": {
+      "name": "远袭",
+      "effect": "每回合从第 3 次主动位移完成起，本回合造成的伤害减 1，最低为 0。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "再移动不叠加，下一回合清零。先移动再攻击的回马枪按移动后的次数结算。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "疲倦",
+    "effect": "每回合前两次主动位移照常抽牌，从第 3 次起，位移不再附带抽牌。",
+    "role": "马",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "",
+    "note": "【暂退 · 其他机制】试演已有计数。马回合结束不再抽牌，直接切断移动补牌会让专属移动牌失去吸引力。\n前两次主动位移正常抽牌，从第三次起停止位移附带抽牌，下一回合重置。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_033",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 马敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "疲倦",
+      "effect": "每回合前两次主动位移照常抽牌，从第 3 次起，位移不再附带抽牌。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_033",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_a488144c48f8",
+    "status": "待审查",
+    "original": {
+      "name": "疲倦",
+      "effect": "每回合前两次主动位移照常抽牌，从第 3 次起，位移不再附带抽牌。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "狭道",
+    "effect": "开局在马正上方一格放置木桩，挡住向前的马腿。首轮结束时撤去。",
+    "role": "马",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "可以向侧面跳。若正上方已有棋子或超出棋盘，不重复放置，也不改放到其他方向。",
+    "note": "【暂退 · 其他机制】试演可复用作蹩马腿教学。固定开局相同且挡住向前落点，不适合反复出现在九战中。\n只在起点正前方合法空格放一根木桩，首轮结束撤去。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_035",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 马敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "狭道",
+      "effect": "开局在马正上方一格放置木桩，挡住向前的马腿。首轮结束时撤去。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "可以向侧面跳。若正上方已有棋子或超出棋盘，不重复放置，也不改放到其他方向。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_035",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_6058867e8d13",
+    "status": "待审查",
+    "original": {
+      "name": "狭道",
+      "effect": "开局在马正上方一格放置木桩，挡住向前的马腿。首轮结束时撤去。",
+      "role": "马",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "可以向侧面跳。若正上方已有棋子或超出棋盘，不重复放置，也不改放到其他方向。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "重轴",
+    "effect": "每战前2回合，行军免费步最远一格。",
+    "role": "炮车",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：先校准纵线，第 3 回合恢复正常行军距离。",
+    "note": "【暂退 · 其他机制】旧试演按距离判断。新车形态正要验证三格机动性，先移除此干扰项。\n前两回合仅压缩车形态的免费步，转进本身的移动距离不变。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_038",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 炮车敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "重轴",
+      "effect": "每战前2回合，行军免费步最远一格。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先校准纵线，第 3 回合恢复正常行军距离。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_038",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_c96e18fb4075",
+    "status": "待审查",
+    "original": {
+      "name": "重轴",
+      "effect": "每战前2回合，行军免费步最远一格。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先校准纵线，第 3 回合恢复正常行军距离。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "短桩",
+    "effect": "普通架炮的木桩由三回合缩短至两回合。",
+    "role": "炮车",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：晚一轮再架，或改借敌卒。",
+    "note": "【暂退 · 其他机制】试演可控制木桩寿命。只削弱一张牌，删除该牌后代价消失，难以与增兵公平比较。\n旧版只缩短普通架炮生成的木桩，机关炮架不受影响。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "enemy_039",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 炮车敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "短桩",
+      "effect": "普通架炮的木桩由三回合缩短至两回合。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：晚一轮再架，或改借敌卒。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "enemy_039",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_3eec850c5205",
+    "status": "待审查",
+    "original": {
+      "name": "短桩",
+      "effect": "普通架炮的木桩由三回合缩短至两回合。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：晚一轮再架，或改借敌卒。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "换防",
+    "effect": "每回合第二次切换姿态额外花 1 气。",
+    "role": "炮车",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：提前决定落脚姿态，转进仍不重置免费步。",
+    "note": "【暂退 · 其他机制】新版转进已需2气，配合展开刚好3气。再加价会直接阻断一次完整转换，旧计数还需排除未换形的移动。\n每轮仅第二次成功切换形态多花1气，车形态直接使用转进不算切换。",
+    "id": "enemy_040",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 炮车敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "换防",
+      "effect": "每回合第二次切换姿态额外花 1 气。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前决定落脚姿态，转进仍不重置免费步。",
+      "note": "",
+      "id": "enemy_040",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_630508835d03",
+    "status": "待审查",
+    "original": {
+      "name": "换防",
+      "effect": "每回合第二次切换姿态额外花 1 气。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：提前决定落脚姿态，转进仍不重置免费步。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "name": "余震",
+    "effect": "每战首次攻击姿态炮击后，当回合不能转进。",
+    "role": "炮车",
+    "side": "敌策",
+    "type": "限制",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "应对思路：先挪到能安全收手的位置。",
+    "note": "【暂退 · 其他机制】旧版可以单独禁用转进。新转进同时承担移动和回车，禁用会一并夺走脱离炮线的手段。\n每战首次以炮形态炮击后，仅当回合禁用转进。",
+    "id": "enemy_041",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 暂退 · 炮车敌策",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "余震",
+      "effect": "每战首次攻击姿态炮击后，当回合不能转进。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先挪到能安全收手的位置。",
+      "note": "",
+      "id": "enemy_041",
+      "implemented": true,
+      "source": "AI",
+      "batch": "首城 · 敌策 01",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_476f50989b11",
+    "status": "待审查",
+    "original": {
+      "name": "余震",
+      "effect": "每战首次攻击姿态炮击后，当回合不能转进。",
+      "role": "炮车",
+      "side": "敌策",
+      "type": "限制",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：先挪到能安全收手的位置。",
+      "note": ""
+    },
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "name": "骑兵增援",
+    "effect": "每枚卒首次过河时，敌方最上排增加一匹 2 命马。开局已过河的卒也各触发一次。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "普通卒和急行卒各自只触发一次。最上排已满时进入待援队列，有空位后补上。 即使本轮有多枚卒过河，各自的增援都要保留。",
+    "note": "【调整 · 增援】试演已有逐卒过河记录。场上五卒全部过河就会多出五匹马，建议标重级，预览尚可触发的匹数。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增援"
+    },
+    "first": 5,
+    "cap": 1,
+    "id": "c_bb4f35688666",
+    "implemented": false,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 增援",
+    "proof": "",
+    "base": {
+      "name": "骑兵增援",
+      "effect": "每枚卒首次过河时，敌方最上排增加一匹 2 命马。开局已过河的卒也各触发一次。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "普通卒、急行卒都计入。最上排没有空位时暂缓，之后每次敌方行动结束时补位。每枚卒只触发一次。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "c_bb4f35688666",
+      "implemented": true,
+      "source": "我",
+      "batch": "手动录入 · 1214-2346",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_94b6b6b6a269",
+    "status": "待审查",
+    "original": {
+      "name": "骑兵增援",
+      "effect": "每枚卒首次过河时，敌方最上排增加一匹 2 命马。开局已过河的卒也各触发一次。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "普通卒、急行卒都计入。最上排没有空位时暂缓，之后每次敌方行动结束时补位。每枚卒只触发一次。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "name": "抢渡",
+    "effect": "开局时所有敌卒都站在敌方河岸，尚未过河。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "包括急行卒和开局新增的卒。优先保留原列，冲突时移到河岸最近空位。和「骑兵增援」同时生效时，要等卒真正过河才会增援。",
+    "note": "【保留 · 其他机制】沿用手录版。开局尚未过河，玩家有机会在触发骑兵增援前截住卒，适合与过河成长配合。\n普通卒、急行卒和开局增兵都算。优先保留原列，冲突时移到就近空位。河岸格不足时排除无法同时实现的组合。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "c_5a80711959d6",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 其他机制",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "抢渡",
+      "effect": "开局时所有敌卒都站在敌方河岸，尚未过河。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "包括急行卒和开局新增的卒。优先保留原列，冲突时移到河岸最近空位。和「骑兵增援」同时生效时，要等卒真正过河才会增援。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "c_5a80711959d6",
+      "implemented": true,
+      "source": "我",
+      "batch": "手动录入 · 1214-2331",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_1c7042289c8e",
+    "status": "待审查",
+    "original": {
+      "name": "抢渡",
+      "effect": "开局时所有敌卒都站在敌方河岸，尚未过河。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "包括急行卒和开局新增的卒。优先保留原列，冲突时移到河岸最近空位。和「骑兵增援」同时生效时，要等卒真正过河才会增援。",
       "note": "",
       "params": {},
       "first": 1,

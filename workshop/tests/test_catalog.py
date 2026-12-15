@@ -144,7 +144,13 @@ class CatalogTests(unittest.TestCase):
         c.verify(data)
 
     def test_updates_need_review_and_preserve_original(self):
-        orig = self.first
+        # A review batch may already cover every official ID. Exercise proposal
+        # creation and duplicate rejection on a fresh card in this temp store.
+        orig = dict(self.first, id="fixture_update", name="改牌测试样牌")
+        data = deepcopy(self.start)
+        data["official"].append(orig)
+        data["pools"][orig["id"]] = deepcopy(data["pools"][self.first["id"]])
+        self.start = self.store.save(self.start, data, "测试准备", [orig["name"]], record=False)
         proposal = dict(id=orig["id"], row=dict(c.fields(orig), cost=7))
         data = self.apply("提案", items=[proposal])
         self.assertEqual(data["official"], self.start["official"])
