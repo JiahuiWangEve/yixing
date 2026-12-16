@@ -51,7 +51,7 @@ func press(position: Vector2, kind: String = "mouse") -> bool:
 	if game.grapple_targets.active and game.hand_ids[index] != game.grapple_targets.card_uid: game.grapple_targets.cancel()
 	uid = game.hand_ids[index];free_move = false;down = position;pointer = position;active = true;dragging = false;source = kind;pass_armed = position.x < game.pass_drop_rect().position.x - 12
 	source_card = game.hand[index];source_turn = game.turn
-	if source_card == "grappling_hook" and game.grapple_targets.active: source_grapple_anchor_uid = game.grapple_targets.anchor_uid
+	if game.card_rule_id(source_card) == "grappling_hook" and game.grapple_targets.active: source_grapple_anchor_uid = game.grapple_targets.anchor_uid
 	return true
 func motion(position: Vector2):
 	if not active: return
@@ -111,7 +111,7 @@ func release(position: Vector2, canceled: bool = false):
 		var attack_target = _attack_release_target(index, position, origin)
 		if attack_target != INVALID_TARGET and game.can_commit_card(index, attack_target): game.play_card(index, attack_target)
 		return
-	if chosen_card == "grappling_hook":
+	if game.card_rule_id(chosen_card) == "grappling_hook":
 		# Hooks never use the generic upward attack gesture. A real occupied
 		# board anchor is mandatory, followed by an explicit diagonal landing.
 		if chosen_grapple_anchor_uid >= 0 and (not game.grapple_targets.active or game.grapple_targets.anchor_uid != chosen_grapple_anchor_uid): return
@@ -120,7 +120,7 @@ func release(position: Vector2, canceled: bool = false):
 	if game.phase != "play" or not game.BOARD_RECT.has_point(position): return
 	var card: String = game.hand[index]
 	var target = game.board_cell(position)
-	if card in game.UNTARGETED: target = game.player
+	if game.is_untargeted(card): target = game.player
 	if game.can_commit_card(index, target): game.play_card(index, target)
 func target_cell() -> Vector2i:
 	return game.board_cell(pointer) if dragging else Vector2i(-1, -1)
@@ -132,7 +132,7 @@ func _attack_release_target(index: int, position: Vector2, origin: Vector2) -> V
 	var upward: bool = origin.y - position.y >= PLAY_DRAG_THRESHOLD and position.y <= game.full_hand_area().position.y - UPWARD_CLEARANCE
 	if not on_board and not upward: return INVALID_TARGET
 	var cell: Vector2i = game.board_cell(position) if on_board else INVALID_TARGET
-	var id: String = game.hand[index]
+	var id: String = game.card_rule_id(game.hand[index])
 	var explicit_aim = false
 	if id == "airdrop": explicit_aim = on_board
 	elif id == "blood_edge": explicit_aim = on_board and (game.R.occupied(cell, game.enemies) >= 0 or game.KING_BLOOD.direction(game.player, cell) != Vector2i.ZERO)
@@ -154,9 +154,9 @@ func preview_target() -> Vector2i:
 	if index < 0 or index >= game.hand.size() or game.hand[index] != source_card: return INVALID_TARGET
 	var card: String = game.hand[index]
 	if game.attack_targets.is_attack(card): return _attack_release_target(index, pointer, down)
-	if card == "grappling_hook" and source_grapple_anchor_uid >= 0 and (not game.grapple_targets.active or game.grapple_targets.anchor_uid != source_grapple_anchor_uid): return INVALID_TARGET
+	if game.card_rule_id(card) == "grappling_hook" and source_grapple_anchor_uid >= 0 and (not game.grapple_targets.active or game.grapple_targets.anchor_uid != source_grapple_anchor_uid): return INVALID_TARGET
 	if not game.BOARD_RECT.has_point(pointer): return INVALID_TARGET
-	var target: Vector2i = game.player if card in game.UNTARGETED else target_cell()
+	var target: Vector2i = game.player if game.is_untargeted(card) else target_cell()
 	return target if game.can_commit_card(index, target) else INVALID_TARGET
 
 func valid_target() -> bool:

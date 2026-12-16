@@ -2,7 +2,6 @@ extends SceneTree
 ## godot --headless --path game --script ../tests/nine_demo_checks.gd
 const Run = preload("res://nine_run.gd")
 const Rules = preload("res://rules.gd")
-const Formation = preload("res://nine_formation.gd")
 const NORTH = Vector2i(4, 4)
 const JUMP = Vector2i(6, 4)
 const GENERAL = Vector2i(4, 0)
@@ -56,7 +55,11 @@ func all_demos() -> void:
 			"战斗牌": combat(name)
 			"状态牌": check(g.passives == [name] and g.edicts.is_empty(), "状态牌未单独生效")
 			"敌策":
-				check(g.edicts == [name] and Formation.eligible(g.stage, [], name), "敌策缺少前置")
+				check(g.edicts == [name] and g.stage == 1, "试演应仅带所选敌策，不依赖关次")
+				for e in g.enemies:
+					if e.source == "试演预设":
+						check("试演预置" in g.notes.back(), "试演应标出辅助棋子")
+					else: check(e.source in ["基础", name], "不得添加其他来源的敌军")
 				g.end_turn()
 		g.restart()
 		check(g.snapshot() == start and g.history.is_empty(), "重来没有复现试演开局")
@@ -145,10 +148,10 @@ func edicts() -> void:
 	check(units("a")[0].hp == 4, "士有生命加成")
 	for name in ["老卒", "骑兵增援"]:
 		begin(name)
-		check(units("q").all(func(q): return q.pos.y == 4), "急行卒在河边待命")
+		check(units("p").size() == 3 and units("p").all(func(e): return e.pos.y == 4 and e.cd == 1), "普通卒在河边待命")
 		g.end_turn()
-		if name == "老卒": check(units("q").all(func(q): return q.hp == 3), "过河加命")
-		else: check(units("h").size() == 2, "两卒过河增援两马")
+		if name == "老卒": check(units("p").all(func(e): return e.hp == 3), "过河加命")
+		else: check(units("h").size() == 3, "三卒过河增援三马")
 	for name in ["背城一战", "勤王"]:
 		begin(name)
 		play("投石", [GENERAL])

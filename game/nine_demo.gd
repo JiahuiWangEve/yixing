@@ -3,16 +3,6 @@ extends RefCounted
 const ORIGIN = Vector2i(4, 5)
 const JUMP = Vector2i(6, 4)
 
-# Choose the example battle before army.setup() applies the selected edict.
-static func stage_for(sample: String) -> int:
-	match sample:
-		"老卒", "骑兵增援": return 2
-		"严阵以待", "层层设防", "固守九宫", "护驾": return 3
-		"重装": return 4
-		"精骑": return 7
-		"随军医官": return 8
-	return 1
-
 static func _deal(g, names: Array) -> void:
 	for card in names:
 		if card not in g.TEMP:
@@ -159,18 +149,28 @@ static func _player_card(g, card: String) -> String:
 			return "连用两次转进，对比炮与车的移动抽牌。"
 	return g.cards[card].effect
 
-# The original setup already applied the edict. Keep all its units and flags.
-# A few examples begin mid-battle, just before their real trigger.
+# The edict itself is always the only active policy. Demonstrations of a
+# conditional effect explicitly supply and identify the example piece(s).
 static func _edict(g, card: String) -> String:
 	match card:
 		"严阵以待", "层层设防", "固守九宫":
-			if card == "层层设防": g.at(Vector2i(5, 0)).pos = Vector2i(4, 0)
+			_place(g, "a", 4, 1)
+			if card == "层层设防": _place(g, "a", 3, 0)
 			g.player = Vector2i(4, 2)
 			_deal(g, ["短剑", "短剑", "短剑"])
-			return "连续攻击正上方的士，观察守卫护甲。"
+			return "试演预置双士，连攻上方的士查看双重守卫。" if card == "层层设防" else "试演预置一士，连攻上方的士查看守卫护甲。"
+		"精骑":
+			_place(g, "h", 1, 0)
+			return "试演预置一马。精骑使其从2命变为4命。"
+		"重装":
+			_place(g, "c", 2, 2)
+			return "试演预置一炮。重装使其从1命变为3命。"
+		"护驾":
+			_place(g, "a", 4, 1)
+			return "试演预置一士。护驾使其从1命变为4命。"
 		"骑兵增援", "老卒":
-			g.end_turn()
-			return "两枚急行卒已到河边，结束回合看过河效果。"
+			for i in 3: g.end_turn()
+			return "三枚普通卒已到河边，结束回合看过河效果。"
 		"背城一战", "勤王":
 			_deal(g, ["投石", "投石"])
 			return "隔卒连续投石两次，让敌将降至半血以下。"
@@ -182,10 +182,11 @@ static func _edict(g, card: String) -> String:
 			_deal(g, ["横扫"])
 			return "先投石伤将，再横扫三卒。" if card == "孤城" else "横扫三卒，观察两门援炮的预告。"
 		"随军医官":
+			_place(g, "e", 2, 0)
 			g.turn = 5
 			g.player = Vector2i(2, 1)
 			_deal(g, ["短剑"])
-			return "用短剑伤上方的象，结束第5回合。"
+			return "试演预置一象。用短剑伤象，结束第5回合。"
 		"驿马", "援军将至":
 			g.turn = 3 if card == "驿马" else 5
 			return "结束回合查看落点预告，再结束一次看增援。"

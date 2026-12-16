@@ -23,7 +23,7 @@ const labels = {
   consume: '消耗',
   enabled: '启用',
   risk: '强度',
-  first: '最早战次',
+  first: '敌策建议战次',
   cap: '叠加上限',
   note: '备注',
   params: '效果参数',
@@ -50,9 +50,9 @@ const pages = {
   queue: ['开发队列', '每次同步后告诉我处理队列。需要你确认的设计会出现在这里。'],
   review: ['备选库', '查看 AI 提出的新卡、正式牌调整及搁置的设计。'],
   official: ['正式库', '已通过的策划数据。调整先生成提案，游戏版本需另行整合。'],
-  pool: ['牌池管理', '修改职业初始数量和奖励权重。保存后进入审查，权重为 0 表示不参加抽取。'],
+  pool: ['牌池管理', '玩家牌从首战胜利起按职业权重随机抽取，权重为 0 不参与。修改后需重新交付。'],
   changes: ['本次变更', '按牌组、建议或批次审查。初始牌组里的卡与战斗牌共用同一份提案。'],
-  train: ['演武场', '九战使用本次交付的牌库。下方可单独配置旧版演武场。'],
+  train: ['演武场', '九战每张奖励都绑定一条敌策。下方的旧版演武场保留独立选牌模拟。'],
   archive: ['归档', '已入库与否决记录保留在这里，可复制为新设计。'],
   history: ['历史版本', '查看操作记录、本机快照和 GitHub 提交。恢复不会直接推送。'],
 };
@@ -108,21 +108,22 @@ function facet(c, key) {
 }
 function offerText(c) {
   if (!reviewTags(c).length) return '';
+  if (c.status === '搁置') return '已搁置，不参与九战抽取';
   if (facet(c, 'verdict') === '暂退') return '九战暂不投放，保留原版试演';
   if (c.id.startsWith('__free_')) return '每回合自动生成，不占手牌位';
   if (facet(c, 'rank') === '衍生') return '仅由其他效果生成';
   const pool = c.pool || D.pools[c.id];
   if (!roles.some((r) => pool?.[r]?.[1])) return '不进奖励池';
   const rank = facet(c, 'rank');
-  const battle = c.side === '敌策' && rank === '重' ? Math.max(5, c.first || 1) : c.first || 1;
-  const rule =
-    c.side === '敌策'
-      ? c.cap > 1
-        ? '最多选' + c.cap + '次'
-        : '同名限一次'
-      : { 普通: '配任一敌策', 稀有: '配中或重敌策', 传说: '配重敌策' }[rank] || '';
+  if (c.side === '敌策') {
+    const battle = rank === '重' ? Math.max(5, c.first || 1) : c.first || 1;
+    const cap = c.cap > 1 ? '最多选' + c.cap + '次' : '同名限一次';
+    const early = rank === '重' ? ' · 绑定传说时可提前' : '';
+    return '通常从第' + battle + '战胜后参与配对' + early + ' · ' + cap;
+  }
+  const rule = { 稀有: '固定绑定一条中策或重策', 传说: '固定绑定一条重策' }[rank] || '固定绑定一条敌策';
   const extra = deckOf(c) === '状态牌' ? ' · 同名唯一' : '';
-  return '建议第' + battle + '战胜后起 · ' + rule + extra;
+  return '首战胜利起按职业权重随机抽取 · ' + rule + extra;
 }
 function matchFacet(c, k, v) {
   if (!v || k === 'q') return true;
@@ -579,7 +580,7 @@ function detail() {
  <div class="actions">${c.status === '待确认' ? button('answer', '回答问题', 'primary') : ''}${closed ? '' : button('edit', existing ? '查看提案' : !c.key ? '提出修改' : draft ? '继续填写' : '编辑', '', existing ? 'data-link="' + existing.key + '"' : '')}${button('copy', '复制新建')}${!closed && !draft && legacyCard(c) ? button('try', '旧版试用') : ''}${!closed && !draft && nineCard(c) ? button('nineCard', '九战试牌', 'primary') : ''}</div>
  ${nineCard(c) && c.consume ? '<p class="msg">九战中不消耗，打出后进入弃牌堆。</p>' : ''}
  ${c.key && !closed && !draft ? '<div class="actions">' + decisions([c]) + '</div>' : ''}${draft ? button('delDraft', '删除草稿', 'danger') : ''}
- ${reviewTags(c).length ? '<div class="msg">' + e(offerText(c)) + '</div>' + line('可行性与建议', c.note) : ''}
+ ${reviewTags(c).length ? '<div class="msg">' + e(offerText(c)) + '</div>' + line('提案原稿 · 可行性与建议', c.note) : ''}
  ${diff(c)}${line('设计说明', c.detail)}${line('效果参数', Object.keys(c.params || {}).length ? val(c.params) : '')}${!reviewTags(c).length ? line('备注', c.note) : ''}${line('审查意见', c.feedback)}${line('实现记录', c.proof)}
  ${dup ? '<p class="msg warn">与「' + e(dup.name) + '」存在同名或相同效果，请核对。</p>' : ''}
  ${q.map((t) => line('待确认', t.ask) + line('回复', t.answer)).join('')}
@@ -726,7 +727,15 @@ function editor(card, copy = false) {
     true,
     { save: () => save('save'), approve: () => save('approve'), draft: () => save('draft') },
   );
+  // Preserve the historical value in JSON, but only show it where it is used.
+  const showEdictPacing = () => {
+    const enemy = $('#editor [name=side]').value === '敌策';
+    $('#editor [name=first]').parentNode.style.display = enemy ? '' : 'none';
+  };
+  showEdictPacing();
+  $('#editor [name=side]').onchange = showEdictPacing;
   const compare = () => {
+    showEdictPacing();
     const base = official ? c : c.base;
     if (!base) return;
     try {
@@ -1045,8 +1054,8 @@ function awards() {
     return `<section><h3>${title} · ${list.length} 选 1</h3>${list.map((c) => `<label class="rline"><input type="radio" name="${group}" value="${e(c.id)}"><b>${e(c.name)}</b><span>${e(c.effect)}</span></label>`).join('') || '无可用候选'}</section>`;
   }
   show(
-    '模拟战后选牌',
-    `<p class="msg">每组最多 ${n} 张${n < 3 ? ' · 断简已生效' : ''}。可以跳过，也可以各选一张加入下一次试演。不会修改牌库或存档。</p>` +
+    '旧版演武场 · 模拟战后选牌',
+    `<p class="msg">旧版每组最多 ${n} 张${n < 3 ? ' · 断简已生效' : ''}，可跳过或各选一张加入下一次试演。验证固定配对时请打开「九战试玩」。</p>` +
       block(good, '专属牌', 'good') +
       block(bad, '敌策', 'bad'),
     button('close', '跳过') + button('reroll', '重新抽取') + button('pair', '加入试演', 'primary'),
@@ -1105,6 +1114,7 @@ function guide() {
  <h3>2　录入与交接</h3><p class="txt">新建时只写效果也可以。选「保存本机草稿」只留在本机，加入开发队列后，还需点「提交修改」并确认推送。成功后在对话中告诉 AI 处理 workshop 队列。回复问题后同样需要提交。</p>
  <h3>3　审查与入库</h3><p class="txt">「通过」让新机制进入待实现。对已有实现的修改或验收通过的牌，系统才会更新工坊正式库。效果文字、消耗规则和参数改变会重新要求实现。游戏源码与发布仍需单独整合。</p>
  <h3>4　试牌与验收</h3><p class="txt">点「九战试玩」体验完整九战，或从卡牌详情点「九战试牌」定向测试。九战使用已交付的牌库，工坊的修改要等下一次交付才会进入游戏。旧演武场可组合旧版敌策、手牌与棋局。双击编辑后选「保存并通过」可直接完成审查。</p>
+ <p class="txt">九战从首战胜利起按职业权重随机给出三张不同的玩家牌，稀有度不随关次提高。每张牌固定绑定一条敌策，选牌即接受该敌策。只有回血、删牌或放弃奖励时，才可从三条敌策中任选一条。</p>
  <h3>5　快捷操作</h3><p class="txt">双击表格行编辑，按 / 搜索，Esc 关闭。备选库可筛选搁置项。历史版本可以恢复到本机，草稿不随 Git 更新。</p>`,
     button('close', '知道了', 'primary'),
   );

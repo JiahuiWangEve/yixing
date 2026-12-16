@@ -1,5 +1,5 @@
 extends Control
-const BUILD_VERSION = "v0.17.0"
+const BUILD_VERSION = "v0.18.0"
 const PASS_CARD_COST = 3
 const ROUTE = preload("res://route_map.gd")
 var route = ROUTE.new(self)
@@ -234,7 +234,7 @@ func pass_zone_visible() -> bool:
 func confirm_card():
 	if screen != "game" or input_lock > 0 or navigation_lock > 0 or selected < 0 or selected >= hand.size(): return
 	if phase == "discard": discard_hand(selected)
-	elif phase == "play" and hand[selected] in UNTARGETED: play_card(selected, player)
+	elif phase == "play" and is_untargeted(hand[selected]): play_card(selected, player)
 func _notification(what):
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_WM_MOUSE_EXIT]:
 		battle_touch_contacts.clear();battle_multitouch = false;cancel_gesture()
@@ -469,7 +469,7 @@ func damage_enemy(idx: int, impact_delay: float = 0.12, amount: int = 1, before_
 		return true
 	return false
 
-func _ready():
+func initialize_interface():
 	install_web_input_cancel()
 	add_child(audio_system)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -479,6 +479,9 @@ func _ready():
 	audio_system.set_muted(settings.audio_muted)
 	audio_system.mute_changed.connect(settings.set_audio_muted)
 	skill_system.load_progress()
+
+func _ready():
+	initialize_interface()
 	new_run()
 	show_home()
 	if "--screenshot" in OS.get_cmdline_user_args():
@@ -554,6 +557,20 @@ func roll_rewards():
 		return
 	rewards = PROFILES.draw_rewards(player_skill, rng)
 	shuffle(rewards)
+# Presentation and gestures can operate on a separate ruleset without changing
+# the original collection, controls, tutorial or route saves.
+func card_rule_id(id: String) -> String: return id
+func is_untargeted(id: String) -> bool: return id in UNTARGETED
+func can_show_undo() -> bool: return history.can_undo()
+func player_glyph() -> String:
+	return ("炮" if artillery_mode == "attack" else "行") if player_skill == "artillery" else ("马" if player_skill == "horse" else "帅")
+func battle_heading() -> String:
+	return tutorial.title() if tutorial.active else (("调试 · " if debug_target > 0 else "") + "第 %d / 6 关   回合 %d" % [stage, turn] + " · " + PROFILES.DATA[player_skill].name)
+func victory_heading() -> String:
+	return "山河已定 · 两章通关" if route.active() else "六关突破 · 原型通关"
+func victory_hint() -> String: return "重新开局，再行山河"
+func draw_battle_controls(): pass
+
 func is_generated_card(id: String) -> bool: return id in TREASURES.TEMPORARY or id == "decoy_card"
 func is_consumable(id: String) -> bool: return id in CONSUMABLES or is_generated_card(id)
 func tutorial_allows(action: String, data: Dictionary = {}) -> bool:
@@ -858,13 +875,13 @@ func handle_click(pos: Vector2):
 		return
 	if phase in ["dead", "win"]: return
 	if pass_zone_visible() and pass_drop_rect().has_point(pos): pass_card(selected, free_selected);return
-	if USE_RECT.has_point(pos) and selected >= 0 and (phase == "discard" or hand[selected] in UNTARGETED): confirm_card();return
+	if USE_RECT.has_point(pos) and selected >= 0 and (phase == "discard" or is_untargeted(hand[selected])): confirm_card();return
 	if phase == "discard": return
 	if END_TURN_RECT.has_point(pos): request_end_turn();return
 	var target = board_cell(pos)
-	if selected >= 0 and hand[selected] == "grappling_hook" and BOARD_RECT.has_point(pos): grapple_targets.choose(selected, target);return
+	if selected >= 0 and card_rule_id(hand[selected]) == "grappling_hook" and BOARD_RECT.has_point(pos): grapple_targets.choose(selected, target);return
 	if selected >= 0:
-		if hand[selected] not in UNTARGETED and card_legal(hand[selected], target): play_card(selected, target)
+		if not is_untargeted(hand[selected]) and card_legal(hand[selected], target): play_card(selected, target)
 		elif not BOARD_RECT.has_point(pos) and not hand_area().has_point(pos): cancel_selection()
 	elif basic_legal(target): basic_move(target)
 	elif free_selected and not full_hand_area().has_point(pos): cancel_selection()
@@ -1248,7 +1265,7 @@ func context_hint() -> String:
 	if phase == "discard": return "手牌超限：请选择1张普通牌弃置"
 	if phase != "play": return ""
 	if recovery_active(): return "空投休整：不能移动或出牌，请结束回合。"
-	if selected >= 0 and selected < hand.size() and hand[selected] == "grappling_hook": return grapple_targets.instruction()
+	if selected >= 0 and selected < hand.size() and card_rule_id(hand[selected]) == "grappling_hook": return grapple_targets.instruction()
 	if R.threatened(player, enemies): return "将军！结束回合前解除威胁。"
 	if free_selected: return "选择免费移动落点，或再次点牌取消。"
 	if player_skill == "artillery" and selected < 0:
@@ -1273,7 +1290,7 @@ func _draw():
 	if not mobile_layout or compact_landscape: text_at(mobile_title_pos(), "弈 行", 28, THEME.HEADING)
 	panel(RESTART_RECT, THEME.BUTTON);text_at(RESTART_RECT.position + Vector2(16, 32 if mobile_layout else 27), "教学菜单" if tutorial.active else "重开本战", 18, THEME.INK if tutorial.active or training.is_playing() or battle_restart.can_restart() else THEME.LIGHT)
 	var heading_pos = (Vector2(390, 46) if compact_landscape else Vector2(24, 88)) if mobile_layout else Vector2(500, 47)
-	var heading = tutorial.title() if tutorial.active else (("调试 · " if debug_target > 0 else "") + "第 %d / 6 关   回合 %d" % [stage, turn] + " · " + PROFILES.DATA[player_skill].name)
+	var heading = battle_heading()
 	if route.active() and route.state.pending >= 0:
 		var node = route.state.nodes[route.state.pending]
 		heading = "%s · %s · 回合%d" % [ENCOUNTERS.title(node.encounter), {"battle": "普通", "elite": "精锐", "boss": "决战"}.get(node.kind, ""), turn]
@@ -1311,7 +1328,7 @@ func _draw():
 				draw_circle(v, 13, Color(THEME.DANGER, 0.14));draw_arc(v, 13, 0, TAU, 24, THEME.DANGER, 1.5)
 			if input_lock <= 0 and free_selected and basic_legal(p) and ( not tutorial.active or tutorial.is_free_practice() or p in tutorial.target_cells()):
 				draw_arc(v, 19, 0, TAU, 28, THEME.DANGER if R.threatened(p, enemies) else THEME.SAFE, 2.5)
-			if input_lock <= 0 and selected >= 0 and selected < hand.size() and hand[selected] != "grappling_hook" and not attack_targets.is_attack(hand[selected]) and hand[selected] not in UNTARGETED and card_legal(hand[selected], p) and ( not tutorial.active or tutorial.is_free_practice() or p in tutorial.target_cells()):
+			if input_lock <= 0 and selected >= 0 and selected < hand.size() and card_rule_id(hand[selected]) != "grappling_hook" and not attack_targets.is_attack(hand[selected]) and not is_untargeted(hand[selected]) and card_legal(hand[selected], p) and ( not tutorial.active or tutorial.is_free_practice() or p in tutorial.target_cells()):
 				var danger = target_danger(hand[selected], p)
 				draw_arc(v, 20, 0, TAU, 28, THEME.DANGER if danger else THEME.SAFE, 2.5)
 	if tutorial.active and input_lock <= 0:
@@ -1322,7 +1339,7 @@ func _draw():
 		var danger_color = RED if R.threatened(hover, enemies) else THEME.SAFE
 		draw_arc(target, 20, 0, TAU, 28, danger_color, 2.5);draw_line(start, target, danger_color, 3)
 		draw_line(target, target - dir.rotated(0.5) * 13, danger_color, 3);draw_line(target, target - dir.rotated( - 0.5) * 13, danger_color, 3)
-	if ENCOUNTERS.active(self): draw_encounter_signals()
+	draw_encounter_signals()
 	var draw_enemies = enemies.duplicate()
 	# Keep the moving attacker above stationary screens, without reordering rules.
 	for fx in effects:
@@ -1364,16 +1381,16 @@ func _draw():
 		if fx.kind == "player_hit" and fx.age >= fx.delay: player_flash = maxf(player_flash, 1 - clampf((fx.age - fx.delay) / fx.duration, 0, 1))
 	pv.x += sin(tick * 90) * 4 * player_flash
 	if mobile_layout: draw_set_transform(pv, 0, Vector2.ONE * minf(1.0, CELL / 54.0));pv = Vector2.ZERO
-	draw_circle(pv, 24, THEME.DANGER.lerp(Color.WHITE, player_flash));draw_arc(pv, 20, 0, TAU, 32, GOLD, 2);text_at(pv + Vector2(-14, 9), ("炮" if artillery_mode == "attack" else "行") if player_skill == "artillery" else ("马" if player_skill == "horse" else "帅"), 28, Palette.WHITE)
+	draw_circle(pv, 24, THEME.DANGER.lerp(Color.WHITE, player_flash));draw_arc(pv, 20, 0, TAU, 32, GOLD, 2);text_at(pv + Vector2(-14, 9), player_glyph(), 28, Palette.WHITE)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	text_at((Vector2(24, 500) if compact_landscape else Vector2(24, BOARD_RECT.end.y + 36)) if mobile_layout else Vector2(397, 609), ("命 %d%s" % [displayed_lives(), "/∞" if unlimited_lives() else "/%d" % life_limit()]), 20, THEME.LIGHT)
 	text_at((Vector2(200, 500) if compact_landscape else Vector2(150, BOARD_RECT.end.y + 36)) if mobile_layout else Vector2(550, 609), "能量 %d" % energy, 20, THEME.LIGHT)
-	var confirm = selected >= 0 and (phase == "discard" or (phase == "play" and hand[selected] in UNTARGETED))
+	var confirm = selected >= 0 and (phase == "discard" or (phase == "play" and is_untargeted(hand[selected])))
 	panel(END_TURN_RECT, THEME.PAPER_SELECTED, RED if phase == "discard" else Color.TRANSPARENT);text_at(END_TURN_RECT.position + Vector2(12, 32), ("确认弃牌" if selected >= 0 else "请选择弃牌") if phase == "discard" else ("使用选中牌" if confirm else (("跳过回合" if mobile_layout else "跳过回合 [空格]") if recovery_active() else ("结束回合" if mobile_layout else "结束回合 [空格]"))), 18, THEME.INK)
 	board_info.draw_player_status()
 	board_info.draw_hud()
 	var hint = context_hint()
-	if not hint.is_empty() and input_lock <= 0 and (board_info.should_show_context() or (selected >= 0 and selected < hand.size() and hand[selected] == "grappling_hook")):
+	if not hint.is_empty() and input_lock <= 0 and (board_info.should_show_context() or (selected >= 0 and selected < hand.size() and card_rule_id(hand[selected]) == "grappling_hook")):
 		var hint_pos = (Vector2(410, 142) if compact_landscape else Vector2(24, BOARD_RECT.end.y + 67)) if mobile_layout else Vector2(24, 618)
 		var hint_color = RED if phase == "discard" or R.threatened(player, enemies) else THEME.HEADING
 		if tutorial.active: wrapped_text(hint, Rect2(hint_pos - Vector2(0, 14), Vector2(ui_size.x - hint_pos.x - 24, 64)), 14 if compact_landscape else 16, hint_color)
@@ -1384,17 +1401,18 @@ func _draw():
 	if phase == "discard": draw_rect(full_hand_area().grow(2), RED, false, 3)
 	handui.draw()
 	gesture.draw()
+	draw_battle_controls()
 	if presentation.active(): presentation.draw();return
 	if phase == "reward" and input_lock <= 0: rewardui.draw()
 	if phase in ["dead", "win"] and input_lock <= 0:
-		draw_rect(Rect2(Vector2.ZERO, ui_size), Palette.PAPER);text_at(Vector2(24, ui_size.y * 0.4) if mobile_layout else Vector2(410, 380), ("演武结束 · 战胜" if phase == "win" else "演武结束 · 战败") if training.is_playing() else (("山河已定 · 两章通关" if route.active() else "六关突破 · 原型通关") if phase == "win" else "此局已尽 · 再弈一局"), 28 if mobile_layout else 36, THEME.HEADING)
-		text_at(Vector2(24, ui_size.y * 0.4 + 50) if mobile_layout else Vector2(430, 435), "返回编辑，或按原配置重试" if training.is_playing() else ("重新开局，再行山河" if phase == "win" else "可悔棋，或重开本战"), 20, THEME.LIGHT)
+		draw_rect(Rect2(Vector2.ZERO, ui_size), Palette.PAPER);text_at(Vector2(24, ui_size.y * 0.4) if mobile_layout else Vector2(410, 380), ("演武结束 · 战胜" if phase == "win" else "演武结束 · 战败") if training.is_playing() else (victory_heading() if phase == "win" else "此局已尽 · 再弈一局"), 28 if mobile_layout else 36, THEME.HEADING)
+		text_at(Vector2(24, ui_size.y * 0.4 + 50) if mobile_layout else Vector2(430, 435), "返回编辑，或按原配置重试" if training.is_playing() else (victory_hint() if phase == "win" else "可悔棋，或重开本战"), 20, THEME.LIGHT)
 		if phase == "win" and route.rewards_blocked():
 			text_at(Vector2(24, ui_size.y * 0.4 + 90) if mobile_layout else Vector2(410, 480), route.homework_summary(), 18, THEME.LIGHT)
 		if phase == "dead": text_at(Vector2(24, ui_size.y * 0.4 + 90) if mobile_layout else Vector2(480, 480), notice, 20, RED)
 		panel(RESTART_RECT, THEME.PAPER_SELECTED);text_at(RESTART_RECT.position + Vector2(16, 32 if mobile_layout else 27), "重开本战" if training.is_playing() else ("重新开局" if phase == "win" else "重开本战"), 18, THEME.INK)
 
-	panel(UNDO_RECT, THEME.BUTTON, GOLD if history.can_undo() else THEME.BORDER);text_at(UNDO_RECT.position + Vector2(8, 29), undo_label(), 14 if mobile_layout else 16)
+	panel(UNDO_RECT, THEME.BUTTON, GOLD if can_show_undo() else THEME.BORDER);text_at(UNDO_RECT.position + Vector2(8, 29), undo_label(), 14 if mobile_layout else 16)
 	panel(home_rect(), THEME.BUTTON);text_at(home_rect().position + Vector2(10, 29 if mobile_layout else 27), ("编辑" if mobile_layout else "返回编辑") if training.is_playing() else ("首页" if mobile_layout else "返回首页"), 18)
 
 	if training.is_playing():
@@ -1437,14 +1455,14 @@ func draw_effects():
 			"stake_expire": draw_stake(b, fade)
 			"stance", "tuna":
 				draw_arc(b, 25 + t * 12, 0, TAU, 24, Color(THEME.SAFE, fade), 3)
-				text_at(b + Vector2(-24, -32 - t * 15), "转进" if fx.kind == "stance" else "蓄气", 18, Color(THEME.SAFE, fade))
+				text_at(b + Vector2(-24, -32 - t * 15), fx.get("label", "转进" if fx.kind == "stance" else "蓄气"), 18, Color(THEME.SAFE, fade))
 			"guard":
 				draw_arc(b, 25 + t * 12, 0, TAU, 24, Color(THEME.SAFE, fade), 4)
 				var side = (b - a).normalized()
 				text_at(b + Vector2(side.y, -side.x) * CELL * 0.9 + Vector2(-18, -t * 15), "固守", 18, Color(THEME.SAFE, fade))
 			"breath":
 				draw_arc(b, 25 + t * 12, 0, TAU, 24, Color(THEME.SAFE, fade), 3)
-				text_at(b + Vector2(-24, -32 - t * 20), "+1气", 20, Color(THEME.SAFE, fade))
+				text_at(b + Vector2(-24, -32 - t * 20), fx.get("label", "+1气"), 20, Color(THEME.SAFE, fade))
 			"spawn":
 				draw_arc(b, 28 + sin(t * PI) * 10, 0, TAU, 32, Color(0.95, 0.75, 0.35, fade), 3)
 				if t < 0.46:
@@ -1484,16 +1502,16 @@ func draw_effects():
 				draw_arc(v, 20, - 0.7 + (b - a).angle(), 0.7 + (b - a).angle(), 12, Color(Palette.LEGAL, fade), 4)
 			"life":
 				draw_arc(b, 27 + t * 16, 0, TAU, 32, Color(THEME.SAFE, fade), 3)
-				text_at(b + Vector2(-16, -30 - t * 24), "+1", 24, Color(THEME.SAFE, fade))
+				text_at(b + Vector2(-16, -30 - t * 24), fx.get("label", "+1"), 24, Color(THEME.SAFE, fade))
 			"card_use":
 				var rect = Rect2(a.lerp(b, t), fx.size)
 				panel(rect, Color(THEME.PAPER, fade), Color(THEME.BORDER, fade))
-				text_at(rect.position + Vector2(15, 35), CARDS[fx.card][0], 24, Color(THEME.INK, fade))
+				text_at(rect.position + Vector2(15, 35), card_data(fx.card)[0], 24, Color(THEME.INK, fade))
 
 func draw_mobile_hand_controls(): pass
 
 func draw_encounter_signals():
-	board_info.draw_signals()
+	if ENCOUNTERS.active(self): board_info.draw_signals()
 
 func encounter_rules_rect() -> Rect2:
 	return Rect2(540, 440, 124, 44) if compact_landscape else Rect2(240, BOARD_RECT.end.y + 8, 56, 48)

@@ -3,6 +3,9 @@ extends RefCounted
 ## hover previews, undo, and actual actions see identical armor and triggers.
 const R = preload("res://rules.gd")
 var g
+# Transient playback only. A healed or reinforced piece can end the action
+# with more HP than it started with, even though it was actually struck.
+var impacts: Array = []
 
 func start_turn() -> void:
 	if g.has("长生玉玺"):
@@ -272,6 +275,7 @@ func _resolve(targets: Array, amounts: Array, direct: bool) -> Array:
 			if direct and blocked == shields[i] and not state.is_empty() and g.has("乘隙") and not g.t.get("opening_used", false):
 				state.broken.append(e.uid)
 		var damage = raw - blocked
+		impacts.append({"uid":e.uid, "damage":damage, "blocked":blocked})
 		e.hp = maxi(0, e.hp - damage)
 		if shot and damage > 0 and g.mode == "炮" and g.has("移形换位") and not g.t.get("pack_used", false):
 			g.t.pack_used = true

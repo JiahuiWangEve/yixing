@@ -91,7 +91,7 @@ func start(who: String, seed_value: int, sample: String = "") -> void:
 	demo = sample if cards.has(sample) else ""
 	run_seed = seed_value
 	rng.seed = run_seed
-	stage = DEMO.stage_for(demo)
+	stage = 1
 	max_lives = 5 if role == "将" else 3
 	lives = max_lives
 	collection = starting(role)
@@ -157,6 +157,7 @@ func _reset_turn() -> void:
 	energy = 3
 	if b.get("tuna",0) > 0:
 		energy += 1
+		t.tuna_active = true
 		b.tuna -= 1
 	moves = 0
 	free_used = false
@@ -194,6 +195,8 @@ func restart() -> void:
 func play(index: int, picks: Array = []) -> bool:
 	if phase != "battle" or not actions.legal(index,picks): return false
 	_record()
+	fx.impacts.clear()
+	army.impacts.clear()
 	var card: String = free_name() if index == -1 else hand[index]
 	var paid: int = actions.cost(index)
 	energy -= paid
@@ -214,6 +217,8 @@ func cycle(index: int, redraw: bool) -> bool:
 	if index == -1 and (not redraw or free_used): return false
 	if not redraw and hand[index] in TEMP: return false
 	_record()
+	fx.impacts.clear()
+	army.impacts.clear()
 	energy -= fee
 	var card = free_name() if index < 0 else str(hand.pop_at(index))
 	if index < 0: free_used = true
@@ -225,6 +230,8 @@ func cycle(index: int, redraw: bool) -> bool:
 func end_turn() -> void:
 	if phase != "battle": return
 	_record()
+	fx.impacts.clear()
+	army.impacts.clear()
 	for enemy in enemies.duplicate():
 		if not enemy.has("bleed"): continue
 		for i in range(enemy.bleed.size()-1,-1,-1):
@@ -251,14 +258,10 @@ func check_end() -> bool:
 	return true
 
 func can_pair(reward: String, policy: String) -> bool:
-	if reward.is_empty() or policy.is_empty(): return true
-	if not cards.has(policy) or cards[policy].kind != "敌策": return false
+	if policy.is_empty() or policy not in foes: return false
 	if reward in ["回血","删牌","放弃"]: return true
-	if not cards.has(reward): return false
-	match cards[reward].grade:
-		"传说": return cards[policy].risk=="重"
-		"稀有": return cards[policy].risk in ["中","重"]
-		_: return true
+	var index = offers.find(reward)
+	return index >= 0 and index < foes.size() and foes[index] == policy
 
 func _pick(bag: Array) -> String:
 	var total = 0
@@ -271,35 +274,53 @@ func _pick(bag: Array) -> String:
 	return ""
 
 func roll() -> void:
-	var risks = ["轻","轻","中"] if stage <= 2 else (["轻","中","中"] if stage <= 4 else (["轻","中","重"] if stage == 5 else ["中","重","重"]))
+	# Draw all three player cards before any enemy rolls. Progress and edicts
+	# must not affect which rewards the same deck and random state will see.
 	var options = []
 	var plans = []
 	offers = []
 	foes = []
 	for n in cards:
 		var c: Dictionary = cards[n]
-		if c.first > stage or c.pool[role][1] == 0: continue
+		if c.pool[role][1] <= 0: continue
 		if c.kind == "敌策":
 			if edicts.count(n) < c.cap and army.eligible(n): plans.append(n)
 		elif c.kind == "状态牌":
 			if n not in passives: options.append(n)
 		else:
 			if collection.count(n) < c.cap: options.append(n)
-	for tier in risks:
-		var valid = plans.filter(func(n):return cards[n].risk==tier)
-		var choice = _pick(plans if valid.is_empty() else valid)
-		if choice.is_empty(): break
-		foes.append(choice)
-		plans.erase(choice)
-	options = options.filter(func(n): return foes.any(func(p):return can_pair(n,p)))
 	for i in 3:
 		var choice = _pick(options)
 		if choice.is_empty(): break
 		offers.append(choice)
 		options.erase(choice)
 
+	# Slot i is one indivisible offer. First appearance only controls enemy
+	# pacing. A high-grade card draws its matching edict even on the first win.
+	var risks = ["轻","轻","中"]
+	if stage >= 6: risks = ["中","重","重"]
+	elif stage == 5: risks = ["轻","中","重"]
+	elif stage >= 3: risks = ["轻","中","中"]
+	_shuffle(risks)
+	for i in offers.size():
+		var tier = risks[i]
+		var grade = cards[offers[i]].grade
+		match grade:
+			"传说": tier = "重"
+			"稀有":
+				if tier == "轻": tier = "中"
+		var candidates = plans.filter(func(n): return cards[n].risk == tier)
+		if candidates.is_empty():
+			# Never leave a blank policy if a tier is exhausted by earlier picks.
+			candidates = plans.filter(func(n): return grade == "普通" or cards[n].risk != "轻")
+			if candidates.is_empty(): candidates = plans
+		var ready = candidates.filter(func(n): return cards[n].first <= stage)
+		var policy = _pick(ready if not ready.is_empty() else candidates)
+		foes.append(policy)
+		plans.erase(policy)
+
 func can_claim(reward: String, policy: String, remove: int = -1) -> bool:
-	if phase != "reward" or policy not in foes or not can_pair(reward,policy): return false
+	if phase != "reward" or not can_pair(reward,policy): return false
 	if reward == "回血": return lives < max_lives
 	if reward == "删牌":
 		if collection.size() <= 3 or remove < 0 or remove >= collection.size(): return false

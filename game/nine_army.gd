@@ -6,11 +6,14 @@ const Formation = preload("res://nine_formation.gd")
 const NONE = Vector2i(-1, -1)
 const PAWNS = ["p", "q"]
 const UNIT = {"p":"卒", "q":"急行卒", "g":"将", "h":"马", "a":"士", "e":"象", "r":"车", "c":"炮"}
-const HEALTH = {"p":1, "q":1, "g":3, "h":2, "a":1, "e":3, "r":1, "c":1}
+const HEALTH = {"p":1, "q":1, "g":Formation.GENERAL_HP, "h":2, "a":1, "e":3, "r":1, "c":1}
 var g
+# Animation-only report of the last enemy phase. Never replayed by forecast().
+var impacts: Array = []
 
 func title(stage: int) -> String:
-	return Formation.NAMES[stage - 1]
+	if stage == 9: return "最终首领战"
+	return "首领战" if stage in [3, 6] else "遭遇战"
 
 func general_hp(stage: int, edicts: Array) -> int:
 	return Formation.general_hp(stage, edicts)
@@ -34,10 +37,10 @@ func _interval(e: Dictionary) -> int:
 		return maxi(1, e.period - 1)
 	return e.period
 
-func _add(kind: String, p: Vector2i, base: int = 0) -> Dictionary:
+func _add(kind: String, p: Vector2i, base: int = 0, source: String = "试演预设") -> Dictionary:
 	var hp = _health(kind, base)
 	var period = maxi(1, {"q":1, "p":2}.get(kind, 3) - g.count("催阵"))
-	var e = {"kind":kind, "uid":g.next_uid, "pos":p, "hp":hp, "max_hp":hp,
+	var e = {"kind":kind, "source":source, "uid":g.next_uid, "pos":p, "hp":hp, "max_hp":hp,
 		"stun":0, "period":period, "steps":0}
 	e.cd = _interval(e)
 	g.enemies.append(e)
@@ -51,6 +54,7 @@ func stake(p: Vector2i):
 	g.next_uid += 1
 
 func setup():
+	impacts.clear()
 	g.enemies = []
 	g.next_uid = 1
 	g.b.kills = 0
@@ -58,12 +62,7 @@ func setup():
 	var formation = Formation.new().build(g.stage, g.edicts)
 	assert(not formation.is_empty(), "九战无法布阵")
 	for spec in formation:
-		_add(spec.kind, spec.pos, spec.base)
-	# Bind the two pairs by identity only after every initial piece has been placed.
-	for i in formation.size():
-		if formation[i].get("signal", false):
-			g.enemies[i].signal = true
-			g.enemies[i].cannon_uid = g.at(formation[i].cannon).uid
+		_add(spec.kind, spec.pos, spec.base, spec.source)
 	for e in g.enemies.duplicate(): crossing(e)
 
 # Flags belong to the pawn, so a push back across the river cannot reset a bonus.
@@ -73,11 +72,6 @@ func crossing(e: Dictionary):
 	if g.has("老卒"):
 		e.max_hp += 2
 		e.hp += 2
-	if e.get("signal", false):
-		var index = AI.CP.by_uid(g.enemies, e.cannon_uid)
-		if index >= 0:
-			g.enemies[index].cd = 1
-			g.log_line("旗卒过河，配对炮下轮可移动。")
 	if g.has("骑兵增援"):
 		_queue("骑兵增援", "h", g.turn)
 		_arrive("骑兵增援")
@@ -100,10 +94,6 @@ func after_damage():
 		if g.has("勤王"):
 			for side in [1, -1]: _queue("勤王", "h", g.turn + 1, side)
 			g.log_line("勤王，两翼援马下轮末入场。")
-		if g.stage == 9:
-			_queue("决阵", "r", g.turn + 1, 1, true)
-			_queue("决阵", "h", g.turn + 1, -1, true)
-			g.log_line("九宫决阵，下轮末增援一车一马，可堵标记格。")
 	if g.has("接应") and not state.relief and g.b.kills >= 3:
 		state.relief = true
 		for side in [1, -1]: _queue("接应", "c", g.turn + 1, side)
@@ -164,7 +154,7 @@ func _arrive(only: String = ""):
 			p = _cell(order)
 			if p == NONE: continue
 		pending.erase(order)
-		_add(order.kind, p)
+		_add(order.kind, p, 0, order.source)
 		g.log_line("%s增援一%s。" % [order.source, UNIT[order.kind]])
 
 func _events():
@@ -213,23 +203,17 @@ func warnings() -> Array:
 	if g.has("接应") and not state.relief: out.append("接应·击杀%d/3召两炮" % g.b.kills)
 	if g.has("背城一战") and not state.half: out.append("背城一战·半血余部提速")
 	if g.has("孤城") and not state.alone: out.append("孤城·孤将回复3命")
-	match g.stage:
-		3:
-			if g.enemies.any(func(e): return e.kind == "a"): out.append("双士护将·拆开守卫线")
-		6:
-			if g.enemies.any(func(e): return e.get("signal", false) and not e.get("crossed", false)):
-				out.append("旗卒首次过河，配对炮下轮可动")
-		9:
-			if not state.half: out.append("决阵·半血召车马，可堵")
 	return out
 
 # Resolve threats before movement. A blocked attacker spends its action. The
 # first actual hit displaces the player only once, to a nearest safe square.
 func _attack() -> Dictionary:
+	impacts.clear()
 	var spent = {}
 	for e in g.enemies:
 		if not R.attacks(e, g.player, g.enemies): continue
 		spent[e.uid] = true
+		impacts.append({"uid":e.uid, "blocked":g.shields > 0})
 		if g.shields > 0:
 			g.shields -= 1
 			g.log_line("固守抵挡一次受击。")
@@ -319,6 +303,6 @@ func end_turn():
 	var spent = _attack()
 	if g.lives <= 0: return
 	_moves(spent)
-	# No new unit or accelerated cannon can act in the phase that called it.
+	# No new unit can act in the phase that called it.
 	for e in g.enemies.duplicate(): crossing(e)
 	_events()

@@ -1,210 +1,299 @@
-extends RefCounted
+extends "res://reward_choice.gd"
+## Each column is a single purchase. Only non-card choices let the player
+## select an edict independently. Both halves always read the same slot.
+const ALTERNATIVES = ["回血", "删牌", "放弃"]
+var alternative = ""
+var remove = -1
+var _formations = {}
 
-# The two columns are independent offers. An incompatible card is still
-# inspectable, so either half of the bargain can be reconsidered first.
-const INK = Color("252e29")
-const MUTED = Color("67685f")
-const PAPER = Color("f6f1e6")
-const SHEET = Color("fffdf6")
-const JADE = Color("1b604f")
-const CINNABAR = Color("a43f2f")
-const GOLD = Color("936625")
-const RULE = Color("d3c7ae")
-const QUIET = Color("87867b")
-const LEFT = 44
-const RIGHT = 658
-const WIDTH = 578
-const TOP = 155
-const STEP = 150
-const CARD_H = 138
-const MARCH = ["一", "二", "三", "四", "五", "六", "七", "八", "九"]
+func reset():
+	super.reset()
+	alternative = ""
+	remove = -1
+	_formations.clear()
 
-static func _header(ui, g):
-	ui.box(Rect2(LEFT, 24, 55, 55), CINNABAR, 6)
-	ui.box(Rect2(48, 28, 47, 47), Color.TRANSPARENT, 3, Color("eec7a7"))
-	ui.label("胜", Rect2(LEFT, 22, 55, 55), 32, SHEET)
-	ui.label("第%s战告捷" % MARCH[g.stage - 1], Rect2(114, 14, 258, 44), 30, INK, 0)
-	ui.label("%s　%d / %d 命　　战斗牌 %d　状态 %d　敌策 %d" % [
-		g.role, g.lives, g.max_lives, g.collection.size(), g.passives.size(), g.edicts.size()
-	], Rect2(116, 58, 340, 27), 15, MUTED, 0)
-	# The three bosses use a double ring, consistent with the next-battle label.
-	for i in 9:
-		var p = Vector2(471 + 47 * i, 45)
-		var boss = i % 3 == 2
-		var taken = i < g.stage
-		var col = CINNABAR if boss else JADE
-		if i > 0:
-			ui.draw_line(p - Vector2(30, 0), p - Vector2(17, 0), GOLD if taken else RULE, 2.0, true)
-		ui.draw_circle(p, 14.0, col if taken else SHEET, true, -1.0, true)
-		ui.draw_arc(p, 14.0, 0, TAU, 40, col if taken or boss else RULE, 1.2, true)
-		if boss:
-			ui.draw_arc(p, 17.0, 0, TAU, 40, col, 1.0, true)
-		ui.label(str(i + 1), Rect2(p.x - 13, 30, 26, 29), 15, SHEET if taken else col)
-		if boss:
-			ui.label("决战" if i == 8 else "首领", Rect2(p.x - 23, 65, 46, 21), 13, CINNABAR)
-	ui.btn(Rect2(924, 31, 194, 44), "查看牌组与敌策", "inspect")
-	ui.btn(Rect2(1130, 31, 106, 44), "返回", "exit")
-	ui.draw_line(Vector2(LEFT, 97), Vector2(1236, 97), RULE, 1.2)
+func reward() -> String:
+	if alternative != "": return alternative
+	return game.g.offers[selected] if selected >= 0 and selected < game.g.offers.size() else ""
 
-static func _heading(ui, x: int, title: String, hint: String, color: Color):
-	ui.box(Rect2(x, 116, 5, 23), color, 2)
-	ui.label(title, Rect2(x + 15, 106, 138, 40), 23, color, 0)
-	ui.label(hint, Rect2(x + 152, 109, WIDTH - 153, 38), 16, MUTED, 2)
+func policy() -> String:
+	return game.g.foes[selected] if selected >= 0 and selected < game.g.foes.size() else ""
 
-static func _medallion(ui, center: Vector2, ink: Color, caption: String, unit: String):
-	# A cost or a strength grade is readable at a glance even when the player
-	# is inspecting a different card. Passive effects have no energy cost.
-	ui.draw_circle(center + Vector2(0, 2), 30, Color("37270813"), true, -1, true)
-	ui.draw_circle(center, 30, PAPER, true, -1, true)
-	ui.draw_arc(center, 30, 0, TAU, 64, ink, 1.5, true)
-	ui.draw_arc(center, 26, 0, TAU, 64, Color(ink, 0.56), 1.0, true)
-	ui.label(caption, Rect2(center.x - 25, center.y - 24, 50, 30), 23, ink)
-	ui.label(unit, Rect2(center.x - 20, center.y + 4, 40, 18), 12, ink)
+func _can_remove(i: int) -> bool:
+	return not game.g.foes.is_empty() and game.g.can_claim("删牌", game.g.foes[0], i)
 
-static func _choice(ui, g, card_name: String, slot: int, enemy: bool, reward: String, policy: String, hovered: String):
-	var c: Dictionary = g.cards[card_name]
-	var x = RIGHT if enemy else LEFT
-	var y = TOP + STEP * slot
-	var rect = Rect2(x, y, WIDTH, CARD_H)
-	var action = ("foe:" if enemy else "reward:") + card_name
-	var selected = card_name == (policy if enemy else reward)
-	var other = reward if enemy else policy
-	var available = other.is_empty() or (g.can_pair(reward, card_name) if enemy else g.can_pair(card_name, policy))
-	var accent = CINNABAR if enemy else JADE
-	var stroke = RULE if available else Color("dcd4c5")
-	var paper = SHEET if available else Color("eeeae1")
-	if selected:
-		stroke = accent
-		paper = Color("fbe9df") if enemy else Color("e4f0e7")
-	elif hovered == action:
-		stroke = accent if available else GOLD
-		paper = Color("fff8ea") if not available else SHEET
-	var title_ink = accent if available else MUTED
-	var border = 2 if selected or hovered == action else 1
-	ui.box(Rect2(x, y + 3, WIDTH, CARD_H), Color("4a30110c"), 10)
-	ui.box(rect, paper, 10, stroke, border)
-	if selected:
-		ui.box(Rect2(x + 1, y + 15, 5, CARD_H - 30), accent, 2)
-	ui.zone(rect, action)
-	var passive = c.kind == "状态牌"
-	var marker = str(c.risk) if enemy else ("常" if passive else str(c.cost))
-	_medallion(ui, Vector2(x + 47, y + 66), title_ink, marker, "策" if enemy else ("驻" if passive else "气"))
-	ui.label(card_name, Rect2(x + 91, y + 10, 170, 36), 24, title_ink, 0)
-	var mark = ""
+func _enabled(i: int) -> bool:
+	match ALTERNATIVES[i]:
+		"回血": return game.g.lives < game.g.max_lives
+		"删牌": return game.g.collection.size() > 3 and range(game.g.collection.size()).any(_can_remove)
+	return true
+
+func _portrait() -> bool:
+	return game.mobile_layout and not game.compact_landscape
+
+# Keep the original horizontal rhythm of the reward cards. On a narrow
+# screen both halves of a pair must still be visible at the same time.
+func add_rect(i: int) -> Rect2:
+	if _portrait():
+		var h = clampf(floorf((game.ui_size.y - 328) / 2), 166, 244)
+		return Rect2(12 + i * 155, 89, 146, h)
+	var r = super.add_rect(i)
+	r.position.y = 75 if game.compact_landscape else 130
+	r.size.y = 132 if game.compact_landscape else 210
+	return r
+
+func foe_rect(i: int) -> Rect2:
+	var r = add_rect(i)
+	r.position.y = r.end.y + (26 if game.mobile_layout else 38)
+	return r
+
+func choice_rect(i: int) -> Rect2:
+	var r = foe_rect(i)
+	r.position.y = r.end.y + (14 if game.mobile_layout else 32)
+	r.size.y = 41 if game.mobile_layout else 50
+	return r
+
+func catalog_rect() -> Rect2:
+	var x = add_rect(2).end.x
+	var w = 92 if _portrait() else 144
+	return Rect2(x - w * 2 - 10, 8 if game.mobile_layout else 24, w, 38 if game.mobile_layout else 46)
+
+func home_rect() -> Rect2:
+	var r = catalog_rect()
+	r.position.x = r.end.x + 10
+	return r
+
+func confirm_rect() -> Rect2:
+	var r = super.confirm_rect()
+	r.position.y = game.ui_size.y - (58 if game.mobile_layout else 99)
+	r.size.y = 45 if game.mobile_layout else 58
+	r.size.x = 184 if _portrait() else (264 if game.compact_landscape else 304)
+	r.position.x = add_rect(2).end.x - r.size.x
+	return r
+
+func _detail_rect() -> Rect2:
+	var x = choice_rect(0).position.x
+	var y = choice_rect(0).end.y + (7 if game.mobile_layout else 18)
+	return Rect2(x, y, choice_rect(2).end.x - x, confirm_rect().position.y - y - (8 if game.mobile_layout else 22))
+
+# All fourteen possible removals fit on desktop. Shorter viewports use the
+# final cell to cycle through the same list without moving the edict cards.
+func _columns() -> int:
+	return 4 if _portrait() else 7
+
+func _slots() -> int:
+	return _columns() * (1 if game.compact_landscape else 2)
+
+func _capacity() -> int:
+	return _slots() - int(game.g.collection.size() > _slots())
+
+func _slot_rect(i: int) -> Rect2:
+	var area = _detail_rect()
+	var w = (area.size.x + 5) / _columns()
+	var h = minf(54, (area.size.y + 4) / (1 if game.compact_landscape else 2))
+	return Rect2(area.position + Vector2(i % _columns() * w, floori(float(i) / _columns()) * h), Vector2(w - 5, h - 4))
+
+func remove_rect(i: int) -> Rect2:
+	# Rotating the viewport can eliminate the current page.
+	var capacity = _capacity()
+	var current = mini(page, maxi(0, ceili(float(game.g.collection.size()) / capacity) - 1))
+	var offset = i - current * capacity
+	if offset < 0 or offset >= _capacity(): return Rect2()
+	return _slot_rect(offset)
+
+func _page_rect() -> Rect2:
+	return _slot_rect(_slots() - 1) if game.g.collection.size() > _slots() else Rect2()
+
+func click(pos: Vector2):
+	if game.screen != "game" or game.phase != "reward" or game.g.phase != "reward": return
+	if game.input_lock > 0 or game.navigation_lock > 0: return
+	if home_rect().has_point(pos):
+		game.show_home()
+		return
+	if catalog_rect().has_point(pos):
+		game.open_catalog()
+		return
+	if confirm_rect().has_point(pos):
+		if game.g.claim(reward(), policy(), remove):
+			reset()
+			game.nine_claimed()
+		return
+	game.queue_redraw()
+	for i in game.g.offers.size():
+		if add_rect(i).has_point(pos) or (alternative == "" and add_rect(i).merge(foe_rect(i)).has_point(pos)):
+			reset()
+			selected = i
+			return
+		if foe_rect(i).has_point(pos):
+			selected = i
+			return
+	for i in ALTERNATIVES.size():
+		if not choice_rect(i).has_point(pos): continue
+		if _enabled(i):
+			var previous = alternative
+			reset()
+			if previous != ALTERNATIVES[i]: alternative = ALTERNATIVES[i]
+		return
+	if alternative != "删牌": return
+	if _page_rect().has_point(pos):
+		page = (page + 1) % ceili(float(game.g.collection.size()) / _capacity())
+		return
+	for i in game.g.collection.size():
+		if remove_rect(i).has_point(pos) and _can_remove(i):
+			remove = i
+			return
+
+func _formation(name: String) -> Vector2i:
+	# Use the actual opening position. Reinforcements due later in battle
+	# should never show as extra starting pieces here.
+	var g = game.g
+	if not _formations.has(name):
+		var edicts = g.edicts + [name]
+		var units = g.army.Formation.new().build(g.stage + 1, edicts)
+		_formations[name] = Vector2i(units.size(), g.army.general_hp(g.stage + 1, edicts))
+	return _formations[name]
+
+func _data(name: String) -> Array:
+	# Use the same face as the catalog without temporary combat reductions.
+	# Hover details are shown below so the short effect stays visible.
+	var data = game.descriptions.data(name).slice(0, 4)
+	# A final full stop otherwise wraps to its own line on several faces.
+	data[2] = str(data[2]).trim_suffix("。")
+	var c = game.g.cards[name]
+	if c.kind == "敌策":
+		data[3] = "敌策 · " + c.type
+		if name == "坚城":
+			data[2] += "\n下战敌将 %d 命" % _formation(name).y
+		elif name == "百战之师":
+			data[2] += "\n开局全军共加 %d 命" % _formation(name).x
+	else:
+		data[3] = c.grade + " · " + ("状态" if c.kind == "状态牌" else c.type)
+	return data
+
+func _center(rect: Rect2, label: String, size: int, color: Color):
+	var w = game.FONT.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	game.text_at(rect.get_center() + Vector2(-w * 0.5, size * 0.36), label, size, color)
+
+func _preview(r: Rect2, name: String, enemy: bool, alpha: float):
+	var g = game.g
+	var text = "加入牌组 · 已有 %d 张" % g.collection.count(name)
 	if enemy:
-		var previous: int = g.edicts.count(card_name)
-		mark = "再叠一层 · 共%d层" % (previous + 1) if previous else "下战起生效"
-	else:
-		mark = c.grade + " · " + c.kind
-	ui.label(mark, Rect2(x + 233, y + 12, 156, 35), 16, MUTED, 0)
-	if selected:
-		ui.box(Rect2(x + WIDTH - 93, y + 11, 75, 34), accent, 5)
-		ui.label("已选", Rect2(x + WIDTH - 93, y + 11, 75, 34), 17, SHEET)
-	elif not available:
-		ui.label("等级不符", Rect2(x + 401, y + 10, 157, 36), 16, GOLD, 2)
-	elif not enemy:
-		var need = {"普通": "可配任意敌策", "稀有": "需中或重敌策", "传说": "需重敌策"}.get(c.grade, "")
-		ui.label(str(need), Rect2(x + 395, y + 10, 163, 36), 15, GOLD, 2)
-	elif not reward.is_empty():
-		ui.label("可搭配", Rect2(x + 401, y + 10, 157, 36), 15, JADE, 2)
-	ui.draw_line(Vector2(x + 91, y + 51), Vector2(x + WIDTH - 20, y + 51), Color(stroke, 0.64), 1.0)
-	ui.wrap_text(c.effect, Rect2(x + 91, y + 58, WIDTH - 109, 76), 18, INK if available else MUTED, 3)
+		var army = _formation(name)
+		text = "下战开局 %d 子 · 敌将 %d 命" % [army.x, army.y]
+	elif g.cards[name].kind == "状态牌":
+		text = "常驻生效 · 不占手牌"
+	var line = Rect2(r.position.x + 14, r.end.y - 41, r.size.x - 28, 1)
+	game.draw_rect(line, Color(Palette.BORDER, alpha))
+	_center(Rect2(line.position, Vector2(line.size.x, 40)), text, 16, Color(Palette.ACCENT if enemy else Palette.LEGAL, alpha))
 
-static func _alternatives(ui, g, reward: String, hovered: String):
-	for i in 3:
-		var rect = Rect2(LEFT + i * 196, 609, 186, 50)
-		var option: String = ["回血", "删牌", "放弃"][i]
-		var code = "reward:" + option
-		var chosen = reward == option
-		var disabled = (i == 0 and g.lives >= g.max_lives) or (i == 1 and g.collection.size() <= 3)
-		var caption: String = ["回血 · 已满" if disabled else "回复 1 命", "删牌 · 最少3张" if disabled else "删除 1 张牌", "放弃奖励"][i]
-		var paper = Color("e9e4d9") if disabled else (JADE if chosen else SHEET)
-		ui.box(rect, paper, 7, JADE if (chosen or code == hovered) and not disabled else RULE)
-		ui.label(caption, rect, 18, QUIET if disabled else (SHEET if chosen else JADE))
-		if not disabled:
-			ui.zone(rect, code)
-	ui.label("普通可配任意敌策　·　稀有需中或重　·　传说需重", Rect2(RIGHT, 608, WIDTH, 29), 17, CINNABAR, 0)
-	ui.label("回血、删牌或放弃奖励，仍须选一条敌策。", Rect2(RIGHT, 635, WIDTH, 26), 16, MUTED, 0)
-
-static func _remove_choices(ui, g, remove: int, hovered: String):
-	ui.label("选择要从本次远征中删除的牌", Rect2(LEFT, 667, 752, 28), 17, JADE, 0)
-	ui.label("至少保留 3 张牌，其中 1 张须能攻击", Rect2(798, 667, 438, 28), 15, MUTED, 2)
-	var cols = maxi(7, ceili(g.collection.size() * 0.5))
-	var width = floori(1200.0 / cols)
-	# Removal is compatible with every policy. Test against one offered policy
-	# so the engine also protects the last attack before the player picks a foe.
-	var first_foe: String = g.foes[0] if not g.foes.is_empty() else ""
-	for i in g.collection.size():
-		var name: String = g.collection[i]
-		var rect = Rect2(LEFT + (i % cols) * width, 703 + floori(float(i) / cols) * 48, width - 8, 41)
-		if not g.can_claim("删牌", first_foe, i):
-			ui.box(rect, Color("e9e4d9"), 6, RULE)
-			ui.label(name + " · 保留", rect, 16, MUTED)
-			continue
-		var code = "remove:" + str(i)
-		var fill = CINNABAR if i == remove else SHEET
-		ui.box(rect, fill, 6, CINNABAR if code == hovered or i == remove else RULE)
-		ui.label(name + "  " + str(g.cards[name].cost) + "气", rect, 16, SHEET if i == remove else INK)
-		ui.zone(rect, code)
-
-static func _explain(ui, g, reward: String, policy: String, hovered: String):
-	var focus = ""
-	if hovered.begins_with("reward:") or hovered.begins_with("foe:"):
-		focus = hovered.get_slice(":", 1)
-	if not g.cards.has(focus):
-		focus = reward if g.cards.has(reward) else policy
-	var header = "战后整备"
-	var tip = "左右各选一项，次序不限。战斗牌加入牌组，状态牌从下一战起自动生效。选择的敌策会持续到本次远征结束。"
-	if g.cards.has(focus):
-		var c: Dictionary = g.cards[focus]
-		header = focus + "　·　" + str(c.kind)
-		tip = str(c.detail).get_slice("\n", 0)
-		if tip.is_empty():
-			tip = str(c.effect)
-		if c.kind == "状态牌":
-			header += "　　自动生效，不进入抽牌堆"
-		elif c.kind == "敌策" and c.cap > 1:
-			header += "　　已选 %d 次，最多 %d 次" % [g.edicts.count(focus), c.cap]
-	ui.box(Rect2(LEFT, 678, 1192, 116), Color("ede7d8"), 8)
-	ui.label(header, Rect2(64, 687, 1140, 28), 18, GOLD, 0)
-	ui.wrap_text(tip, Rect2(64, 720, 1140, 68), 16, INK, 3)
-
-static func paint(ui, g, reward: String, policy: String, remove: int, hovered: String):
-	ui.draw_rect(Rect2(0, 0, 1280, 940), PAPER)
-	_header(ui, g)
-	_heading(ui, LEFT, "我方奖励", "选择一张牌，或改选下方的整备方式", JADE)
-	_heading(ui, RIGHT, "敌方策略", "必选一条　·　持续至本次远征结束", CINNABAR)
+func _pair(i: int):
+	var top = add_rect(i)
+	var bottom = foe_rect(i)
+	var together = alternative == ""
+	var over_top = top.has_point(game.mouse_pos)
+	var over_bottom = bottom.has_point(game.mouse_pos)
+	var active = selected == i
+	var hot = top.merge(bottom).has_point(game.mouse_pos)
+	var link = Rect2(top.position.x, top.end.y, top.size.x, bottom.position.y - top.end.y)
+	var color = Palette.ACCENT if active else (Palette.LEGAL if hot else Palette.INK_SECONDARY)
+	if together:
+		var outline = top.merge(bottom).grow(4 if game.mobile_layout else 8)
+		game.panel(outline, Palette.HAND, color if active or hot else Palette.BORDER)
+	var text = ("已选此组" if active else "绑定敌策") if together else ("已选敌策" if active else "可选敌策")
+	_center(link, text, 14 if game.mobile_layout else 17, color)
 	for enemy in [false, true]:
-		var options: Array = g.foes if enemy else g.offers
-		for i in mini(options.size(), 3):
-			_choice(ui, g, options[i], i, enemy, reward, policy, hovered)
-	_alternatives(ui, g, reward, hovered)
-	if reward == "删牌":
-		_remove_choices(ui, g, remove, hovered)
-	else:
-		_explain(ui, g, reward, policy, hovered)
-	ui.draw_line(Vector2(LEFT, 811), Vector2(1236, 811), RULE, 1.2)
-	var left = reward if not reward.is_empty() else "未选择"
-	if reward == "删牌":
-		left = "删除「%s」" % g.collection[remove] if remove >= 0 and remove < g.collection.size() else "请选择要删除的牌"
-	elif reward == "回血":
-		left = "回血至 %d 命" % mini(g.lives + 1, g.max_lives)
-	elif reward == "放弃":
-		left = "放弃奖励"
-	ui.label("我方　" + left, Rect2(LEFT, 828, 410, 40), 22, JADE, 0)
-	ui.label("敌方　" + (policy if not policy.is_empty() else "未选择"), Rect2(460, 828, 375, 40), 22, CINNABAR, 0)
-	var next: int = g.stage + 1
-	var boss = "决战" if next == 9 else ("首领" if next % 3 == 0 else "")
-	var next_label = "第%s战%s" % [MARCH[next - 1], " · " + boss if not boss.is_empty() else ""]
-	var valid: bool = g.can_claim(reward, policy, remove)
-	var hint = "确认后进入" + next_label + "，生命与构筑一同保留。"
-	if reward.is_empty():
-		hint = "选择一张我方奖励，或回血、删牌、放弃。"
-	elif reward == "删牌" and (remove < 0 or remove >= g.collection.size()):
-		hint = "请在上方点选要永久移出本次远征的牌。"
-	elif policy.is_empty():
-		hint = "请选择一条可搭配的敌策。"
-	elif not valid:
-		hint = "当前组合无法出战，请更换奖励或敌策。"
-	ui.label(hint, Rect2(LEFT, 876, 843, 30), 16, MUTED, 0)
-	ui.btn(Rect2(900, 835, 336, 66), "确认并进入" + next_label, "claim", true, valid)
+		var r = bottom if enemy else top
+		var name = game.g.foes[i] if enemy else game.g.offers[i]
+		var transform = Transform2D(Vector2(r.size.x / face.LOCAL_SIZE.x, 0), Vector2(0, r.size.y / face.LOCAL_SIZE.y), r.position)
+		var alpha = 0.6 if not enemy and not together and not over_top else 1.0
+		var focus = hot if together else (over_bottom if enemy else over_top)
+		face.draw_data(game, _data(name), false, transform, alpha, focus, active and (together or enemy))
+		if not game.mobile_layout: _preview(r, name, enemy, alpha)
+		if enemy and game.g.count(name) > 0:
+			var tag = "×%d" % (game.g.count(name) + 1)
+			game.text_at(r.position + Vector2(r.size.x - 34, 23), tag, 14, Palette.ACCENT)
+
+func _heading():
+	var x = add_rect(0).position.x
+	var g = game.g
+	var heading = "第 %d 战告捷" % g.stage if _portrait() else "破阵成功 · 第 %d 战" % g.stage
+	game.text_at(Vector2(x, 35 if game.mobile_layout else 56), heading, 22 if game.mobile_layout else 30, game.THEME.HEADING)
+	var health = Rect2(catalog_rect().position - Vector2(135, 0), Vector2(125, catalog_rect().size.y))
+	_center(health, "生命 %d / %d" % [g.lives, g.max_lives], 16 if game.mobile_layout else 19, Palette.INK)
+	var hint = "选一列，获得奖励并接受同列敌策。敌策持续至本局结束。"
+	if alternative != "":
+		hint = "请在下排任选一条敌策。点上排可改回取牌。"
+	game.text_at(Vector2(x, 65 if game.mobile_layout else 97), hint, 15 if _portrait() else 17, game.THEME.LIGHT)
+	_button(catalog_rect(), "牌组" if _portrait() else "牌组与敌策")
+	_button(home_rect(), "选将" if _portrait() else "返回选将")
+
+func _draw_alternatives():
+	var g = game.g
+	var labels = ["回复 1 命" if g.lives < g.max_lives else "生命已满", "删牌", "跳过奖励"]
+	for i in ALTERNATIVES.size():
+		var r = choice_rect(i)
+		if alternative == ALTERNATIVES[i]:
+			game.panel(r, Palette.HAND, Palette.ACCENT)
+			_center(r, labels[i], 17 if game.mobile_layout else 20, Palette.ACCENT)
+		else:
+			_button(r, labels[i], _enabled(i))
+
+func _removals():
+	for i in game.g.collection.size():
+		var r = remove_rect(i)
+		if not r.has_area(): continue
+		if i == remove:
+			game.panel(r, Palette.HAND, Palette.ACCENT)
+			_center(r, game.g.collection[i], 16, Palette.ACCENT)
+		else:
+			_button(r, game.g.collection[i], _can_remove(i))
+	if _page_rect().has_area():
+		_button(_page_rect(), "换一页")
+
+func _detail():
+	if alternative == "删牌":
+		_removals()
+		return
+	var name = reward() if alternative == "" else policy()
+	for i in game.g.offers.size():
+		if add_rect(i).has_point(game.mouse_pos): name = game.g.offers[i]
+		if foe_rect(i).has_point(game.mouse_pos): name = game.g.foes[i]
+	var tip = "状态牌从下战起自动生效。回血、删牌或跳过奖励时，可任选一条敌策。"
+	if name != "":
+		var c = game.g.cards[name]
+		var info = str(c.detail)
+		if info == "": info = c.effect
+		tip = "「%s」%s" % [name, info]
+	var r = _detail_rect()
+	if not game.mobile_layout:
+		game.panel(r, Palette.SURFACE, Palette.BORDER)
+		r = r.grow(-18)
+	game.wrapped_text(tip, r, 14 if _portrait() else (15 if game.mobile_layout else 18), Palette.INK_SECONDARY)
+
+func _footer():
+	var g = game.g
+	var next = g.stage + 1
+	var label = "确认进入第 %d 战" % next
+	if next % 3 == 0: label += " · 首领" if not _portrait() else ""
+	var message = "请选择一组奖励"
+	if alternative == "删牌" and remove < 0:
+		message = "选择要删除的牌"
+	elif alternative != "" and selected < 0:
+		message = "请选择一条敌策"
+	elif selected >= 0:
+		var own = reward()
+		if own == "删牌": own = "删" + str(g.collection[remove])
+		if own == "放弃": own = "跳过"
+		message = "我方 %s　敌方 %s" % [own, policy()]
+	var r = confirm_rect()
+	var x = add_rect(0).position.x
+	game.text_at(Vector2(x, r.get_center().y + 6), message, 16 if _portrait() else 19, Palette.INK)
+	_button(r, label, g.can_claim(reward(), policy(), remove), true)
+
+func draw():
+	game.draw_rect(Rect2(Vector2.ZERO, game.ui_size), Palette.PAPER)
+	_heading()
+	for i in game.g.offers.size(): _pair(i)
+	_draw_alternatives()
+	_detail()
+	_footer()

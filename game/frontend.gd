@@ -103,9 +103,11 @@ func activate(i: int):
 				1: game.screen = "game";game.tutorial.restart()
 				2: game.open_tutorial_menu()
 				3: game.show_home()
+func profile_summaries() -> Array:
+	return ["5/5命 · 凯旋：胜利回1命", "3/3命 · 马步与进退攻击 · 击杀切入", "3/3命 · 行军走 1–2 格 · 展开抽 3 张"]
 func draw():
 	game.draw_rect(Rect2(Vector2.ZERO, game.ui_size), game.THEME.BACKGROUND)
-	var titles = {"home": "弈 行", "settings": "设置", "skill_selection": "选择开局", "debug_profile": "调试 · 选择开局", "tutorial_menu": "教程 · 选择小节", "debug_menu": "调试选关", "tutorial_pause": "教学菜单", "tutorial_complete": "本节完成"}
+	var titles = {"nine_start":"九战 · 选择开局", "nine_replace":"开始新局", "home": "弈 行", "settings": "设置", "skill_selection": "选择开局", "debug_profile": "调试 · 选择开局", "tutorial_menu": "教程 · 选择小节", "debug_menu": "调试选关", "tutorial_pause": "教学菜单", "tutorial_complete": "本节完成"}
 	var origin = (Vector2(24, 60) if game.compact_landscape else Vector2(24, 90)) if game.mobile_layout else Vector2(420, 100)
 	game.text_at(origin, titles.get(game.screen, "弈 行"), 32, game.THEME.HEADING)
 	if game.screen == "home":
@@ -133,10 +135,10 @@ func draw():
 		var rect = button_rect(i)
 		var locked = game.screen == "skill_selection" and i in [1, 2] and not game.skill_system.is_unlocked("horse" if i == 1 else "artillery")
 		game.panel(rect, Palette.HAND if locked else Palette.SURFACE, Palette.ACCENT if i == 0 else Palette.BORDER)
-		var profile_entry = game.screen in ["skill_selection", "debug_profile"] and i < 3
+		var profile_entry = game.screen in ["skill_selection", "debug_profile", "nine_start"] and i < 3
 		game.text_at(rect.position + Vector2(20, 26 if profile_entry else 35), entries()[i], 20, Palette.INK_SECONDARY if locked else Palette.INK)
 		if profile_entry:
-			var summaries = ["5/5命 · 凯旋：胜利回1命", "3/3命 · 马步与进退攻击 · 击杀切入", "3/3命 · 行军走 1–2 格 · 展开抽 3 张"]
+			var summaries = profile_summaries()
 			game.text_at(rect.position + Vector2(20, 47), summaries[i], 14, Palette.INK_SECONDARY if locked else Palette.LEGAL)
 	if game.screen == "home":
 		game.text_at(button_rect(5).position + Vector2(0, button_rect(5).size.y + 24), "征途调试关闭：悔棋3次；演武始终不限次", 14, game.THEME.LIGHT)
