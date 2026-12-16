@@ -6,7 +6,7 @@
     "side": "敌策",
     "type": "阵势",
     "cost": null,
-    "risk": "中",
+    "risk": "轻",
     "consume": false,
     "enabled": true,
     "detail": "应对思路：绕士取将，或用单次重击。",
@@ -69,7 +69,7 @@
       ]
     },
     "key": "c_7bed1a0fe173",
-    "status": "待审查"
+    "status": "待实现"
   },
   {
     "id": "guard",
