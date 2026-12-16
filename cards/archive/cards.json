@@ -1,5 +1,1487 @@
 [
   {
+    "name": "游击轮轴",
+    "effect": "每回合首次从炮变车后，获得1张本回合可用的0气「转移」。",
+    "role": "炮车",
+    "side": "玩家",
+    "type": "辅助",
+    "cost": 0,
+    "risk": "",
+    "consume": false,
+    "enabled": true,
+    "detail": "转移正交走1格，不占免费步，按出发形态决定抽牌。车形态移后抽1张，炮形态不抽。手满时跳过生成。\n原宝物效果　每回合首次攻击转行军，获得临时0费转移，正交移动1格。",
+    "note": "【宝物转入 · 普通】保留原宝物送步，移除临时牌固定不抽的例外。需在转进完成后发牌，便于转车后寻找下一条炮线。",
+    "params": {
+      "牌库": "状态牌",
+      "等级": "普通",
+      "生效": "每战自动生效，不进抽牌堆",
+      "同名": "仅一次",
+      "原宝物": "roving_axle"
+    },
+    "first": 2,
+    "cap": 1,
+    "id": "c_b56998b8ad06",
+    "key": "c_8d69788dca51",
+    "batch": "九战 · 状态牌 · 原宝物",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "status": "已否决",
+    "feedback": "感觉强度不如镇关炮印"
+  },
+  {
+    "name": "蓄势",
+    "effect": "回合结束若有余气，下回合额外获得1气。",
+    "role": "通用",
+    "side": "玩家",
+    "type": "辅助",
+    "cost": 0,
+    "risk": "",
+    "consume": false,
+    "enabled": true,
+    "detail": "只结转1气，不累计未使用的余额。下回合按正常回气后再加1，可与吐纳叠加。",
+    "note": "【新增 · 传说】只需记录上一回合是否留气。让玩家牺牲眼前动作，为下回合打出3气大牌和后续动作留出空间。",
+    "params": {
+      "牌库": "状态牌",
+      "等级": "传说",
+      "生效": "每战自动生效，不进抽牌堆",
+      "同名": "仅一次"
+    },
+    "first": 6,
+    "cap": 1,
+    "id": "c_da305eae1bcb",
+    "key": "c_1436c2eeb015",
+    "batch": "九战 · 状态牌 · 通用",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "status": "已否决"
+  },
+  {
+    "name": "先锋",
+    "effect": "开局离玩家最近的两枚非将敌子各加1命。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "全部开局增兵落位后按横纵距离之和排序，同距从左到右、再从上到下选取。每份加1命，开局标出目标。",
+    "note": "【新增 · 生命强化】只需开局排序，强化总量可预测。两名近敌更耐打，玩家可临时换一条进攻路线。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "生命强化"
+    },
+    "first": 1,
+    "cap": 2,
+    "id": "c_b47b701d09e4",
+    "key": "c_a97cfe31531f",
+    "batch": "九战 · 敌策 · 生命强化",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "已否决"
+  },
+  {
+    "name": "一马当先",
+    "effect": "每战首次主动过河进入敌方半场时，本回合下一张攻击牌直接伤害+2。",
+    "role": "马",
+    "side": "玩家",
+    "type": "辅助",
+    "cost": 0,
+    "risk": "",
+    "consume": false,
+    "enabled": true,
+    "detail": "从己方半场进入敌方半场才算过河。被动撤退不计，回合结束未使用即失效。",
+    "note": "【新增 · 普通】比较位移前后所在半场即可。促使玩家选择带着攻击牌抢渡，来回过河无法重复获益。",
+    "params": {
+      "牌库": "状态牌",
+      "等级": "普通",
+      "生效": "每战自动生效，不进抽牌堆",
+      "同名": "仅一次"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "c_990d7418215d",
+    "key": "c_203105a3b2c4",
+    "batch": "九战 · 状态牌 · 马",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "status": "已否决"
+  },
+  {
+    "name": "疑兵虎符",
+    "effect": "从第2回合开始，每隔3回合获得1张0气「草木皆兵」。",
+    "role": "通用",
+    "side": "玩家",
+    "type": "辅助",
+    "cost": 0,
+    "risk": "",
+    "consume": false,
+    "enabled": true,
+    "detail": "第2、5、8等回合发放。手中至多1张，可跨回合保留。手满跳过。可在周围5×5空格放一个2命草人，场上至多1个。\n原宝物效果　第1、4、7…回合生成0费草木皆兵。手牌至多1张，跨回合保留。",
+    "note": "【宝物转入 · 稀有】原宝物首轮送牌改为次轮，保持零起手。可沿用草人占位规则，既能引走威胁，也可能接通敌炮的保护线。",
+    "params": {
+      "牌库": "状态牌",
+      "等级": "稀有",
+      "生效": "每战自动生效，不进抽牌堆",
+      "同名": "仅一次",
+      "原宝物": "decoy_tally"
+    },
+    "first": 3,
+    "cap": 1,
+    "id": "c_8af328b13240",
+    "key": "c_a8712e54a49a",
+    "batch": "九战 · 状态牌 · 原宝物",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "status": "已否决"
+  },
+  {
+    "name": "连珠",
+    "effect": "仅炮形态。选恰隔一子的目标，连打两次，每次1伤。首击击杀后，次击可改打另一合法目标。",
+    "role": "炮车",
+    "side": "玩家",
+    "type": "攻击",
+    "cost": 2,
+    "risk": "",
+    "consume": false,
+    "enabled": true,
+    "detail": "每次都须恰隔一子。首击未杀则次击仍打原目标。首击击杀后重算炮线，无目标则结束。本牌不消耗「装填」。 两次均不视为打出「炮击」。",
+    "note": "【新增 · 稀有】需支持分段伤害和可选第二目标。可首击破甲，也可分杀两卒，给炮架布局增加取舍。",
+    "params": {
+      "牌库": "战斗牌",
+      "等级": "稀有"
+    },
+    "first": 3,
+    "cap": 8,
+    "id": "c_572e7341c4ed",
+    "key": "c_351179d5fec6",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "source": "AI",
+    "implemented": false,
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "status": "已否决",
+    "feedback": "没有很大的意义，算了"
+  },
+  {
+    "name": "抢渡",
+    "effect": "开局时所有敌卒都站在敌方河岸，尚未过河。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "包括急行卒和开局新增的卒。优先保留原列，冲突时移到河岸最近空位。和「骑兵增援」同时生效时，要等卒真正过河才会增援。",
+    "note": "【保留 · 其他机制】沿用手录版。开局尚未过河，玩家有机会在触发骑兵增援前截住卒，适合与过河成长配合。\n普通卒、急行卒和开局增兵都算。优先保留原列，冲突时移到就近空位。河岸格不足时排除无法同时实现的组合。",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "id": "c_5a80711959d6",
+    "implemented": true,
+    "source": "AI",
+    "batch": "九战 · 敌策 · 其他机制",
+    "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。",
+    "base": {
+      "name": "抢渡",
+      "effect": "开局时所有敌卒都站在敌方河岸，尚未过河。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "包括急行卒和开局新增的卒。优先保留原列，冲突时移到河岸最近空位。和「骑兵增援」同时生效时，要等卒真正过河才会增援。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1,
+      "id": "c_5a80711959d6",
+      "implemented": true,
+      "source": "我",
+      "batch": "手动录入 · 1214-2331",
+      "proof": "工坊 fe18da31 · workshop/enemy_rules.gd · Godot 4.6.3 演武场回归通过。仅供试演，未接入正式远征。"
+    },
+    "basePool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "key": "c_1c7042289c8e",
+    "status": "已入库",
+    "original": {
+      "name": "抢渡",
+      "effect": "开局时所有敌卒都站在敌方河岸，尚未过河。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "包括急行卒和开局新增的卒。优先保留原列，冲突时移到河岸最近空位。和「骑兵增援」同时生效时，要等卒真正过河才会增援。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
+    "id": "pursuit",
+    "name": "追斩",
+    "cost": 1,
+    "role": "马",
+    "type": "攻击",
+    "effect": "相邻敌子1点伤害；仅击杀时抽1张",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】沿用击杀事件。与进击同为补刀，一张留位，一张进格，便于规避危险落点。\n破甲未击杀不抽牌。保持原位，不增加主动位移次数，也不触发落点状态。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 马",
+    "base": {
+      "id": "pursuit",
+      "name": "追斩",
+      "cost": 1,
+      "role": "马",
+      "type": "攻击",
+      "effect": "相邻敌子1点伤害；仅击杀时抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_7ea9fde4808f",
+    "status": "已入库",
+    "original": {
+      "name": "追斩",
+      "effect": "相邻敌子1点伤害；仅击杀时抽1张",
+      "role": "马",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "tuna",
+    "name": "吐纳",
+    "cost": 3,
+    "role": "将",
+    "type": "辅助",
+    "effect": "下回合起连续3回合能量+1；消耗",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": true,
+    "detail": "使用当回合不返还能量。接下来3个玩家回合各以4能量开始；再次使用延长3回合，不叠加增量。过关清除。消耗：使用后本关移除，下关恢复。",
+    "note": "【保留 · 普通】已有持续计时可复用。赶路时提早投入，换取接敌后的连续爆发，短战有明显机会成本。\n当回合不返气。重复使用延长3回合，不叠加每回合增量，战斗结束清除。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "tuna",
+      "name": "吐纳",
+      "cost": 3,
+      "role": "将",
+      "type": "辅助",
+      "effect": "下回合起连续3回合能量+1；消耗",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "使用当回合不返还能量。接下来3个玩家回合各以4能量开始；再次使用延长3回合，不叠加增量。过关清除。消耗：使用后本关移除，下关恢复。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_6ab005534014",
+    "status": "已入库",
+    "original": {
+      "name": "吐纳",
+      "effect": "下回合起连续3回合能量+1；消耗",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 3,
+      "consume": true,
+      "enabled": true,
+      "detail": "使用当回合不返还能量。接下来3个玩家回合各以4能量开始；再次使用延长3回合，不叠加增量。过关清除。消耗：使用后本关移除，下关恢复。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8,
+    "feedback": "可以把消耗删了，我们精简设定，可以取消消耗这回事——本来也是从杀戮尖塔抄的"
+  },
+  {
+    "id": "shock",
+    "name": "震退",
+    "cost": 1,
+    "role": "将",
+    "type": "攻击",
+    "effect": "周围3×3或正交2格选一敌子，1伤并推1格",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】复用推离判定拆阵。需要同步预览推后是否露出新的车线或炮线。\n先按原位置结算伤害。目标存活且后方为空才推动，伤害被护甲挡完仍可推。推动后重算保护线。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "shock",
+      "name": "震退",
+      "cost": 1,
+      "role": "将",
+      "type": "攻击",
+      "effect": "周围3×3或正交2格选一敌子，1伤并推1格",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_3103374732fa",
+    "status": "已入库",
+    "original": {
+      "name": "震退",
+      "effect": "周围3×3或正交2格选一敌子，1伤并推1格",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "reload",
+    "name": "装填",
+    "cost": 1,
+    "role": "炮车",
+    "type": "辅助",
+    "effect": "本回合下次炮击伤害+1；若击杀，抽1张",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "只强化本回合下一张成功打出的炮击，不强化其他攻击。无效目标不消耗装填；击杀时抽1张。未使用则回合结束失效，重复使用刷新1次，不叠加。",
+    "note": "【保留 · 普通】沿用单次加伤与击杀回调。给炮形态提供有条件补牌，避免把击杀抽牌设为常驻能力。\n仅成功打出炮击才消耗增益。重复使用只刷新，不叠加。未使用则回合结束清除，满手不补抽。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "reload",
+      "name": "装填",
+      "cost": 1,
+      "role": "炮车",
+      "type": "辅助",
+      "effect": "本回合下次炮击伤害+1；若击杀，抽1张",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "只强化本回合下一张成功打出的炮击，不强化其他攻击。无效目标不消耗装填；击杀时抽1张。未使用则回合结束失效，重复使用刷新1次，不叠加。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "key": "c_d0d8309f6790",
+    "status": "已入库",
+    "original": {
+      "name": "装填",
+      "effect": "本回合下次炮击伤害+1；若击杀，抽1张",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "只强化本回合下一张成功打出的炮击，不强化其他攻击。无效目标不消耗装填；击杀时抽1张。未使用则回合结束失效，重复使用刷新1次，不叠加。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "pierce",
+    "name": "流血",
+    "cost": 1,
+    "role": "将",
+    "type": "攻击",
+    "effect": "正交相邻敌子，本回合末和下回合末各受到1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "对一个正交相邻敌子施加流血。本回合末和下回合末、敌方攻击前各受到1伤。跟随同一敌子，可叠加；目标死亡则剩余流血失效。",
+    "note": "【保留 · 普通】已有延迟伤害可用，需与守卫刷新对齐。预先破甲能让第一跳稳定伤血。\n敌方攻击前结算，沿用当回合剩余护甲。跟随目标，重复施加分别结算，目标死亡即终止。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "pierce",
+      "name": "流血",
+      "cost": 1,
+      "role": "将",
+      "type": "攻击",
+      "effect": "正交相邻敌子，本回合末和下回合末各受到1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "对一个正交相邻敌子施加流血。本回合末和下回合末、敌方攻击前各受到1伤。跟随同一敌子，可叠加；目标死亡则剩余流血失效。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_d018843649de",
+    "status": "已入库",
+    "original": {
+      "name": "流血",
+      "effect": "正交相邻敌子，本回合末和下回合末各受到1点伤害",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "对一个正交相邻敌子施加流血。本回合末和下回合末、敌方攻击前各受到1伤。跟随同一敌子，可叠加；目标死亡则剩余流血失效。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "stake",
+    "name": "架炮",
+    "cost": 1,
+    "role": "炮车",
+    "type": "辅助",
+    "effect": "两格内空位放木桩，挡路作炮架；持续3回合",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】已有计时木桩可用。应预览敌我炮线，避免误把敌炮架好。\n横纵距离之和为1或2。木桩计入双方炮架与阻挡判定，不能主动保护敌子。每个敌方回合结束扣1轮。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "stake",
+      "name": "架炮",
+      "cost": 1,
+      "role": "炮车",
+      "type": "辅助",
+      "effect": "两格内空位放木桩，挡路作炮架；持续3回合",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "key": "c_e5ba2c0a929d",
+    "status": "已入库",
+    "original": {
+      "name": "架炮",
+      "effect": "两格内空位放木桩，挡路作炮架；持续3回合",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "cannon",
+    "name": "投石",
+    "cost": 2,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "直线隔恰好一子，造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 基础】共用隔子判定即可。保留教学中的远程解法，同时让炮车拥有独立的输出优势。\n帅的借炮起始牌。木桩、草人均可作炮架。无炮车姿态变化，不享受专指「炮击」的加成。\n《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "cannon",
+      "name": "投石",
+      "cost": 2,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "直线隔恰好一子，造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。",
+      "source": "AI",
+      "batch": "序章 · 借招"
+    },
+    "basePool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        1,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_d9b08e843bfa",
+    "status": "已入库",
+    "original": {
+      "name": "投石",
+      "effect": "直线隔恰好一子，造成1点伤害",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": "《孤帅突围》序章后加入将的初始牌组，沿用同一效果与 ID。游戏整合时需同步更新卡面与教学文案。"
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "diagonal",
+    "name": "斜斩",
+    "cost": 1,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "对斜角相邻敌子造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】现有斜向判断即可。保留从侧面拆守卫的便宜选择，与短剑互补。\n仅限四个对角格。攻击后留在原位，正交相邻敌子不可选。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "diagonal",
+      "name": "斜斩",
+      "cost": 1,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "对斜角相邻敌子造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "key": "c_f9e4666dbae6",
+    "status": "已入库",
+    "original": {
+      "name": "斜斩",
+      "effect": "对斜角相邻敌子造成1点伤害",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "last_stand",
+    "name": "背水斩",
+    "cost": 1,
+    "role": "将",
+    "type": "攻击",
+    "effect": "正交邻敌1伤；出牌时仅1命则3伤",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "选正交相邻一敌造成1伤；出牌时自身恰好1命则3伤。不自损、不移动。",
+    "note": "【保留 · 普通】沿用生命判定。保留低血时先打还是先救的选择，避免和主动扣命牌同质。\n按出牌前实际生命判定，不自损，不移动。攻击后再回血不会降低本次伤害。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "last_stand",
+      "name": "背水斩",
+      "cost": 1,
+      "role": "将",
+      "type": "攻击",
+      "effect": "正交邻敌1伤；出牌时仅1命则3伤",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "选正交相邻一敌造成1伤；出牌时自身恰好1命则3伤。不自损、不移动。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_a156bdd3eb70",
+    "status": "已入库",
+    "original": {
+      "name": "背水斩",
+      "effect": "正交邻敌1伤；出牌时仅1命则3伤",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "选正交相邻一敌造成1伤；出牌时自身恰好1命则3伤。不自损、不移动。",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "cannon_shot",
+    "name": "炮击",
+    "cost": 2,
+    "role": "炮车",
+    "type": "攻击",
+    "effect": "直线隔恰好一子；行军2费1伤，攻击1费2伤",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】可沿用双形态费用。让炮的单发能穿过1甲，车保留应急输出。\n任一棋子、木桩或草人均可作炮架。只命中炮架后首枚敌子，击杀奖励由其他牌提供。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 炮车",
+    "base": {
+      "id": "cannon_shot",
+      "name": "炮击",
+      "cost": 2,
+      "role": "炮车",
+      "type": "攻击",
+      "effect": "直线隔恰好一子；行军2费1伤，攻击1费2伤",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        0
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "key": "c_4de11724e130",
+    "status": "已入库",
+    "original": {
+      "name": "炮击",
+      "effect": "直线隔恰好一子；行军2费1伤，攻击1费2伤",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "sweep",
+    "name": "横扫",
+    "cost": 2,
+    "role": "将",
+    "type": "攻击",
+    "effect": "对自身周围3×3内所有敌子各造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】已有范围攻击可用。同步判甲能避免遍历顺序决定哪枚守军先死。\n按出牌时的阵型同时判定各自守卫。至少有一个目标，不伤木桩与草人。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 将",
+    "base": {
+      "id": "sweep",
+      "name": "横扫",
+      "cost": 2,
+      "role": "将",
+      "type": "攻击",
+      "effect": "对自身周围3×3内所有敌子各造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_30aadc931a34",
+    "status": "已入库",
+    "original": {
+      "name": "横扫",
+      "effect": "对自身周围3×3内所有敌子各造成1点伤害",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "spear",
+    "name": "长枪",
+    "cost": 2,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "直线两格内造成1点伤害，不穿透",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】沿用直线判定。保留隔格打击优势，观察2气只破甲时玩家是否总想删它。\n只能命中该方向第一枚敌子。木桩和草人也会阻挡。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "spear",
+      "name": "长枪",
+      "cost": 2,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "直线两格内造成1点伤害，不穿透",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        1,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        1,
+        2
+      ],
+      "马": [
+        1,
+        2
+      ],
+      "炮车": [
+        0,
+        2
+      ]
+    },
+    "key": "c_27c770742f99",
+    "status": "已入库",
+    "original": {
+      "name": "长枪",
+      "effect": "直线两格内造成1点伤害，不穿透",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "sword",
+    "name": "短剑",
+    "cost": 1,
+    "role": "通用",
+    "type": "攻击",
+    "effect": "对正交相邻敌子造成1点伤害",
+    "side": "玩家",
+    "consume": false,
+    "enabled": true,
+    "implemented": true,
+    "detail": "",
+    "note": "【保留 · 普通】沿用单体攻击。低费能与长枪或第二张短剑合用，适合检验守卫是否过强。\n不进入目标格。对尚有1甲的目标，第一剑破甲，同回合第二剑伤血。",
+    "source": "AI",
+    "batch": "九战 · 战斗牌 · 通用",
+    "base": {
+      "id": "sword",
+      "name": "短剑",
+      "cost": 1,
+      "role": "通用",
+      "type": "攻击",
+      "effect": "对正交相邻敌子造成1点伤害",
+      "side": "玩家",
+      "consume": false,
+      "enabled": true,
+      "implemented": true,
+      "detail": "",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        2,
+        2
+      ],
+      "马": [
+        2,
+        2
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "pool": {
+      "将": [
+        2,
+        2
+      ],
+      "马": [
+        2,
+        2
+      ],
+      "炮车": [
+        1,
+        2
+      ]
+    },
+    "key": "c_21052817c91d",
+    "status": "已入库",
+    "original": {
+      "name": "短剑",
+      "effect": "对正交相邻敌子造成1点伤害",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "consume": false,
+      "enabled": true,
+      "detail": "",
+      "note": ""
+    },
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 8
+  },
+  {
+    "id": "enemy_015",
+    "name": "冲锋",
+    "cost": null,
+    "role": "通用",
+    "type": "阵势",
+    "effect": "每枚卒的前3次移动各提前一轮，移动间隔最低为 1。",
+    "side": "敌策",
+    "risk": "轻",
+    "consume": false,
+    "detail": "可以与催阵、骑兵增援叠加，增加过河压力。",
+    "source": "AI",
+    "note": "【在审 · 其他机制】沿用待验收的前三次有效移动。建议第5战胜后进入重级池，若全体卒间隔均已为1则不再给出。",
+    "enabled": true,
+    "implemented": true,
+    "status": "已入库",
+    "batch": "首城 · 敌策 01",
+    "key": "enemy_015",
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "original": {
+      "name": "双翼齐进",
+      "effect": "两翼各一卒的首次移动提前一轮，最低为 1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "应对思路：选一边突破，禁止与催阵叠到同一枚卒。",
+      "note": ""
+    },
+    "proof": "工坊 053db02d · workshop/enemy_rules.gd。Godot 4.6.3 已验证每卒独立计数，定身不扣次数，第 3 次移动后恢复原间隔，与催阵叠加时最低为 1。",
+    "params": {},
+    "first": 1,
+    "cap": 1
+  },
+  {
+    "id": "guard",
+    "name": "固守",
+    "cost": 1,
+    "role": "将",
+    "type": "辅助",
+    "effect": "下个玩家回合开始前无法移动，抵御3次受击；消耗",
+    "side": "玩家",
+    "consume": true,
+    "enabled": true,
+    "implemented": true,
+    "detail": "打出后至下个玩家回合开始前，不能主动移动，最多抵挡 3 次实际受击。抵挡时不掉命、不撤退，不抵消主动命耗。重复打出刷新到 3 次，不叠加。下回合开始时剩余次数清零。",
+    "note": "【在审 · 普通】沿用待验收的1气版。锁定位置后仍可攻击，适合配合被将时的收益，须观察能否过于轻松地硬扛。 九战建议允许重复获取。同回合再打出时刷新至3次，不能叠加。",
+    "source": "我",
+    "batch": "正式库调整",
+    "base": {
+      "id": "guard",
+      "name": "固守",
+      "cost": 2,
+      "role": "将",
+      "type": "辅助",
+      "effect": "抵挡下次受击，至下个玩家回合开始；消耗",
+      "side": "玩家",
+      "consume": true,
+      "enabled": true,
+      "implemented": true,
+      "detail": "下个玩家回合开始前抵挡1次实际受击，不掉命、不转移。未触发也到期失效；重复使用只刷新1次。",
+      "note": "",
+      "source": "游戏",
+      "batch": "v0.16.0"
+    },
+    "basePool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "pool": {
+      "将": [
+        0,
+        2
+      ],
+      "马": [
+        0,
+        0
+      ],
+      "炮车": [
+        0,
+        0
+      ]
+    },
+    "key": "c_29c69b3f4dae",
+    "status": "已入库",
+    "proof": "工坊 053db02d · workshop/trial_rules.py、enemy_rules.gd。Godot 4.6.3 已验证三次抵挡、第四击受伤、重复刷新及下回合恢复移动。试用时可以直接结束回合，观察三卒齐攻。",
+    "risk": "",
+    "params": {},
+    "first": 1,
+    "cap": 1,
+    "original": {
+      "name": "固守",
+      "effect": "下个玩家回合开始前无法移动，抵御3次受击；消耗",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "risk": "",
+      "consume": true,
+      "enabled": true,
+      "detail": "下个玩家回合开始前抵挡3次实际受击，不掉命、不转移。未触发也到期失效；重复使用只刷新1次。",
+      "note": "",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    }
+  },
+  {
     "id": "enemy_008",
     "name": "迟援",
     "cost": null,
