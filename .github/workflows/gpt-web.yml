@@ -25,7 +25,7 @@ jobs:
     concurrency:
       group: gpt-web-build
       cancel-in-progress: true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -151,7 +151,7 @@ jobs:
   regression:
     name: Background Web regression (not a publication gate)
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:
