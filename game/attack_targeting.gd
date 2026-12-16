@@ -36,7 +36,7 @@ func _append_cells(result: Dictionary, cells: Array):
 func state(index: int) -> Dictionary:
 	var result = {"index": index, "card": "", "mode": "", "range_cells": [], "target_cells": [], "enemy_cells": [], "enemy_uids": [], "actions": [], "auto_target": INVALID}
 	if index < 0 or index >= game.hand.size() or not is_attack(game.hand[index]): return result
-	var id: String = game.hand[index]
+	var id: String = game.card_rule_id(game.hand[index])
 	result.card = id;result.mode = _mode(id)
 	if not _ready(index): return result
 	match result.mode:
@@ -94,7 +94,7 @@ func state(index: int) -> Dictionary:
 
 func resolve_release(index: int, cell: Vector2i, explicit_aim: bool) -> Vector2i:
 	if not _ready(index): return INVALID
-	var id: String = game.hand[index]
+	var id: String = game.card_rule_id(game.hand[index])
 	var mode = _mode(id)
 	if mode == "self_aoe": return game.player if _legal(index, game.player) else INVALID
 	if explicit_aim:

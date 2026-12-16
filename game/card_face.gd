@@ -93,7 +93,12 @@ func draw_data(canvas: CanvasItem, data: Array, consumable: bool, transform: Tra
 	panel(canvas, Rect2(3, 4, rail_width, minf(height - 8.0, name_bottom + 7.0)), _tint(game.THEME.PAPER.lerp(game.THEME.BORDER, 0.16), alpha))
 	var badge_x = 19.0 if large else 15.5
 	canvas.draw_circle(Vector2(badge_x, 19.0 if large else 17.0), 13.0 if large else 10.5, _tint(Palette.INK, alpha))
-	text_at(canvas, Vector2(badge_x - (6.0 if large else 4.5), 25.0 if large else 22.0), str(data[1]), 18 if large else 15, _tint(Palette.WHITE, alpha))
+	var badge = str(data[1])
+	var badge_size = 18 if large else 15
+	var half_width = 6.0 if large else 4.5
+	if not badge.is_valid_int():
+		half_width = game.FONT.get_string_size(badge, HORIZONTAL_ALIGNMENT_LEFT, -1, badge_size).x * 0.5
+	text_at(canvas, Vector2(badge_x - half_width, 25.0 if large else 22.0), badge, badge_size, _tint(Palette.WHITE, alpha))
 	for j in name.length():
 		text_at(canvas, Vector2(7, name_y + j * name_step), name.substr(j, 1), name_size, _tint(game.THEME.INK, alpha))
 	if width >= 76:

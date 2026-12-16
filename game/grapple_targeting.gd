@@ -36,7 +36,7 @@ func instruction() -> String:
 	return "钩爪：点高亮空格落下；点选中的牌可取消。" if active else "钩爪：点2格内棋子，再选朝向自己的空格。"
 
 func _ready(index: int) -> bool:
-	return game.screen == "game" and game.phase == "play" and not game.recovery_active() and game.input_lock <= 0 and game.navigation_lock <= 0 and not game.card_picker.active and not game.presentation.active() and not game.encounter_info_open and index >= 0 and index < game.hand.size() and game.hand[index] == CARD and game.energy >= game.card_cost(CARD)
+	return game.screen == "game" and game.phase == "play" and not game.recovery_active() and game.input_lock <= 0 and game.navigation_lock <= 0 and not game.card_picker.active and not game.presentation.active() and not game.encounter_info_open and index >= 0 and index < game.hand.size() and game.card_rule_id(game.hand[index]) == CARD and game.energy >= game.card_cost(game.hand[index])
 
 func _anchor_index(cell: Vector2i) -> int:
 	if not R.inside(cell) or cell == game.player: return -1

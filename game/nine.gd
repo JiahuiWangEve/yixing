@@ -1,55 +1,31 @@
-extends Control
-## 九战试玩拥有独立场景、快照与存档。无论预览还是实战都由同一套规则结算。
+extends "res://main.gd"
+## Nine reuses the expedition scene's layout, drawing, gestures, keyboard
+## dispatch, fan, popups and timeline. Only nine_run commits game rules.
 const Run = preload("res://nine_run.gd")
-const Board = preload("res://nine_board.gd")
-const Rewards = preload("res://nine_reward_view.gd")
-const Start = preload("res://nine_start.gd")
-const Catalog = preload("res://nine_catalog.gd")
-const font = preload("res://assets/font-subset.otf")
-const INK = Color("252e29")
-const MUTED = Color("66685e")
-const PAPER = Color("f6f1e6")
-const SHEET = Color("fffdf6")
-const JADE = Color("1b604f")
-const RED = Color("a43f2f")
-const GOLD = Color("936625")
-const RULE = Color("d3c7ae")
-const NONE = Vector2i(-1,-1)
-const SAVE = "user://nine_v1.bin"
+const NineAnimation = preload("res://nine_animation.gd")
+const SAVE = "user://nine_v2.bin"
+const PROFILES_BY_ROLE = {"将":"king","马":"horse","炮车":"artillery"}
 var g = Run.new()
-var audio = preload("res://pixel_audio.gd").new()
-var settings = preload("res://game_settings.gd").new()
-var zones = []
-var hovered = ""
-var pointer = Vector2(-1,-1)
-var cell = NONE
-var screen = ""
-var tab = "战斗牌"
-var page = 0
-var pinned = ""
-var chosen = -2
-var picks = []
-var valid = []
-var reward = ""
-var policy = ""
-var remove = -1
-var preview = null
-var forecast = {}
-var threats = false
 var save_data = {}
 var save_info = ""
 var save_fail = false
-var clock = 0.0
-var refresh = 0.0
+var picks = []
+var _victory_pending = false
+var _targets = {}
+var _preview = null
+var _preview_key = []
 
 func _ready():
-	get_window().content_scale_size = Vector2i(1280,940)
-	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
-	add_child(audio)
-	settings.load_settings()
-	audio.set_muted(settings.audio_muted)
-	audio.mute_changed.connect(settings.set_audio_muted)
+	frontend = preload("res://nine_start.gd").new(self)
+	rewardui = preload("res://nine_reward_view.gd").new(self)
+	card_picker = preload("res://nine_catalog.gd").new(self)
+	descriptions = preload("res://nine_description.gd").new(self)
+	attack_targets = preload("res://nine_board.gd").new(self)
+	board_info = preload("res://nine_info.gd").new(self)
+	gesture = preload("res://nine_input.gd").new(self)
+	initialize_interface()
 	_load_slot()
+	show_home()
 	for arg in OS.get_cmdline_user_args():
 		if not arg.begins_with("--nine-card="): continue
 		var id = arg.trim_prefix("--nine-card=")
@@ -62,6 +38,7 @@ func _ready():
 func _exit_tree():
 	_clear_preview()
 	g.dispose()
+	super._exit_tree()
 
 func _load_slot():
 	if not FileAccess.file_exists(SAVE): return
@@ -88,7 +65,7 @@ func _describe():
 
 func _save():
 	if g.demo != "" or g.phase == "start": return
-	save_data = {} if g.phase == "win" else {"now":g.snapshot(),"opening":g.opening}
+	save_data = {} if g.phase == "win" else {"now":g.snapshot(),"opening":g.opening,"undos":normal_undos_remaining}
 	_describe()
 	var f = FileAccess.open(SAVE,FileAccess.WRITE)
 	save_fail = not f
@@ -97,478 +74,397 @@ func _save():
 		f.flush()
 		save_fail = f.get_error() != OK
 
+func show_home():
+	super.show_home()
+	_victory_pending = false
+	screen = "nine_start"
+	phase = "start"
+	_clear_preview()
+	_targets.clear()
+	picks = []
+	var who = g.role
+	g.dispose()
+	g = Run.new()
+	g.role = who
+	hand = []
+	hand_ids = []
+	collection = []
+	enemies = []
+	handui.reset()
+
+func start_nine():
+	g.start(g.role, randi())
+	_open_battle()
+
+func continue_nine():
+	if save_data.is_empty(): return
+	g.restore(save_data.now)
+	g.opening = save_data.opening
+	g.history.clear()
+	_open_battle(int(save_data.get("undos", NORMAL_UNDO_LIMIT)))
+
 func _trial(n: String):
+	if not g.cards.has(n) or not Run.CATALOG.WORKSHOP.has(g.cards[n].id): return
 	var who = g.cards[n].role
 	if n == "转移": who = "炮车"
-	g.start(who if who in Run.ROLES else "将", randi(),n)
-	_changed()
-	if n in g.hand: _select(g.hand.find(n))
+	g.start(who if who in Run.ROLES else "将",randi(),n)
+	_open_battle()
+	if n in hand: select_card(hand.find(n))
 
-func _fresh():
-	g.start(g.role,randi())
-	_changed()
+func nine_claimed():
+	_open_battle(normal_undos_remaining)
+
+func _open_battle(undos: int = NORMAL_UNDO_LIMIT):
+	screen = "game"
+	normal_undos_remaining = undos
+	_reset_surface()
+	board_info.begin_battle()
+	initial_threat = 2.0
+	# A resumed battle (even after defeat) restarts at its original opening.
+	battle_restart.snapshot = {} if g.opening.is_empty() else {"identity":battle_restart.identity(), "state":g.opening}
+	_save()
+
+func _reset_surface():
+	_victory_pending = false
+	card_picker.close()
+	rewardui.reset()
+	presentation.clear()
+	clear_effects()
+	navigation_lock = 0.0
+	hover = Vector2i(-1,-1)
+	hand_ids = []
+	_sync(true)
+	handui.reset()
+	queue_redraw()
+
+func _sync(new_step: bool):
+	cancel_gesture()
+	_clear_preview()
+	_targets.clear()
+	picks = []
+	selected = -1
+	free_selected = false
+	phase = "play" if g.phase == "battle" else g.phase
+	player_skill = PROFILES_BY_ROLE[g.role]
+	artillery_mode = "attack" if g.mode == "炮" else "march"
+	lives = g.lives
+	energy = g.energy
+	player = g.player
+	player_visual = cell_pos(player)
+	stage = g.stage
+	turn = g.turn
+	seed_value = g.run_seed
+	basic_used = g.free_used
+	active_displacements = g.moves
+	shield_charges = g.shields
+	reload_ready = g.t.get("loaded",false)
+	tuna_turns = g.b.get("tuna",0)
+	tuna_active = g.t.get("tuna_active", false)
+	deploy_draw_used = g.b.get("deployed", false)
+	# Visual coordinates and impact interpolation never reach history or RNG.
+	enemies = g.enemies.duplicate(true)
+	for e in enemies: e.visual = cell_pos(e.pos)
+	hand = g.hand.duplicate()
+	deck = g.deck.duplicate()
+	discard = g.discard.duplicate()
+	collection = g.collection.duplicate()
+	rewards = g.offers.duplicate()
+	logs = g.notes.duplicate()
+	logs.reverse()
+	notice = logs.front() if logs else ""
+	if g.free_used: free_card_uid = 0
+	elif new_step: refresh_free_card()
+	sync_hand_ids()
+	handui.sync()
+
+func life_limit() -> int: return g.max_lives
+func unlimited_lives() -> bool: return false
+func is_consumable(_id: String) -> bool: return false
+func is_generated_card(id: String) -> bool: return id in Run.TEMP
+func card_rule_id(id: String) -> String: return g.cards.get(id,{}).get("id",id)
+func is_untargeted(id: String) -> bool: return id in g.actions.SELF
+
+func card_cost(id: String) -> int:
+	var index = hand.find(id)
+	if index >= 0: return g.actions.cost(index)
+	return int(g.cards.get(id,{}).get("cost",0))
+
+func _can_act() -> bool:
+	return screen == "game" and phase == "play" and input_lock <= 0 and navigation_lock <= 0 and not card_picker.active and not presentation.active()
 
 func _clear_preview():
-	if preview: preview.dispose()
-	preview = null
+	if _preview: _preview.dispose()
+	_preview = null
+	_preview_key = []
 
-func _changed():
-	screen = ""
-	reward = ""
-	policy = ""
-	remove = -1
-	hovered = ""
-	zones.clear()
-	forecast = g.army.forecast() if g.phase == "battle" else {}
-	_select(-1 if g.phase == "battle" and not g.free_used else -2)
+func _pending(index: int) -> Array:
+	if index < 0 or selected != index: return []
+	if grapple_targets.active and hand[index]=="钩爪": return [grapple_targets.anchor_cell]
+	return picks
+
+func nine_targets(index: int) -> Array:
+	if not _can_act() or index < -1 or index >= hand.size(): return []
+	var steps = _pending(index)
+	var key = [index,steps]
+	if not _targets.has(key): _targets[key] = g.actions.targets(index,steps)
+	return _targets[key]
+
+func basic_legal(p: Vector2i) -> bool: return p in nine_targets(-1)
+
+func can_commit_card(index: int, p: Vector2i) -> bool:
+	if not _can_act() or index < 0 or index >= hand.size(): return false
+	if is_untargeted(hand[index]): return g.actions.legal(index,[])
+	if hand[index] == "调息": return false
+	return p in nine_targets(index)
+
+func card_legal(id: String, p: Vector2i) -> bool:
+	var index = selected if selected >= 0 and hand[selected] == id else hand.find(id)
+	return can_commit_card(index,p)
+
+func nine_preview(index: int, target: Vector2i):
+	if not _can_act() or index < -1 or index >= hand.size(): return null
+	var path = [] if index >= 0 and is_untargeted(hand[index]) else _pending(index) + [target]
+	var key = [index,path]
+	if _preview_key == key: return _preview
+	_clear_preview()
+	_preview_key = key
+	if not g.actions.legal(index,path): return null
+	_preview = Run.new()
+	_preview.simulating = true
+	_preview.restore(g.snapshot())
+	_preview.play(index,path)
+	return _preview
+
+func target_danger(id: String, p: Vector2i) -> bool:
+	if id == "血锋": return g.lives <= 1 and (not g.has("替命金符") or g.b.get("saved",false))
+	if id == "架炮": return placement_danger(p)
+	if id == "借势" and picks: return R.threatened(picks[0],enemies)
+	if id in ["回马枪","进击","马踏连营"]:
+		var preview = nine_preview(hand.find(id),p)
+		return preview != null and R.threatened(preview.player,preview.enemies)
+	return g.cards[id].type=="移动" and R.threatened(p,enemies)
+
+func select_free_card():
+	picks = []
+	super.select_free_card()
+
+func select_card(index: int):
+	if not _can_act() or index < 0 or index >= hand.size(): return
+	if selected >= 0 and hand[selected] == "调息" and index in nine_targets(selected):
+		_commit(selected,[index])
+		return
+	picks = []
+	super.select_card(index)
+
+func cancel_selection():
+	picks = []
+	super.cancel_selection()
+
+func basic_move(target: Vector2i):
+	if basic_legal(target): _commit(-1,[target])
+
+func play_card(i: int, p: Vector2i):
+	if not can_commit_card(i,p): return
+	var path = [] if is_untargeted(hand[i]) else _pending(i)+[p]
+	if g.actions.legal(i,path):
+		_commit(i,path)
+	elif g.actions.targets(i,path):
+		# First click of a two-step action. Neither cost nor RNG is committed.
+		selected = i
+		free_selected = false
+		picks = path
+		audio_system.play_cue("select",tick)
+		queue_redraw()
+
+func _before(index: int) -> Dictionary:
+	var state = g.snapshot()
+	if index >= 0:
+		state.hand_rect = hand_rect(index)
+		state.card_uid = hand_ids[index]
+	return state
+
+func _commit(index: int, path: Array):
+	var before = _before(index)
+	var n = g.free_name() if index < 0 else hand[index]
+	if not g.play(index,path): return
+	# Remove UIDs by position, not name. Two identical copies must never
+	# exchange their current fan angle when one is used or recycled.
+	if index >= 0:
+		if n == "调息":
+			hand_ids.remove_at(maxi(index,path[0]))
+			hand_ids.remove_at(mini(index,path[0]))
+		else: hand_ids.remove_at(index)
+	_after(before,n,index,path,false)
+
+func _after(before: Dictionary, card: String, index: int, path: Array, turn_end: bool):
+	_sync(turn_end)
+	NineAnimation.play(self,before,card,index,path,turn_end)
+	if phase in ["reward","win"]:
+		_victory_pending = true
+		effect("victory",Vector2.ZERO,Vector2.ZERO,0.12,input_lock)
 	_save()
 	queue_redraw()
 
-func _select(index: int):
-	chosen = index
-	picks = []
-	_targets()
+func pass_card(index: int, free: bool = false) -> bool:
+	if not can_pass_card(index,free): return false
+	return _cycle(-1 if free else index,true)
 
-func _targets():
-	valid = [] if chosen == -2 else g.actions.targets(chosen,picks)
-	_preview()
-	queue_redraw()
+func discard_hand(index: int):
+	if index >= 0: _cycle(index,false)
 
-func _preview():
-	_clear_preview()
-	if chosen == -2 or screen != "" or g.phase != "battle": return
-	var path = picks.duplicate()
-	if not valid.is_empty():
-		if typeof(valid[0]) == TYPE_INT:
-			if not hovered.begins_with("card:"): return
-			var idx = int(hovered.get_slice(":",1))
-			if idx not in valid: return
-			path.append(idx)
-		elif cell in valid: path.append(cell)
-		else: return
-	if not g.actions.legal(chosen,path): return
-	preview = Run.new()
-	preview.simulating = true
-	preview.restore(g.snapshot())
-	preview.play(chosen,path)
+func _cycle(index: int, redraw: bool) -> bool:
+	if not _can_act() or index < -1 or index >= hand.size(): return false
+	var before = _before(index)
+	if not g.cycle(index,redraw): return false
+	if index >= 0: hand_ids.remove_at(index)
+	_after(before,"过牌" if redraw else "弃牌",index,[],false)
+	return true
 
-func _play(path: Array):
-	var before = g.enemies.size()
-	var pos = g.player
-	if g.play(chosen,path):
-		var cue = "land" if pos != g.player else "use"
-		if g.enemies.size() < before: cue = "death"
-		if g.phase in ["win","reward"]: cue = "victory"
-		audio.play_cue(cue,clock)
-		_changed()
+func end_turn():
+	if not _can_act(): return
+	var before = _before(-1)
+	g.end_turn()
+	if g.phase == "battle":
+		for i in range(hand.size()-1,-1,-1):
+			if hand[i] in Run.TEMP: hand_ids.remove_at(i)
+	_after(before,"",-1,[],true)
 
-func _pick(value):
-	if value not in valid: return
-	var next = picks + [value]
-	if g.actions.legal(chosen,next):
-		_play(next)
-	else:
-		picks = next
-		_targets()
+func can_show_undo() -> bool:
+	return not g.history.is_empty() and phase in ["play","dead"] and (can_undo_action() or (g.demo != "" and input_lock <= 0))
 
-func _card(index: int):
-	if index < -1 or index >= g.hand.size() or (index == -1 and g.free_used): return
-	if not valid.is_empty() and typeof(valid[0]) == TYPE_INT and index in valid:
-		_pick(index)
-	elif index == chosen and g.actions.legal(index,[]):
-		_play([])
-	else:
-		_select(index)
+func undo_label() -> String:
+	return "悔棋 · 不限次" if g.demo != "" else super.undo_label()
 
-func _click(action: String):
-	if action.is_empty(): return
-	var value = action.get_slice(":",1)
-	audio.play_cue("select",clock)
-	match action.get_slice(":",0):
-		"role": g.role = value
-		"start":
-			if save_data.is_empty(): _fresh()
-			else: screen = "replace"
-		"new": _fresh()
-		"continue":
-			if save_data.is_empty(): return
-			g.restore(save_data.now)
-			g.opening = save_data.opening
-			g.history.clear()
-			_changed()
-		"back":
-			get_tree().change_scene_to_file("res://main.tscn")
+func undo_action() -> bool:
+	if card_picker.active or presentation.active() or not can_show_undo() or not g.undo(): return false
+	if not settings.debug_mode and g.demo.is_empty(): normal_undos_remaining -= 1
+	_reset_surface()
+	_save()
+	return true
+
+func restart_battle() -> bool:
+	if not battle_restart.can_restart(): return false
+	g.restart()
+	_reset_surface()
+	board_info.begin_battle()
+	_save()
+	return true
+
+func debug_skip():
+	if not settings.debug_mode or not _can_act(): return
+	g.enemies = g.enemies.filter(func(e): return e.kind!="g")
+	g.check_end()
+	_sync(false)
+	presentation.victory()
+	_save()
+
+func open_catalog():
+	if input_lock > 0 or presentation.active(): return
+	cancel_gesture()
+	card_picker.open_catalog()
+
+func _catalog_rect() -> Rect2:
+	if compact_landscape: return Rect2(406,12,132,50)
+	if mobile_layout: return Rect2(219,12,96,46)
+	return Rect2(145,20,131,40)
+
+func discard_rect() -> Rect2:
+	var area = pass_drop_rect()
+	area.position.x -= area.size.x+12
+	return area
+
+func pass_drop_rect() -> Rect2:
+	if compact_landscape: return Rect2(840,176,84,142)
+	if mobile_layout: return Rect2(380,full_hand_area().position.y+28,84,142)
+	return super.pass_drop_rect()
+
+func handle_click(pos: Vector2):
+	if card_picker.active or presentation.active(): return
+	if screen == "game":
+		if input_lock > 0 or navigation_lock > 0: return
+		if phase == "reward":
+			rewardui.click(pos)
 			return
-		"exit":
-			var old_role = g.role
-			g.dispose()
-			g = Run.new()
-			g.role = old_role
-			_changed()
-		"inspect":
-			screen = "catalog"
-			tab = "战斗牌" if g.phase == "start" else "我的牌组"
-			page = 0
-			pinned = ""
-		"tab":
-			tab = value
-			page = 0
-			pinned = ""
-		"page":
-			page = int(value)
-			pinned = ""
-		"info": pinned = action
-		"trial": _trial(value)
-		"help": screen = "help"
-		"sound": audio.toggle_mute()
-		"close": screen = ""
-		"threats": threats = not threats
-		"card": _card(int(value))
-		"cast": _play([])
-		"drop","cycle":
-			if g.cycle(chosen,action == "cycle"): _changed()
-		"turn":
-			var life = g.lives
-			g.end_turn()
-			audio.play_cue("hurt" if life > g.lives else "draw",clock)
-			_changed()
-		"undo":
-			if g.undo(): _changed()
-		"restart":
-			if g.phase == "battle": screen = "retry"
-			else:
-				g.restart()
-				_changed()
-		"retry":
-			g.restart()
-			_changed()
-		"reward":
-			reward = "" if reward == value else value
-			remove = -1
-			if not g.can_pair(reward,policy): policy = ""
-		"foe":
-			policy = "" if policy == value else value
-			if not g.can_pair(reward,policy):
-				reward = ""
-				remove = -1
-		"remove": remove = int(value)
-		"claim":
-			if g.claim(reward,policy,remove): _changed()
-	hovered = ""
-	zones.clear()
-	queue_redraw()
-
-func _cancel():
-	if screen != "": _click("close")
-	elif g.phase == "battle": _select(-2)
-	elif g.phase != "start": _click("exit")
-
-func _unhandled_key_input(event):
-	if not event.pressed or event.echo: return
-	audio.unlock()
-	var key = event.keycode
-	if key == KEY_ESCAPE: _cancel()
-	elif screen != "": return
-	elif g.phase == "battle":
-		if key == KEY_SPACE: _click("turn")
-		elif key == KEY_Z: _click("undo")
-		elif key == KEY_ENTER: _play([])
-		elif key >= KEY_1 and key <= KEY_7: _card(key - KEY_1 - 1)
-		else: return
-	else: return
-	get_viewport().set_input_as_handled()
-
-func _gui_input(event):
-	if not (event is InputEventMouse or event is InputEventScreenTouch): return
-	pointer = event.position
-	var target = ""
-	for item in zones:
-		if item[0].has_point(pointer):
-			target = item[1]
-			break
-	var p = Vector2i(((pointer - Board.ORIGIN)/Board.STEP).round())
-	if not Run.R.inside(p) or screen != "" or g.phase != "battle": p = NONE
-	if target != hovered or p != cell:
-		cell = p
-		hovered = target
-		_preview()
-		queue_redraw()
-	if event is InputEventMouseMotion: return
-	if not event.pressed: return
-	audio.unlock()
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_RIGHT:
-			_cancel()
+		if phase == "win" and RESTART_RECT.has_point(pos):
+			show_home()
 			return
-		if event.button_index != MOUSE_BUTTON_LEFT: return
-	if target != "": _click(target)
-	elif cell != NONE and not valid.is_empty() and typeof(valid[0]) == TYPE_VECTOR2I: _pick(cell)
+		if phase == "play" and _catalog_rect().has_point(pos):
+			open_catalog()
+			return
+	super.handle_click(pos)
 
-func _process(delta: float):
-	clock += delta
-	if g.phase == "battle" and screen == "" and clock > refresh:
-		refresh = clock + 0.09
-		queue_redraw()
+func _input(event):
+	if event is InputEventKey and event.pressed and not event.echo and not card_picker.active and not presentation.active():
+		if event.keycode == KEY_ENTER and _can_act():
+			confirm_card()
+			get_viewport().set_input_as_handled()
+			return
+		if event.keycode == KEY_ESCAPE and screen in ["nine_replace","nine_start"]:
+			if screen == "nine_replace": screen = "nine_start"
+			else: get_tree().change_scene_to_file("res://main.tscn")
+			return
+	super._input(event)
 
-func label(txt: String, rect: Rect2, sz: int, col: Color, align: int = 1):
-	var y = rect.position.y + (rect.size.y - font.get_height(sz))*0.5 + font.get_ascent(sz)
-	draw_string(font,Vector2(rect.position.x,roundf(y)),txt,align,rect.size.x,sz,col)
+func _process(delta):
+	super._process(delta)
+	if _victory_pending and input_lock <= 0:
+		_victory_pending = false
+		presentation.victory()
 
-func wrap_text(txt: String, rect: Rect2, sz: int, col: Color, lines: int = 3):
-	var row = ""
-	var y = rect.position.y
-	var step = minf(float(sz)+6,rect.size.y/lines)
-	var i = 0
-	for ch in txt:
-		if ch == "\n" or font.get_string_size(row + ch,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x > rect.size.x:
-			if i == lines-1:
-				row = row.left(maxi(0,row.length()-1))+"…"
-				break
-			label(row,Rect2(rect.position.x,y,rect.size.x,step),sz,col,0)
-			i += 1
-			y += step
-			row = ""
-			if ch == "\n": continue
-		row += ch
-	label(row,Rect2(rect.position.x,y,rect.size.x,step),sz,col,0)
+func player_glyph() -> String:
+	return g.mode if g.role=="炮车" else super.player_glyph()
 
-func box(rect: Rect2, fill: Color, radius: int = 8, stroke: Color = Color.TRANSPARENT, width: int = 1):
-	var style = StyleBoxFlat.new()
-	style.bg_color = fill
-	style.set_corner_radius_all(radius)
-	if stroke.a:
-		style.border_color = stroke
-		style.set_border_width_all(width)
-	draw_style_box(style,rect)
+func battle_heading() -> String:
+	var kind = "试牌" if g.demo else ("决战" if stage==9 else ("首领" if stage%3==0 else "九战"))
+	return "%s %d / 9　回合 %d · %s" % [kind,stage,turn,g.role]
 
-func zone(rect: Rect2, action: String):
-	zones.append([rect,action])
+func victory_heading() -> String:
+	return "试演结束 · 战胜" if g.demo else "九战告捷"
 
-func btn(rect: Rect2, caption: String, action: String, primary: bool = false, enabled: bool = true):
-	var hot = hovered == action and enabled
-	var outline = JADE if hot or primary else RULE
-	var fg = SHEET if primary else JADE
-	var bg = (Color("287c66") if hot else JADE) if primary else (Color("e4efe6") if hot else SHEET)
-	box(rect,bg if enabled else Color("eae6db"),7,outline if enabled else RULE)
-	label(caption,rect,18 if rect.size.y >= 42 else 16,fg if enabled else Color("8d8a80"))
-	if enabled: zone(rect,action)
+func victory_hint() -> String:
+	return "返回选将可继续试牌" if g.demo else "连破九阵，攻下城池"
+
+func context_hint() -> String:
+	if phase != "play": return ""
+	if save_fail: return "存档暂时不可用"
+	if selected >= 0:
+		var n = hand[selected]
+		if card_cost(n) > energy: return "能量不足。"
+		if n == "调息": return "再选一张普通手牌弃置，获得2气。"
+		if n == "钩爪": return grapple_targets.instruction()
+		if n in g.actions.PAIRS:
+			if not nine_targets(selected): return "当前没有合法目标。"
+			match n:
+				"捉双": return "选择第二个目标。" if picks else "选择第一个目标。"
+				"借势": return "选择炮击目标。" if picks else "选择转炮落点。"
+				"千里行": return "选择第二步。" if picks else "选择第一步。"
+		if is_untargeted(n): return "使用选中牌，或回车确认。" if g.actions.legal(selected,[]) else "当前不满足使用条件。"
+		if not nine_targets(selected): return "当前没有合法目标。"
+	if selected < 0 and not free_selected and not R.threatened(player,enemies):
+		if mobile_layout: return ""
+		return {"将":"移动不抽牌，回合末抽2张。","马":"主动移动抽1张，回合末不抽。","炮车":"车移抽1张，炮移不抽，回合末抽1张。"}[g.role]
+	return super.context_hint()
+
+func draw_encounter_signals():
+	board_info.draw_signals()
+	if picks and selected >= 0:
+		draw_arc(cell_pos(picks[0]),CELL*0.48,0,TAU,36,THEME.HEADING,2.5,true)
+
+func draw_battle_controls():
+	if phase != "play": return
+	rewardui._button(_catalog_rect(),"牌组" if mobile_layout else "查看牌组")
+	if mobile_layout: return
+	text_at(Vector2(928,114),"战报",18,THEME.HEADING)
+	for i in mini(logs.size(),7):
+		var msg = str(logs[i])
+		if FONT.get_string_size(msg,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x > 318:
+			msg = msg.left(19)+"…"
+		text_at(Vector2(928,146+i*25),msg,15,THEME.INK if i==0 else THEME.LIGHT)
+	if not pass_zone_visible():
+		wrapped_text("点击格子可直接走免费步。\n选牌或拖牌后，可花1费弃置，\n或花3费过牌并补抽1张。",Rect2(928,373,320,101),16,THEME.LIGHT)
 
 func _draw():
-	zones.clear()
-	draw_rect(Rect2(0,0,1280,940),PAPER)
-	match screen:
-		"catalog": Catalog.paint(self,g,tab,page,hovered if hovered != "" else pinned)
-		"help": _help()
-		"replace","retry": _confirm()
-		_:
-			match g.phase:
-				"start": Start.paint(self,g,hovered,save_info)
-				"reward": Rewards.paint(self,g,reward,policy,remove,hovered)
-				"battle": _battle()
-				_: _finish()
-
-func _top():
-	box(Rect2(22,16,48,48),RED,6)
-	label("弈",Rect2(22,15,48,48),29,SHEET)
-	label(("试牌 · "+g.demo) if g.demo != "" else "九 战　/　第 %d 战" % g.stage,Rect2(84,11,254,34),22,INK,0)
-	var battle = "演练阵" if g.demo and g.cards[g.demo].kind != "敌策" else g.army.title(g.stage)
-	label("%s　·　第 %d 回合" % [battle,g.turn],Rect2(85,43,245,25),16,MUTED,0)
-	for i in 9:
-		var center = Vector2(400 + i*60,38)
-		if i > 0: draw_line(center-Vector2(40,0),center-Vector2(20,0),RULE,2)
-		var col = RED if i % 3 == 2 else JADE
-		draw_circle(center,15,col if i < g.stage else SHEET,true,-1,true)
-		draw_arc(center,19 if i%3==2 else 15,0,TAU,48,col if i < g.stage or i%3==2 else RULE,1.4,true)
-		label(str(i+1),Rect2(center-Vector2(15,16),Vector2(30,30)),16,SHEET if i < g.stage else col)
-	btn(Rect2(953,19,108,42),"牌组图鉴","inspect")
-	btn(Rect2(1071,19,83,42),"规则","help")
-	btn(Rect2(1164,19,94,42),"返回","exit")
-
-func _line(text: String, x: float, y: float, size_pt: int = 16, color: Color = INK):
-	label(text,Rect2(x,y,277,26),size_pt,color,0)
-
-func _tags(group: Array, y: int, col: Color):
-	var names = []
-	for n in group:
-		if n in names: continue
-		names.append(n)
-	if names.is_empty(): _line("尚未获得",41,y,15,MUTED)
-	for i in mini(names.size(),8):
-		var n = names[i]
-		var code = "tag:" + n
-		var rect = Rect2(40 + (i%2)*138,y+floori(i/2.0)*31,131,27)
-		box(rect,Color(col,0.14 if hovered == code else 0.065),4)
-		var caption = n + (" ×%d" % group.count(n) if group.count(n)>1 else "")
-		label(caption,rect,15,col)
-		zone(rect,code)
-
-func _status():
-	var danger = g.enemies.filter(func(e): return not Run.R.is_object(e) and Run.R.attacks(e,g.player,g.enemies))
-	box(Rect2(22,82,305,192),SHEET,9,RULE)
-	var who = ("炮车 · "+g.mode+"形态") if g.role=="炮车" else ("帅" if g.role=="将" else "马")
-	_line(who,41,102,23,INK)
-	var condition = "安全" if danger.is_empty() else "被将 ×%d" % danger.size()
-	label(condition,Rect2(200,98,106,34),17,JADE if danger.is_empty() else RED,2)
-	_line("命　%d / %d" % [g.lives,g.max_lives],41,148,22,RED)
-	label("气　%d" % g.energy,Rect2(180,146,125,30),22,JADE,2)
-	var track = Rect2(42,188,264,6)
-	box(track,Color("e9dfcd"),3)
-	track.size.x *= float(g.lives)/g.max_lives
-	box(track,RED,3)
-	var extra = []
-	if g.shields: extra.append("固守 %d" % g.shields)
-	if g.b.get("tuna",0): extra.append("吐纳 %d" % g.b.tuna)
-	if g.t.get("loaded",false): extra.append("已装填")
-	_line("位移 %d 次　" % g.moves + "  ".join(extra),41,205,16,JADE)
-	_line({"将":"移动不抽牌，回合末抽 2 张","马":"每次主动位移抽 1 张，回合末不抽","炮车":("车移动抽 1 张" if g.mode=="车" else "炮移动不抽牌")+"，回合末抽 1 张"}[g.role],41,235,15,MUTED)
-	box(Rect2(22,288,305,435),SHEET,9,RULE)
-	_line("我方状态　%d" % g.passives.size(),41,306,18,JADE)
-	_tags(g.passives,344,JADE)
-	draw_line(Vector2(42,479),Vector2(306,479),RULE)
-	_line("敌策　%d" % g.edicts.size(),41,491,18,RED)
-	_tags(g.edicts,528,RED)
-	btn(Rect2(40,667,269,38),"显示威胁范围" if not threats else "收起威胁范围","threats")
-
-func _name(index: int) -> String:
-	if index == -1: return g.free_name()
-	return g.hand[index] if index >= 0 and index < g.hand.size() else ""
-
-func _advice() -> String:
-	if chosen == -2: return "选一张牌，查看可用目标"
-	if g.actions.cost(chosen)>g.energy: return "气不足，可换牌或结束回合"
-	if g.actions.legal(chosen,[]): return "再次点牌或按回车打出"
-	if valid.is_empty(): return "当前无合法目标或未满足条件"
-	match _name(chosen):
-		"调息": return "点击另一张普通手牌弃置"
-		"钩爪": return "选一枚棋子作为支点" if not picks else "选择落点"
-		"千里行": return "选择第一次落点" if not picks else "选择第二次落点"
-		"借势": return "选择移动落点" if not picks else "选择炮击目标"
-		"捉双": return "选择第一名敌人" if not picks else "选择第二名敌人"
-		"血锋": return "选择一条高亮射线"
-	return "点击棋盘高亮位置"
-
-func _details():
-	box(Rect2(953,82,305,211),SHEET,9,RULE)
-	var e = g.at(cell)
-	var n = _name(chosen)
-	if hovered.begins_with("card:"): n = _name(int(hovered.get_slice(":",1)))
-	if hovered.begins_with("tag:"): n = hovered.get_slice(":",1)
-	if not e.is_empty() and not Run.R.is_object(e):
-		_line("%s　%d / %d 命" % [g.army.UNIT[e.kind],e.hp,e.max_hp],972,103,21,RED)
-		var protectors = g.fx.guards(e)
-		_line("受 %d 子保护　剩余护甲 %d" % [protectors.size(),g.fx.armor(e)],972,143,16,GOLD)
-		_line("行动倒计时 %d　周期 %d" % [e.cd,e.period],972,172,16,MUTED)
-		var result = "金线标出守卫，截断可破甲"
-		if preview:
-			var after = preview.enemies.filter(func(x): return e.uid == x.uid)
-			result = "预计击杀" if after.is_empty() else "预计剩余 %d 命　护甲 %d" % [after[0].hp,preview.fx.armor(after[0])]
-		_line(result,972,211,17,JADE)
-	elif n != "":
-		var c = g.cards[n]
-		_line(n,972,101,22,INK)
-		label(c.grade+" · "+c.type,Rect2(1070,102,168,26),15,GOLD,2)
-		wrap_text(c.effect,Rect2(972,143,268,96),17,INK,4)
-	else:
-		_line("战局提示",972,102,21,INK)
-		wrap_text("击败敌将即可过关。敌子右上角为行动倒计时，金色数字为护甲。悬停查看守卫关系。",Rect2(972,143,268,102),16,MUTED,4)
-	_line(_advice(),972,252,16,JADE)
-	btn(Rect2(953,306,99,40),"打出","cast",true,chosen >= 0 and g.actions.legal(chosen,[]))
-	btn(Rect2(1058,306,97,40),"弃牌 1气","drop",false,chosen>=0 and g.energy>=1 and _name(chosen) not in Run.TEMP)
-	btn(Rect2(1161,306,97,40),"过牌 3气","cycle",false,chosen>=-1 and g.energy>=3)
-	box(Rect2(953,360,305,232),SHEET,9,RULE)
-	_line("战报",972,375,18,INK)
-	var alerts = g.army.warnings()
-	if g.demo != "":
-		wrap_text(g.opening.notes.back(),Rect2(972,409,270,72),16,JADE,3)
-		var report = alerts + g.notes.slice(g.opening.notes.size())
-		for i in mini(4,report.size()): _line(report[-1-i],972,553-i*24,15,MUTED)
+	if screen=="game" and phase=="reward" and not card_picker.active and not presentation.active() and input_lock <= 0:
+		rewardui.draw()
 		return
-	if save_fail: alerts.push_front("存档不可用，请勿关闭窗口")
-	var rows = mini(3,alerts.size())
-	for i in rows: _line(alerts[i],972,409+i*24,15,RED)
-	var log_rows = mini(7-rows,g.notes.size())
-	for i in log_rows: _line(g.notes[i-log_rows],972,409+(rows+i)*24,15,MUTED if i<log_rows-1 else INK)
-	btn(Rect2(953,607,147,44),"悔棋  Z","undo",false,not g.history.is_empty())
-	btn(Rect2(1111,607,147,44),"重开本战","restart")
-	btn(Rect2(953,663,305,60),"结束回合　空格","turn",true)
-
-func _hand():
-	_line("手牌　%d / 6" % g.hand.size(),23,731,16,INK)
-	label("数字键选牌　·　右键取消　·　满手停抽",Rect2(303,731,674,26),15,MUTED)
-	label("牌库 %d　　弃牌堆 %d" % [g.deck.size(),g.discard.size()],Rect2(960,731,295,26),16,MUTED,2)
-	for i in range(-1,g.hand.size()):
-		var n = _name(i)
-		var c = g.cards[n]
-		var code = "card:"+str(i)
-		var used = i==-1 and g.free_used
-		var selected = chosen == i
-		var toss = valid.size()>0 and typeof(valid[0])==TYPE_INT and i in valid
-		var col = JADE if c.type=="移动" else (RED if c.type=="攻击" else GOLD)
-		var area = Rect2(22+(i+1)*178,765,168,156)
-		var cost = g.actions.cost(i)
-		var ink = MUTED if used or cost>g.energy else col
-		if selected or hovered == code: area.position.y -= 5
-		box(area,Color("e8e3d7") if used else SHEET,8,ink if selected or hovered == code or toss else RULE,3 if selected else 1)
-		if not used: zone(area,code)
-		var pos = area.position
-		draw_circle(pos+Vector2(24,25),15,ink,true,-1,true)
-		label(str(cost),Rect2(pos+Vector2(8,8),Vector2(32,32)),18,SHEET)
-		label(n,Rect2(pos+Vector2(46,6),Vector2(116,36)),20,ink,0)
-		wrap_text(c.effect,Rect2(pos+Vector2(12,48),Vector2(144,80)),15,MUTED if used else INK,4)
-		var kind = "已用" if used else ("可弃置" if toss else ("免费步" if i == -1 else c.type))
-		label("%d　·　%s" % [i+2,kind],Rect2(pos+Vector2(12,125),Vector2(144,24)),14,ink,0)
-	if g.hand.is_empty():
-		var tip = "使用左侧免费步，移动后抽牌" if g.role=="马" or (g.role=="炮车" and g.mode=="车") else "可使用左侧免费步，结束回合后抽牌"
-		if g.free_used: tip = "手中暂无牌，结束回合可恢复免费步"
-		label(tip,Rect2(244,810,920,58),20,MUTED)
-
-func _battle():
-	_top()
-	_status()
-	var n = _name(chosen)
-	var moving = n != "" and g.cards[n].type=="移动" and (n!="借势" or not picks)
-	var tiles = valid if valid.is_empty() or typeof(valid[0])==TYPE_VECTOR2I else []
-	Board.paint(self,g,{"hover":cell,"targets":tiles,"picks":picks,"forecast":forecast,"preview":preview,
-		"selected":chosen!=-2,"show_threats":threats,"clock":clock,"moving":moving})
-	_details()
-	_hand()
-
-func _finish():
-	var won = g.phase=="win"
-	var title = ("九战告捷" if not g.demo else "试牌告捷") if won else "兵败重整"
-	box(Rect2(236,156,808,618),SHEET,14,RULE)
-	label(title,Rect2(260,214,760,84),46,JADE if won else RED)
-	label("%s　·　第 %d 战　%s　·　第 %d 回合" % [g.role,g.stage,g.army.title(g.stage),g.turn],Rect2(260,318,760,44),24,INK)
-	label("战斗牌 %d　　　状态 %d　　　敌策 %d" % [g.collection.size(),g.passives.size(),g.edicts.size()],Rect2(260,378,760,46),19,MUTED)
-	for i in mini(g.notes.size(),3): label(g.notes[-1-i],Rect2(290,510-i*28,700,27),17,MUTED)
-	btn(Rect2(365,582,263,54),"查看牌组","inspect")
-	btn(Rect2(652,582,263,54),"返回选将","exit",won)
-	if not won:
-		btn(Rect2(365,650,263,54),"悔棋","undo",false,not g.history.is_empty())
-		btn(Rect2(652,650,263,54),"重开本战","restart",true)
-
-func _confirm():
-	var retry = screen == "retry"
-	box(Rect2(278,288,724,344),SHEET,12,RULE)
-	label("重开本战" if retry else "开始新征程",Rect2(301,340,678,46),30,INK)
-	label("回到本战开始时，牌序和敌阵不变。" if retry else "将替换九战存档　"+save_info,Rect2(301,410,678,40),19,MUTED)
-	btn(Rect2(383,510,240,53),"取消","close")
-	btn(Rect2(657,510,240,53),"重开" if retry else "开始","retry" if retry else "new",true)
-
-func _help():
-	label("九 战　·　行 棋 要 诀",Rect2(170,62,940,65),34,INK)
-	var lessons = [
-		["胜负","击败敌将即可过关，生命会带到下一战。第三、六战迎战首领，第九战决胜。"],
-		["出牌","每回合有一个免费步和 3 气。点击牌再选高亮位置，部分牌需要选两次。没有目标的牌再点一次打出。数字键 1 到 7 选牌，右键取消，空格结束回合。"],
-		["抽牌","空手开战，满 6 张停抽，手牌跨回合保留。普通牌用后进弃牌堆，牌库抽空后洗回。花 1 气弃置一张普通牌，或花 3 气过牌并抽一张。"],
-		["敌阵","敌子倒计时归零行动。悬停敌子查看守卫，能按象棋规则吃到同伴位置的敌子会保护它，每回合抵挡 1 点伤害。截断连线可以当场破甲。"],
-		["战后","可从三张奖励中选一，也可回血、删牌或放弃。无论如何都要选一张敌策。稀有牌至少配中策，传说牌配重策。状态牌常驻生效，不占手牌。"],
-		["试牌","九战自动单独存档。主菜单图鉴可以点选单张牌进入预设棋局，试牌不占存档。"]
-	]
-	for i in lessons.size():
-		var y = 155+i*103
-		box(Rect2(119,y,1042,94),SHEET,7,RULE)
-		label(lessons[i][0],Rect2(138,y,100,94),22,JADE)
-		wrap_text(lessons[i][1],Rect2(260,y+16,870,66),18,INK,3)
-	btn(Rect2(326,812,291,56),"声音关闭" if audio.muted else "声音开启","sound")
-	btn(Rect2(654,812,291,56),"返回棋局","close",true)
+	super._draw()

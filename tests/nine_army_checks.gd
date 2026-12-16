@@ -35,6 +35,7 @@ func formation_checks():
 		expect(not pieces.is_empty(), "布阵失败 %d %s" % [stage, edicts])
 		var cells = {}
 		for e in pieces:
+			expect(e.source == "基础" or e.source in edicts, "未选择的增援来源")
 			expect(R.inside(e.pos) and not cells.has(e.pos) and e.pos.y <= 4, "开局棋位")
 			cells[e.pos] = true
 			if e.kind == "r": expect(e.pos.x != 4, "边车不得起手瞄准玩家")
@@ -53,7 +54,7 @@ func formation_checks():
 	expect(units("a").size() == 2 and units("e").size() == 2, "补足御林军")
 	expect(units("a")[0].hp == 5 and units("e")[0].hp == 7 and not g.army.eligible("宫卫"), "护驾加3命")
 	fresh(["坚城","坚城","坚城","坚城","坚城","百战之师"], 9)
-	expect(units("g")[0].hp == 35 and g.army.general_hp(9, g.edicts) == 35, "五份坚城")
+	expect(units("g")[0].hp == 29 and g.army.general_hp(9, g.edicts) == 29, "五份坚城")
 	fresh(["骑兵","铁骑","车马夹击","车马炮","巡边车","重车","重装","精骑"])
 	expect(units("h").size() == 6 and units("h")[-1].hp == 6 and units("h")[0].hp == 4, "骑兵/铁骑")
 	expect(units("r").size() == 4 and units("r")[-1].hp == 6 and units("c")[0].hp == 3, "车马炮/重装")
@@ -68,7 +69,7 @@ func crossing_checks():
 	var p = units("p")[0]
 	g.end_turn()
 	expect(p.pos.y == 5 and p.max_hp == 4 and p.hp == 4 and units("h").size() == 3, "三卒同时过河")
-	expect(units("h").all(func(h): return h.hp == 4 and h.cd == 3 and h.pos.y == 0), "援马不即时行动")
+	expect(units("h").all(func(h): return h.source == "骑兵增援" and h.hp == 4 and h.cd == 3 and h.pos.y == 0), "援马不即时行动")
 	p.pos.y = 4
 	g.army.crossing(p)
 	p.pos.y = 5
@@ -144,22 +145,47 @@ func damage_checks():
 	g.fx.hits(g.enemies.duplicate(), [8,8,8,8])
 	expect(g.enemies.is_empty() and g.army.spawns().is_empty(), "斩将后不复活、不增援")
 
-func boss_checks():
-	fresh(["严阵以待","固守九宫","层层设防"], 3)
-	expect(g.fx.armor(units("g")[0]) == 3, "双士护将与强化守卫")
-	fresh([], 6)
-	expect(units("c").size() == 2, "双炮渡河")
+func stage_invariance_checks():
+	fresh()
+	var opening = g.enemies.duplicate(true)
+	expect(opening.size() == 4 and units("g").size() == 1 and units("p").size() == 3, "底阵只有一将三卒")
+	expect(units("g")[0].hp == 3 and units("p").all(func(p): return p.hp == 1 and p.cd == 2), "底阵三命将与普通卒")
+	for stage in range(1, 10):
+		fresh([], stage)
+		expect(g.enemies == opening, "第%d战无敌策不得改变底阵" % stage)
+		expect(("首领" in g.army.title(stage)) == (stage in [3,6,9]), "只保留首领标识")
+		for name in ["护驾", "精骑", "重装"]:
+			expect(not Formation.eligible(stage, [], name), "强化牌不可假定关卡自带对应兵种")
+		g.fx.hit(units("g")[0], 2)
+		expect(g.army.spawns().is_empty() and g.army.warnings().is_empty(), "未选敌策不得有半血机制")
+		for i in 10: g.end_turn()
+		expect(g.enemies.size() == 4 and g.enemies.all(func(e): return e.source == "基础"), "未选敌策不得增援")
+	# Show that policies alone determine the same opening and turn sequence
+	# across all nine battles, including wave and half-health triggers.
+	var policies = ["宫卫", "精骑", "骑兵", "双炮压阵", "坚城", "重装", "勤王", "后军"]
+	var baseline = []
+	for stage in range(1, 10):
+		fresh(policies, stage)
+		g.rng.seed = 1301
+		g.fx.hit(units("g")[0], 5)
+		for i in 5:
+			var state = [g.enemies, g.army.warnings(), g.army.spawns(), g.player, g.lives]
+			if stage == 1: baseline.append(state.duplicate(true))
+			else: expect(state == baseline[i], "敌策相同，任何关次不得改变阵容或触发事件")
+			g.end_turn()
+	fresh(["宫卫"], 3)
+	expect(units("a").size() == 1 and units("a")[0].source == "宫卫", "仅一张宫卫只增一士")
+	fresh(["宫卫","宫卫","严阵以待","固守九宫","层层设防"], 3)
+	expect(units("a").size() == 2 and g.fx.armor(units("g")[0]) == 3, "两张宫卫增双士，守卫强化由已选敌策触发")
+	fresh(["双炮压阵"], 6)
+	expect(units("c").size() == 2 and units("p").size() == 5 and units("q").is_empty(), "两炮与炮架仅由所选敌策授予")
+	expect(g.enemies.filter(func(e):return e.source == "双炮压阵").size() == 4, "双炮与炮架标明同一来源")
+	fresh(["勤王"], 9)
+	g.fx.hit(units("g")[0], 2)
+	expect(g.b.army.pending.size() == 2 and g.b.army.pending.all(func(e): return e.source == "勤王"), "半血只触发已选勤王")
 	g.end_turn()
-	expect(units("c").all(func(c): return c.cd == 1), "配对旗卒激活双炮")
-	fresh([], 9)
-	var king = units("g")[0]
-	king.hp = 4
-	g.army.after_damage()
-	expect(g.army.spawns().size() == 2, "决阵援军预告")
-	for p in g.army.spawns(): g.army.stake(p)
 	g.end_turn()
-	g.end_turn()
-	expect(units("h").size() == 1 and units("r").is_empty(), "决阵可堵")
+	expect(units("h").size() == 2 and units("r").is_empty(), "无额外车马")
 
 func attack_checks():
 	fresh()
@@ -172,6 +198,7 @@ func attack_checks():
 	g.shields = 3
 	g.army.end_turn()
 	expect(g.lives == 4 and g.player != Vector2i(4,9), "第四次命中撤退")
+	expect(g.army.impacts.size() == 4 and g.army.impacts.filter(func(e): return e.blocked).size() == 3, "战斗动画可复现抵挡和撤退顺序")
 	fresh()
 	g.army.stake(Vector2i(7,7))
 	for i in 3: g.end_turn()
@@ -235,7 +262,7 @@ func _initialize():
 	crossing_checks()
 	wave_checks()
 	damage_checks()
-	boss_checks()
+	stage_invariance_checks()
 	attack_checks()
 	trial_checks()
 	g.dispose()
