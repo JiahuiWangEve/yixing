@@ -51,6 +51,8 @@ def app_for(root, open_browser=False):
             git=git or sync_repo.status(root),
             token=token,
             training=training.info(root),
+            nine=training.nine_matches(root, data),
+            legacy=training.legacy_items(root, data),
             previewKeys=[
                 c["key"] for group in ACTIVE for c in data[group] if trial_rules.prototype(c)
             ],
@@ -121,33 +123,23 @@ def app_for(root, open_browser=False):
                 else:
                     raise ValueError("未知同步操作")
                 return state(repo.load(), info)
+            if path == "nine":
+                return training.launch_nine(root, data, req.get("id"), req.get("key"))
             if path == "train":
-                items = data["official"][:]
-                items.extend(
-                    c
-                    for group in ACTIVE
-                    for c in data[group]
-                    if c["status"] == "待验收" and c["side"] == "敌策" and not c.get("base")
-                )
+                legacy = training.legacy_items(root, data)
+                items = [
+                    c for c in legacy
+                    if not c.get("key") or (c["side"] == "敌策" and not c.get("base"))
+                ]
                 if req.get("key"):
                     _, override = lookup(data, req["key"])
                     if trial_rules.prototype(override):
                         # Only the trial can exercise the pending design. No catalog status change.
                         override = dict(override, implemented=True)
-                    expect(
-                        override["implemented"]
-                        and (
-                            override["side"] == "玩家"
-                            or (
-                                override["id"] in req["preset"].get("rules", [])
-                                and (
-                                    trial_rules.prototype(override)
-                                    or override["status"] == "待验收"
-                                )
-                            )
-                        ),
-                        "此牌尚无可试玩的实现",
-                    )
+                    else:
+                        expect(override in legacy, "此版本无法在旧演武场试演。")
+                    if override["side"] == "敌策":
+                        expect(override["id"] in req["preset"].get("rules", []), "试演中未选择这条敌策。")
                     items.append(override)
                 return training.launch(root, req["preset"], items)
             raise ValueError("找不到操作")

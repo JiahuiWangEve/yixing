@@ -118,3 +118,10 @@ run map-single-tap-fixtures --script "$root/tests/map_single_tap_web_fixtures.gd
 run card-description --script "$root/tests/card_description_checks.gd"
 run attack-targeting --script "$root/tests/attack_targeting_checks.gd"
 run attack-ui --script "$root/tests/attack_ui_checks.gd"
+
+run nine-actions --script "$root/tests/nine_action_checks.gd"
+run nine-effects --script "$root/tests/nine_effect_checks.gd"
+run nine-army --script "$root/tests/nine_army_checks.gd"
+run nine-run --script "$root/tests/nine_run_checks.gd"
+run nine-demo --script "$root/tests/nine_demo_checks.gd"
+run nine-ui --script "$root/tests/nine_ui_checks.gd"

@@ -52,7 +52,7 @@ const pages = {
   official: ['正式库', '已通过的策划数据。调整先生成提案，游戏版本需另行整合。'],
   pool: ['牌池管理', '修改职业初始数量和奖励权重。保存后进入审查，权重为 0 表示不参加抽取。'],
   changes: ['本次变更', '按牌组、建议或批次审查。初始牌组里的卡与战斗牌共用同一份提案。'],
-  train: ['演武场', '用本地 Godot 打开独立演武场，自由调整棋盘、敌人和牌序。'],
+  train: ['演武场', '九战使用本次交付的牌库。下方可单独配置旧版演武场。'],
   archive: ['归档', '已入库与否决记录保留在这里，可复制为新设计。'],
   history: ['历史版本', '查看操作记录、本机快照和 GitHub 提交。恢复不会直接推送。'],
 };
@@ -78,6 +78,11 @@ const modal = $('#modal'),
 const active = () => [...D.changes, ...D.candidates, ...D.submissions];
 const questions = (c) => D.questions.filter((q) => q.key === c.key);
 const isImpl = (c) => c.implemented && c.side === '玩家' && !c.id.startsWith('__free_');
+const nineCard = (c) => (c.key ? S.nine?.pending.includes(c.key) : S.nine?.official.includes(c.id));
+const legacyCards = () => S.legacy || [...D.official, ...active()];
+const legacyCard = (c) =>
+  S.previewKeys?.includes(c.key) ||
+  legacyCards().some((x) => !x.previous && x.id === c.id && x.key === c.key && (isImpl(x) || isRule(x)));
 const reviewable = (c) => ['待审查', '待验收'].includes(c.status);
 // Keep older workshop clones able to validate and pull the same JSON files.
 // Tags in review notes describe the proposal, never the trial's rules.
@@ -330,8 +335,9 @@ function chrome() {
 function render() {
   chrome();
   const [h, sub] = pages[pg];
+  const nine = ['desk', 'train'].includes(pg) ? button('nine', '九战试玩', 'primary') : '';
   $('#content').innerHTML =
-    `<div class="title"><div><h1>${h}</h1><p class="sub">${sub}</p></div><div class="grow"></div>${pg === 'pool' ? button('poolSave', '保存牌池提案', 'primary') : pg === 'history' ? button('export', '导出备份') : pg === 'train' ? button('run', '启动演武场', 'primary') : button('batch', '批量录入') + button('new', '＋ 新建卡牌', 'primary')}</div><div id="body"></div>`;
+    `<div class="title"><div><h1>${h}</h1><p class="sub">${sub}</p></div><div class="grow"></div>${pg === 'pool' ? button('poolSave', '保存牌池提案', 'primary') : pg === 'history' ? button('export', '导出备份') : pg === 'train' ? button('run', '启动旧演武场') + nine : button('batch', '批量录入') + button('new', '＋ 新建卡牌', nine ? '' : 'primary') + nine}</div><div id="body"></div>`;
   if (pg === 'pool') return pools();
   if (pg === 'history') return historyView().catch(report);
   if (pg === 'train') return practice();
@@ -570,7 +576,8 @@ function detail() {
     `<div class="flex">${pill(status(c))}<i class="grow"></i><small>${c.key ? (c.base ? '修改' : '新增') + ' · ' : ''}${e(c.source)} · ${e(c.side)}</small></div>
  <div class="card ${neg ? 'foe' : ''}"><div class="chess">${face}</div><span class="meta">${e(meta)}</span><h2>${e(title(c))}</h2><p>${e(c.effect || '未填写')}</p></div>
  <p class="hint">${e(c.batch)}　·　${c.implemented ? '已实现' : S.previewKeys?.includes(c.key) ? '可试用 · 尚未入库' : '待开发'}</p><p class="mono">${e(c.id)}</p>
- <div class="actions">${c.status === '待确认' ? button('answer', '回答问题', 'primary') : ''}${closed ? '' : button('edit', existing ? '查看提案' : !c.key ? '提出修改' : draft ? '继续填写' : '编辑', '', existing ? 'data-link="' + existing.key + '"' : '')}${button('copy', '复制新建')}${(isImpl(c) || isRule(c) || S.previewKeys?.includes(c.key)) && !closed ? button('try', '试用') : ''}</div>
+ <div class="actions">${c.status === '待确认' ? button('answer', '回答问题', 'primary') : ''}${closed ? '' : button('edit', existing ? '查看提案' : !c.key ? '提出修改' : draft ? '继续填写' : '编辑', '', existing ? 'data-link="' + existing.key + '"' : '')}${button('copy', '复制新建')}${!closed && !draft && legacyCard(c) ? button('try', '旧版试用') : ''}${!closed && !draft && nineCard(c) ? button('nineCard', '九战试牌', 'primary') : ''}</div>
+ ${nineCard(c) && c.consume ? '<p class="msg">九战中不消耗，打出后进入弃牌堆。</p>' : ''}
  ${c.key && !closed && !draft ? '<div class="actions">' + decisions([c]) + '</div>' : ''}${draft ? button('delDraft', '删除草稿', 'danger') : ''}
  ${reviewTags(c).length ? '<div class="msg">' + e(offerText(c)) + '</div>' + line('可行性与建议', c.note) : ''}
  ${diff(c)}${line('设计说明', c.detail)}${line('效果参数', Object.keys(c.params || {}).length ? val(c.params) : '')}${!reviewTags(c).length ? line('备注', c.note) : ''}${line('审查意见', c.feedback)}${line('实现记录', c.proof)}
@@ -947,17 +954,20 @@ function syncPanel() {
   };
 }
 const isRule = (c) => c.side === '敌策' && c.implemented && c.enabled && (!c.key || c.status === '待验收');
-const trialOverride = () => active().find((c) => c.key === scene?.key);
+const legacyOfficial = () => legacyCards().filter((c) => !c.key);
+const trialOverride = () => active().find((c) => c.key === scene?.key && legacyCard(c));
 function rulesFor(role) {
-  const available = [...D.official, ...active().filter((c) => !c.base)].filter(
-    (c) => isRule(c) && ['通用', role].includes(c.role),
-  );
+  const available = legacyCards()
+    .filter((c) => !c.base)
+    .filter((c) => isRule(c) && ['通用', role].includes(c.role));
   const variant = trialOverride();
   if (variant?.side !== '敌策' || !['通用', role].includes(variant.role)) return available;
   return [variant, ...available.filter((c) => c.id !== variant.id)];
 }
 const starters = (role) =>
-  D.official.filter((c) => c.enabled && isImpl(c)).flatMap((c) => Array(D.pools[c.id][role][0]).fill(c.id));
+  legacyOfficial()
+    .filter((c) => c.enabled && isImpl(c))
+    .flatMap((c) => Array((c.pool || D.pools[c.id])[role][0]).fill(c.id));
 
 function trialScene(c) {
   const role = c.role === '通用' ? '将' : c.role;
@@ -1023,7 +1033,9 @@ function awards() {
     return picked;
   }
   const eligible = (c) => (c.pool || D.pools[c.id])[scene.role][1] > 0;
-  const good = draw(D.official.filter((c) => c.enabled && isImpl(c) && c.role === scene.role && eligible(c)));
+  const good = draw(
+    legacyOfficial().filter((c) => c.enabled && isImpl(c) && c.role === scene.role && eligible(c)),
+  );
   const bad = draw(
     rulesFor(scene.role).filter(
       (c) => isRule(c) && eligible(c) && scene.rules.filter((id) => id === c.id).length < (c.cap || 1),
@@ -1056,7 +1068,7 @@ function awards() {
 
 function practice() {
   if (!scene) scene = { role: '将', lives: 5, energy: 3, hand: ['sword'], deck: ['spear'], rules: [] };
-  const cards = [...D.official.filter(isImpl)];
+  const cards = legacyOfficial().filter(isImpl);
   let override = trialOverride();
   if (override?.side === '敌策' && !scene.rules.includes(override.id)) {
     delete scene.key;
@@ -1066,7 +1078,7 @@ function practice() {
   const list = [...new Set(cards.map((c) => c.id))];
   const name = (i) => cards.find((c) => c.id === i)?.name || i;
   $('#body').innerHTML =
-    `<div class="panel"><h2>试演设置</h2><div class="msg ${S.training.available ? '' : 'warn'}">${e(S.training.message)}</div>
+    `<div class="panel"><h2>旧版演武场设置</h2><div class="msg ${S.training.available ? '' : 'warn'}">${e(S.training.message)}</div>
  ${override ? '<p class="msg">试用提案 · ' + e(override.name) + '　' + e(override.effect) + '　仅本场生效，正式库不变。</p>' : ''}
  <div class="fgrid"><label class="form">职业<select id="role">${options(roles, scene.role)}</select></label>
  <label class="form">生命<input type="number" min="1" max="999" id="hp" value="${scene.lives}"></label>
@@ -1092,7 +1104,7 @@ function guide() {
     `<h3>1　先检查同步</h3><p class="txt">「获取更新」从独立 workshop 分支快进，网络不可用时仍可在本地工作。两端都有修改时会停止同步，请导出备份后核对两个版本。</p>
  <h3>2　录入与交接</h3><p class="txt">新建时只写效果也可以。选「保存本机草稿」只留在本机，加入开发队列后，还需点「提交修改」并确认推送。成功后在对话中告诉 AI 处理 workshop 队列。回复问题后同样需要提交。</p>
  <h3>3　审查与入库</h3><p class="txt">「通过」让新机制进入待实现。对已有实现的修改或验收通过的牌，系统才会更新工坊正式库。效果文字、消耗规则和参数改变会重新要求实现。游戏源码与发布仍需单独整合。</p>
- <h3>4　验收敌策</h3><p class="txt">在「工作台」选中敌策，点「试用」。演武场可组合敌策，设置手牌与棋局，或用「模拟战后选牌」检查奖励。双击编辑后选「保存并通过」会直接生效。</p>
+ <h3>4　试牌与验收</h3><p class="txt">点「九战试玩」体验完整九战，或从卡牌详情点「九战试牌」定向测试。九战使用已交付的牌库，工坊的修改要等下一次交付才会进入游戏。旧演武场可组合旧版敌策、手牌与棋局。双击编辑后选「保存并通过」可直接完成审查。</p>
  <h3>5　快捷操作</h3><p class="txt">双击表格行编辑，按 / 搜索，Esc 关闭。备选库可筛选搁置项。历史版本可以恢复到本机，草稿不随 Git 更新。</p>`,
     button('close', '知道了', 'primary'),
   );
@@ -1171,6 +1183,10 @@ async function action(act, x) {
     case 'pull':
       if (!S.git.ready) return syncPanel();
       return sync('pull');
+    case 'nine':
+      return notify((await request('nine', {})).message);
+    case 'nineCard':
+      return notify((await request('nine', { id: current().id, key: current().key })).message);
     case 'try':
       scene = trialScene(current());
       return nav('train');

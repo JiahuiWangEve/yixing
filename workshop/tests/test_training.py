@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "workshop"))
+import catalog
 import training
 import trial_rules
 
@@ -132,6 +133,103 @@ class TrainingTests(unittest.TestCase):
             self.assertFalse(training.info(ROOT)["available"])
             with self.assertRaises(RuntimeError):
                 training.launch(ROOT, self.spec, self.cards)
+
+    def test_nine_trial_matches_one_delivered_version(self):
+        with tempfile.TemporaryDirectory() as work, patch.object(training, "_run") as launch:
+            root = Path(work)
+            game = root / "game"
+            game.mkdir()
+            (game / "nine.tscn").touch()
+            old = dict(id="sword", name="剑", effect="旧效果", enabled=True, implemented=True)
+            new = dict(old, effect="新效果", status="待验收", key="request_1")
+            other = dict(old, id="spear")
+            data = dict(official=[old, other], submissions=[], candidates=[], changes=[new])
+            signatures = {c["id"]: training._signature(c) for c in (other, new)}
+            (game / "nine_data.gd").write_text(
+                "const WORKSHOP = " + json.dumps(signatures), encoding="utf8"
+            )
+            self.assertEqual(
+                training.nine_matches(root, data),
+                {"official": ["spear"], "pending": ["request_1"]},
+            )
+            for change in [
+                dict(status="搁置"),
+                dict(status="已否决"),
+                dict(status="待实现"),
+                dict(implemented=False),
+                dict(enabled=False),
+                dict(effect="改过了"),
+                dict(detail="改过了"),
+                dict(cost=2),
+                dict(params={"牌库": "状态牌"}),
+            ]:
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    training.launch_nine(
+                        root, dict(data, changes=[dict(new, **change)]), "sword", "request_1"
+                    )
+            for args in [("sword",), ("spear", "request_1"), ("sword", "missing"), ("--/bad",)]:
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    training.launch_nine(root, data, *args)
+            launch.assert_not_called()
+            training.launch_nine(root, data)
+            self.assertEqual(launch.call_args.args[2], ["res://nine.tscn"])
+            training.launch_nine(root, data, "sword", "request_1")
+            self.assertEqual(
+                launch.call_args.args[2], ["res://nine.tscn", "--", "--nine-card=sword"]
+            )
+            training.launch_nine(root, data, "spear")
+            self.assertEqual(launch.call_args.args[2][-1], "--nine-card=spear")
+
+    def test_nine_approval_keeps_old_editor_playable(self):
+        old = dict(
+            id="sword", name="剑", side="玩家", effect="旧效果", cost=1, enabled=True, implemented=True
+        )
+        new = dict(old, effect="新效果", proof="九战已交付", cost=2)
+        status = dict(new, id="nine_only", name="状态牌")
+        enemy = dict(new, id="nine_enemy", name="新敌策", side="敌策")
+        old_pool = catalog.pool_for("将")
+        data = dict(
+            official=[new, status, enemy],
+            pools={c["id"]: {} for c in [new, status, enemy]},
+            archive=[dict(new, status="已入库", base=old, basePool=old_pool)],
+            changes=[],
+            candidates=[],
+            submissions=[],
+        )
+        self.assertEqual(
+            training.legacy_items(ROOT, data), [dict(old, previous=True, pool=old_pool)]
+        )
+
+    def test_nine_scene_in_disposable_project(self):
+        binary = training._engine(ROOT)
+        if not binary or not (ROOT / "game/nine.tscn").exists():
+            self.skipTest("Requires game/nine.tscn and Godot 4.6.3 standard")
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            with patch.object(trial_rules, "install") as install:
+                training._prepare_nine(ROOT, folder)
+                install.assert_not_called()
+            self.assertIn("YixingWorkshopNine", (folder / "project.godot").read_text("utf8"))
+            self.assertEqual((folder / "main.gd").read_bytes(), (ROOT / "game/main.gd").read_bytes())
+            cmd = [binary, "--headless", "--path", folder]
+            subprocess.run(
+                [*cmd, "--import"], cwd=folder, check=True, timeout=100, stdout=subprocess.DEVNULL
+            )
+            for cid in (None, "chain_assault", "missing_id"):
+                args = ["--", "--nine-card=" + cid] if cid else []
+                marker = folder / "preview-ready.json"
+                marker.unlink(missing_ok=True)
+                result = subprocess.run(
+                    [*cmd, "--quit-after", "12", "res://nine.tscn", *args],
+                    cwd=folder,
+                    capture_output=True,
+                    encoding="utf-8",
+                    timeout=25,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertNotIn("ERROR:", result.stderr)
+                error = json.loads(marker.read_text("utf8"))["error"]
+                self.assertEqual(bool(error), cid == "missing_id", error)
 
     def test_editor_and_play(self):
         binary = training._engine(ROOT)

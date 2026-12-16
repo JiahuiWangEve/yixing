@@ -18,7 +18,7 @@
     "key": "c_de8837fa58ab",
     "batch": "首城 · 增兵 02",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -33,7 +33,24 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "急行营",
+      "effect": "开局在敌方河岸增派 3 枚急行卒，每轮都能移动。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "优先从左、中、右三路压上。配合「骑兵增援」，每漏掉一枚急行卒就可能多一匹马。",
+      "note": "【在审 · 增兵】试演可按三路布阵。对马而言密集落点可能带来回气收益，须同时核对骑兵增援的连锁强度。",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "双炮压阵",
@@ -54,7 +71,7 @@
     "key": "c_5304adfe3ede",
     "batch": "首城 · 增兵 02",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -69,7 +86,24 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "双炮压阵",
+      "effect": "开局增加 2 门后排炮，各配 1 枚同列的卒作为炮架。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "两门炮分列两侧，各自带一个炮架。优先拆掉一侧的卒，留出安全的走位空间。",
+      "note": "【在审 · 增兵】已有成对放置试演。建议第5战胜后进入重级池，选前核对抢渡是否还能容纳两枚炮架卒。",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "车马夹击",
@@ -90,7 +124,7 @@
     "key": "c_71d177c6382c",
     "batch": "首城 · 增兵 02",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -105,7 +139,24 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "车马夹击",
+      "effect": "开局增加 1 辆边车和 2 匹两命马。边车起手不与玩家同行或同列。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "边车封线，双马从侧翼切入。可以借已有的卒挡车，先解决靠近自己的马。",
+      "note": "【在审 · 增兵】试演覆盖边车和双马，可检验玩家能否利用卒挡车、蹩马腿拆阵。建议第5战胜后进入重级池。",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "御林军",
@@ -126,7 +177,7 @@
     "key": "c_f1831ef1c7b9",
     "batch": "首城 · 增兵 02",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -141,7 +192,24 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "御林军",
+      "effect": "开局将九宫内的士和敌方半场的象各补足到 2 枚。已有的棋子保留。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "按当前阵容补齐，不重复添加已有的士和象。与「护驾」叠加时，补入的棋子也获得额外生命。",
+      "note": "【在审 · 增兵】已有按缺额补齐的试演。满员时跳过该候选，以免形成零代价选项。与护驾加3命版合用时优先测九宫耗时。",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "后军",
@@ -162,7 +230,7 @@
     "key": "c_faee92b526f9",
     "batch": "首城 · 增兵 02",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -177,7 +245,24 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "后军",
+      "effect": "第 1、3 个敌方回合结束时，各增援 1 匹两命马和 1 枚急行卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "总共两波、四枚棋子。马由后排入场，急行卒由敌方半场入场。入场当轮不行动，位置不足时顺延到下一次敌方回合结束。",
+      "note": "【在审 · 增援】已有两波候场逻辑。可用来测试帅原地攒满六张牌的代价，建议第5战胜后再给出。",
+      "params": {},
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "夹攻",
@@ -201,7 +286,7 @@
     "key": "c_0bc6cfe738d7",
     "batch": "九战 · 战斗牌 · 通用",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -216,8 +301,28 @@
         2
       ]
     },
-    "status": "待实现",
-    "feedback": "正好被前后夹击可能有些少见，要在实战中看情况"
+    "status": "待验收",
+    "feedback": "正好被前后夹击可能有些少见，要在实战中看情况",
+    "original": {
+      "name": "夹攻",
+      "effect": "正交相邻一敌受1伤。若其正后方紧邻另一敌，则改为前敌受2伤、后敌受1伤。",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "正后方指从自己穿过目标再走1格。后方为空或障碍时仅首敌受1伤。按同一阵型判甲。",
+      "note": "【新增 · 普通】可复用直线取格。诱导敌人排成一列，在近身承担风险，换取破甲和后排消耗。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "普通"
+      },
+      "first": 1,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "解围",
@@ -241,7 +346,7 @@
     "key": "c_9997e54b1279",
     "batch": "九战 · 战斗牌 · 通用",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -256,7 +361,27 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "解围",
+      "effect": "选周围3×3内正在攻击自己的一敌，造成2伤。",
+      "role": "通用",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 1,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "按出牌时的合法攻击线判断，不能选择仅准备移动的敌人。攻击后自己留在原格。",
+      "note": "【新增 · 普通】可复用被将判断。给被围的职业一条廉价出路，远程车炮仍需另找办法。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "普通"
+      },
+      "first": 1,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "整军",
@@ -319,7 +444,7 @@
     "key": "c_530793e0f5b9",
     "batch": "九战 · 战斗牌 · 通用",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -334,7 +459,27 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "借道",
+      "effect": "斜走1格。若因此切断至少一组守卫关系，回复1气，每回合一次。",
+      "role": "通用",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 1,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "落点须空。比较移动前后的保护者与被保护者配对，只要原有一组消失即可。马与车移动抽1张，帅与炮不抽。",
+      "note": "【新增 · 普通】需比较两次守卫关系并标出可回气落点。让各职业都能用站位拆阵，同名共享回气次数。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "普通"
+      },
+      "first": 1,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "临危",
@@ -358,7 +503,7 @@
     "key": "c_623db46b6e8e",
     "batch": "九战 · 战斗牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -373,7 +518,27 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "临危",
+      "effect": "正交直线2格内首敌受1伤。出牌时若正被将，改为3伤。",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "任一敌子能立刻攻击自己即可加伤，目标不必是威胁来源。不可穿透，攻击后留在原位。",
+      "note": "【新增 · 普通】复用长枪范围和威胁判断。让帅在反击威胁来源与冒险斩将之间取舍。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "普通"
+      },
+      "first": 1,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "割袍",
@@ -383,10 +548,10 @@
     "type": "辅助",
     "cost": 0,
     "risk": "",
-    "consume": true,
+    "consume": false,
     "enabled": true,
     "detail": "至少有2命才可打出。先付命，再回气。固守不能抵命耗，不会触发受击撤退，回合末余气清零。",
-    "note": "【新增 · 稀有】直接复用命耗与回气。需要玩家在续航和爆发间取舍，单战一次限制极薄牌组刷气。",
+    "note": "【新增 · 稀有】每次付1命获得2气，普通弃牌循环，观察回复与损命的平衡。",
     "params": {
       "牌库": "战斗牌",
       "等级": "稀有"
@@ -397,7 +562,7 @@
     "key": "c_e79c4be0eb07",
     "batch": "九战 · 战斗牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -412,7 +577,7 @@
         0
       ]
     },
-    "status": "待实现",
+    "status": "待验收",
     "original": {
       "name": "割袍",
       "effect": "自损1命，本回合获得2气。消耗。",
@@ -432,20 +597,20 @@
       "first": 3,
       "cap": 8
     },
-    "proof": ""
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "凯歌",
-    "effect": "正交相邻一敌受2伤。若击杀了正在保护其他敌子的目标，回复1命。消耗。",
+    "effect": "正交相邻一敌受2伤。若击杀了正在保护其他敌子的目标，回复1命。",
     "role": "将",
     "side": "玩家",
     "type": "攻击",
     "cost": 2,
     "risk": "",
-    "consume": true,
+    "consume": false,
     "enabled": true,
     "detail": "出牌时锁定目标的守卫关系。只要它保护至少一枚其他敌子即可，最多回复1命，不能超过当前上限。",
-    "note": "【新增 · 稀有】需要在击杀前保存保护关系。回血要求玩家优先拆守军，不能反复靠杂兵续命。",
+    "note": "【新增 · 稀有】击杀前检查保护关系。需要先拆守军才能回复生命。",
     "params": {
       "牌库": "战斗牌",
       "等级": "稀有"
@@ -456,7 +621,7 @@
     "key": "c_37a421fe872e",
     "batch": "九战 · 战斗牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -471,20 +636,40 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "凯歌",
+      "effect": "正交相邻一敌受2伤。若击杀了正在保护其他敌子的目标，回复1命。消耗。",
+      "role": "将",
+      "side": "玩家",
+      "type": "攻击",
+      "cost": 2,
+      "risk": "",
+      "consume": true,
+      "enabled": true,
+      "detail": "出牌时锁定目标的守卫关系。只要它保护至少一枚其他敌子即可，最多回复1命，不能超过当前上限。",
+      "note": "【新增 · 稀有】需要在击杀前保存保护关系。回血要求玩家优先拆守军，不能反复靠杂兵续命。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "稀有"
+      },
+      "first": 3,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "回天",
-    "effect": "仅剩1命或2命时可用。回复至3命，随后每有一名正在威胁自己的敌人便获得1气，至多2气。消耗。",
+    "effect": "仅剩1命或2命时可用。回复至3命，随后每有一名正在威胁自己的敌人便获得1气，至多2气。",
     "role": "将",
     "side": "玩家",
     "type": "辅助",
     "cost": 2,
     "risk": "",
-    "consume": true,
+    "consume": false,
     "enabled": true,
     "detail": "回复不超过当前生命上限。按打出时立即能攻击自己的敌子数计气，威胁仍在，未提供护盾。",
-    "note": "【新增 · 传说】复用范围遍历和治疗。面临双重威胁时能保留行动余地，适合后期冒险构筑。",
+    "note": "【新增 · 传说】按出牌时的威胁数回气，保留直接威胁，供残血反击。",
     "params": {
       "牌库": "战斗牌",
       "等级": "传说"
@@ -495,7 +680,7 @@
     "key": "c_3855147a28aa",
     "batch": "九战 · 战斗牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -510,7 +695,27 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "回天",
+      "effect": "仅剩1命或2命时可用。回复至3命，随后每有一名正在威胁自己的敌人便获得1气，至多2气。消耗。",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 2,
+      "risk": "",
+      "consume": true,
+      "enabled": true,
+      "detail": "回复不超过当前生命上限。按打出时立即能攻击自己的敌子数计气，威胁仍在，未提供护盾。",
+      "note": "【新增 · 传说】复用范围遍历和治疗。面临双重威胁时能保留行动余地，适合后期冒险构筑。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "传说"
+      },
+      "first": 6,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "以身作饵",
@@ -534,7 +739,7 @@
     "key": "c_a89c40c4dc58",
     "batch": "九战 · 战斗牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -549,7 +754,27 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "以身作饵",
+      "effect": "正交移动1格。若从安全格走入被将格，本回合下一张攻击牌少花1气。",
+      "role": "将",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 1,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "落点须空，不抽牌。只减一次，最低0气，重复触发仅刷新，回合结束失效。",
+      "note": "【新增 · 普通】比较起终点威胁即可。先冒险抢位再进攻，折扣限定攻击牌，不能靠来回走动积攒费用。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "普通"
+      },
+      "first": 1,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "破绊",
@@ -573,7 +798,7 @@
     "key": "c_8630028a0e3d",
     "batch": "九战 · 战斗牌 · 马",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -588,7 +813,27 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "破绊",
+      "effect": "按马步移动，无视蹩马腿。若有敌子挡腿，对其造成1伤。移后抽1张。",
+      "role": "马",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 1,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "落点须空。按所选路径确定唯一马腿，先结算挡腿敌子的伤害，再落地。木桩和草人可越过但不受伤。",
+      "note": "【新增 · 普通】可沿用马腿坐标判断。把原本封死的落点转为破阵机会，保留敌子护甲的减伤。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "普通"
+      },
+      "first": 1,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "踏尘",
@@ -612,7 +857,7 @@
     "key": "c_45830ebaf16e",
     "batch": "九战 · 战斗牌 · 马",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -627,7 +872,27 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "踏尘",
+      "effect": "按合法马步移动并抽1张。落点周围5×5内所有敌子各获得1次易伤。",
+      "role": "马",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 2,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "易伤随敌子保留至本战下次受击。先把该次伤害加1，再扣护甲。重复施加仅刷新，不叠加。",
+      "note": "【新增 · 稀有】需按棋子记录一次性易伤。大范围铺垫适合密集敌军，2气使当回合能否补刀取决于构筑。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "稀有"
+      },
+      "first": 3,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "折返",
@@ -637,10 +902,10 @@
     "type": "移动",
     "cost": 1,
     "risk": "",
-    "consume": true,
+    "consume": false,
     "enabled": true,
     "detail": "本回合须已有主动位移，原格须空且与当前位置不同。直接返回，不检查中间路径。受击撤退不更新记录。",
-    "note": "【新增 · 普通】需保存上一落脚点。用于进阵后脱身，单战一次防止反复折返刷气抽牌。",
+    "note": "【新增 · 普通】须先付1气。可用来撤出敌阵，重复获得时注意连跳与抽牌的组合。",
     "params": {
       "牌库": "战斗牌",
       "等级": "普通"
@@ -651,7 +916,7 @@
     "key": "c_6de1c10991c9",
     "batch": "九战 · 战斗牌 · 马",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -666,7 +931,7 @@
         0
       ]
     },
-    "status": "待实现",
+    "status": "待验收",
     "original": {
       "name": "折返",
       "effect": "回到上次主动位移的起点，抽1张并获得1气。消耗。",
@@ -686,7 +951,7 @@
       "first": 1,
       "cap": 8
     },
-    "proof": ""
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "捉双",
@@ -710,7 +975,7 @@
     "key": "c_08c9245b7642",
     "batch": "九战 · 战斗牌 · 马",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -725,7 +990,7 @@
         0
       ]
     },
-    "status": "待实现",
+    "status": "待验收",
     "original": {
       "name": "双袭",
       "effect": "选择两个不同的合法马步攻击目标，各造成2伤。",
@@ -744,7 +1009,8 @@
       },
       "first": 3,
       "cap": 8
-    }
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "千里行",
@@ -754,10 +1020,10 @@
     "type": "移动",
     "cost": 3,
     "risk": "",
-    "consume": true,
+    "consume": false,
     "enabled": true,
     "detail": "先选完整路径，两步都须落在空格，第二步不可回到出发格。两次主动位移分别触发落点效果，最后按终点阵型判甲。",
-    "note": "【新增 · 传说】需要两段路径预览和两次落地结算。给后期位置构筑一次冲入敌阵的机会，禁止原路返回。",
+    "note": "【新增 · 传说】3气走完两段合法马步，按两次主动位移分别触发落点效果。",
     "params": {
       "牌库": "战斗牌",
       "等级": "传说"
@@ -768,7 +1034,7 @@
     "key": "c_63ec615ef7fd",
     "batch": "九战 · 战斗牌 · 马",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -783,7 +1049,7 @@
         0
       ]
     },
-    "status": "待实现",
+    "status": "待验收",
     "original": {
       "name": "千里行",
       "effect": "连续走两次合法马步，每步抽1张。第二步落点周围3×3内的敌子各受2伤。消耗。",
@@ -803,7 +1069,7 @@
       "first": 6,
       "cap": 8
     },
-    "proof": ""
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "挪架",
@@ -866,7 +1132,7 @@
     "key": "c_92c5a6af8325",
     "batch": "九战 · 战斗牌 · 炮车",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -881,7 +1147,27 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "疾驰",
+      "effect": "仅车形态。沿正交直线移动到第一个障碍前的最后一格，若无障碍则到棋盘边缘。抽1张。",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 1,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "选择方向后必须走到底，不能穿透。该方向无空格则不可选。只计一次位移，免费步仍可用。",
+      "note": "【新增 · 普通】复用直线扫描。提供长距离整列换位，必须走到底使普通三格行军仍有精确调整的价值。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "普通"
+      },
+      "first": 1,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "回膛",
@@ -905,7 +1191,7 @@
     "key": "c_13b797fa41ae",
     "batch": "九战 · 战斗牌 · 炮车",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -920,19 +1206,39 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "回膛",
+      "effect": "从弃牌堆取回1张「炮击」。若本回合已从车转为炮，返还1气，每回合一次。",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 1,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "弃牌堆没有炮击时不能打出。取回不算抽牌。所有同名牌共用一次返气，后续仍可正常付费使用。",
+      "note": "【新增 · 普通】需检查弃牌堆及本回合姿态记录。让转换时机与上轮的炮击顺序发生联系，避免无条件循环。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "普通"
+      },
+      "first": 1,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "借势",
-    "effect": "仅车形态。正交直行1至3格并抽1张，随后转为炮，立即对合法炮线上的一敌造成2伤。消耗。",
+    "effect": "仅车形态。正交直行1至3格并抽1张，随后转为炮，立即对合法炮线上的一敌造成2伤。",
     "role": "炮车",
     "side": "玩家",
     "type": "移动",
     "cost": 2,
     "risk": "",
-    "consume": true,
+    "consume": false,
     "enabled": true,
-    "detail": "先选落点和该处的隔子目标，路线须空。形态转换不刷新免费步，不消耗首次「展开」抽牌或「装填」。 全程只结算一次车形态移动抽牌。 本牌的伤害不算打出「炮击」。",
+    "detail": "先选落点和该处的隔子目标，路线须空。形态转换不刷新免费步，不占用首次「展开」抽牌或「装填」。 全程只结算一次车形态移动抽牌。 本牌的伤害不算打出「炮击」。",
     "note": "【新增 · 传说】需要预览移动后的炮线。把选位和开火合成一次爆发，仍要求棋盘上有合适炮架。",
     "params": {
       "牌库": "战斗牌",
@@ -944,7 +1250,7 @@
     "key": "c_35353ef4ca28",
     "batch": "九战 · 战斗牌 · 炮车",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -959,7 +1265,27 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "借势",
+      "effect": "仅车形态。正交直行1至3格并抽1张，随后转为炮，立即对合法炮线上的一敌造成2伤。消耗。",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "移动",
+      "cost": 2,
+      "risk": "",
+      "consume": true,
+      "enabled": true,
+      "detail": "先选落点和该处的隔子目标，路线须空。形态转换不刷新免费步，不消耗首次「展开」抽牌或「装填」。 全程只结算一次车形态移动抽牌。 本牌的伤害不算打出「炮击」。",
+      "note": "【新增 · 传说】需要预览移动后的炮线。把选位和开火合成一次爆发，仍要求棋盘上有合适炮架。",
+      "params": {
+        "牌库": "战斗牌",
+        "等级": "传说"
+      },
+      "first": 6,
+      "cap": 8
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "长生玉玺",
@@ -986,7 +1312,7 @@
     "key": "c_dcb1725af701",
     "batch": "九战 · 状态牌 · 原宝物",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1001,7 +1327,30 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "长生玉玺",
+      "effect": "生命上限由5提高至7，获得时不回血。",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "战斗中和战后均使用新上限，已有生命照常跨战保留。\n原宝物效果　取消生命上限，不立即回血。",
+      "note": "【宝物转入 · 稀有】建议把原宝物的无上限改成多存2命。改动集中在生命上限判定，可防止跨战治疗无限积累。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "稀有",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次",
+        "原宝物": "longevity_seal"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "替命金符",
@@ -1028,7 +1377,7 @@
     "key": "c_46077458de0b",
     "batch": "九战 · 状态牌 · 原宝物",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1043,7 +1392,30 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "替命金符",
+      "effect": "每战首次耗尽生命时保留1命，主动自损也可触发。",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "结算后金符失效，保留1命不算治疗。受击后仍须撤退，无安全格时依旧落败。\n原宝物效果　每场首次命数耗尽时保留1命，主动自损也可触发。",
+      "note": "【宝物转入 · 传说】保留原宝物的保命判定。配合背水斩可主动押到1命，强度足以承担重敌策。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "传说",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次",
+        "原宝物": "life_talisman"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "行军虎符",
@@ -1070,7 +1442,7 @@
     "key": "c_633d27b802a9",
     "batch": "九战 · 状态牌 · 原宝物",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1085,7 +1457,30 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "行军虎符",
+      "effect": "每累计主动移动3次，获得1张本回合可用的0气「将步」。",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "余数跨回合保留。将步正交走1格，不抽牌，不占免费步，计入下次累计。受击撤退不计。手满跳过本次发牌。\n原宝物效果　每主动位移3次，获得临时0费将步，正交移动1格。",
+      "note": "【宝物转入 · 普通】沿用原宝物计数，补上满手规则。可让帅靠走位拆守卫，移动依旧不补普通牌。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "普通",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次",
+        "原宝物": "tiger_tally"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "追风蹄铁",
@@ -1112,7 +1507,7 @@
     "key": "c_e1a0de860ff6",
     "batch": "九战 · 状态牌 · 原宝物",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1127,7 +1522,30 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "追风蹄铁",
+      "effect": "每回合主动到达第2个不同的新格时，回复1气，每回合一次。",
+      "role": "马",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "回合开始格算已到过。先跳出再折回起点不触发，继续跳到另一新格才触发。\n原宝物效果　每回合第2次主动位移后立即获得1能量。",
+      "note": "【宝物转入 · 稀有】将原宝物的两次移动改为两个新落点。逐回合记录到过的格子，让第二步有选点价值。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "稀有",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次",
+        "原宝物": "wind_horseshoe"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "踏阵长缨",
@@ -1139,7 +1557,7 @@
     "risk": "",
     "consume": false,
     "enabled": true,
-    "detail": "在伤害结算前先位移的回马枪可立即获得加成。击杀后进格无法追溯加伤。每回合一次，回合结束清除。\n原宝物效果　每回合第2次主动位移后，本回合下一张攻击伤害+2。",
+    "detail": "在伤害结算前先位移的回马枪可立即获得加成。击杀后进格无法追溯加伤。每回合一次，回合结束清除。",
     "note": "【宝物转入 · 传说】保留原宝物的连招爆发，需区分先移动与先攻击。与连袭叠加后能击穿多重守卫，建议后期出现。",
     "params": {
       "牌库": "状态牌",
@@ -1154,7 +1572,7 @@
     "key": "c_71ab0c47c701",
     "batch": "九战 · 状态牌 · 原宝物",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1169,7 +1587,7 @@
         0
       ]
     },
-    "status": "待实现",
+    "status": "待验收",
     "original": {
       "name": "踏阵长缨",
       "effect": "每回合第2次主动位移后，本回合下一张攻击牌直接伤害+2。",
@@ -1192,7 +1610,7 @@
       "first": 6,
       "cap": 1
     },
-    "proof": ""
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "饮泉玉勒",
@@ -1261,7 +1679,7 @@
     "key": "c_9370f24991b5",
     "batch": "九战 · 状态牌 · 原宝物",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1276,7 +1694,30 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "镇关炮印",
+      "effect": "以炮形态开始回合且尚未主动移动或变形时，首张「炮击」少花1气。",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "最低0气。移动后回到原格或转回炮也不恢复资格。架炮和装填不打断。\n原宝物效果　以攻击姿态开始回合且未移动、未切姿态，首张炮击费用−1。",
+      "note": "【宝物转入 · 稀有】保留原宝物的守点奖励。复用回合初姿态和行动记录即可，让玩家权衡架炮与追击。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "稀有",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次",
+        "原宝物": "gate_cannon_seal"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "连珠火签",
@@ -1385,7 +1826,7 @@
     "key": "c_fb057f225aca",
     "batch": "九战 · 状态牌 · 通用",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1400,7 +1841,29 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "断援",
+      "effect": "主动位移使至少一名敌子失去最后一重守卫时，回复1气。每回合一次。",
+      "role": "通用",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "比较这一步前后的合法保护关系。堵马腿、塞象眼、截车线或改变炮架数量都有效。单纯耗尽护甲不算。",
+      "note": "【新增 · 稀有】需比较移动前后的保护者集合，预览时可标出触发格。鼓励各职业主动拆阵，密集敌阵中更有用。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "稀有",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "乘隙",
@@ -1426,7 +1889,7 @@
     "key": "c_82d5e0014688",
     "batch": "九战 · 状态牌 · 通用",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1441,7 +1904,29 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "乘隙",
+      "effect": "每回合首次破甲时，标记本次护甲归零的敌子。本回合下一张命中标记的攻击牌对标记目标伤害+1。",
+      "role": "通用",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "只由直接伤害触发。整张牌结算后才标记，同一张多段攻击不自触发。领取加伤后清除全部标记。",
+      "note": "【新增 · 普通】需按棋子记录破甲，适合短剑接长枪。即使首击只破甲，仍能靠集中攻击获得收益。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "普通",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 2,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "临阵不退",
@@ -1467,7 +1952,7 @@
     "key": "c_6883a4e8b259",
     "batch": "九战 · 状态牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1482,7 +1967,29 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "临阵不退",
+      "effect": "每回合首次在被将时打出的攻击牌，直接伤害+1。",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "出牌前只要有敌子能按当前棋盘攻击帅即算被将。多个威胁不叠加，固守不消除威胁。延迟伤害不加成。",
+      "note": "【新增 · 普通】可沿用棋盘威胁判定。鼓励帅先反击再撤离，避免只在实际损命后才有收益。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "普通",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "燃志",
@@ -1508,7 +2015,7 @@
     "key": "c_c232c28f9bc0",
     "batch": "九战 · 状态牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1523,7 +2030,29 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "燃志",
+      "effect": "每回合首次为出牌主动支付生命并存活后，回复1气。",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "整张牌结算完再回气。敌方攻击、生命上限变化不触发。若替命金符救回，仍按本次支付计算。",
+      "note": "【新增 · 稀有】需区分主动命耗和敌方受击。让血锋接高费招式，也允许浴血破阵后再打一张1气牌。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "稀有",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "犒军",
@@ -1549,7 +2078,7 @@
     "key": "c_416799a97f50",
     "batch": "九战 · 状态牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1564,7 +2093,29 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "犒军",
+      "effect": "每回合首次在战斗中真正回复生命后，抽1张。",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "回复超过上限的部分不计。满命治疗、战后休整、替命金符均不触发。手满不补发。",
+      "note": "【新增 · 普通】按治疗前后的实际命数计算即可。让续命兼顾补牌，仍鼓励玩家先规划失血与治疗顺序。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "普通",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 2,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "力挽狂澜",
@@ -1590,7 +2141,7 @@
     "key": "c_3988deabbd2f",
     "batch": "九战 · 状态牌 · 将",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1605,7 +2156,29 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "力挽狂澜",
+      "effect": "每战首次在仅剩1命时用攻击牌击杀敌子，回复2命。",
+      "role": "将",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "按出牌前的命数判断。整张牌结算后仍存活才回复，击杀多人也仅一次。斩将时先结算回血再进入战后选择。",
+      "note": "【新增 · 传说】需在胜利结算前核对出牌命数与击杀。给背水斩提供一次脱险机会，避免反复在1命循环治疗。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "传说",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "深入敌阵",
@@ -1631,7 +2204,7 @@
     "key": "c_92492723b54f",
     "batch": "九战 · 状态牌 · 马",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1646,7 +2219,29 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "深入敌阵",
+      "effect": "主动落点周围3×3内至少有2名敌子时，回复1气。每回合一次。",
+      "role": "马",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "以落点为中心检查周围8格，含斜角。击杀进格先移除被击杀者。木桩和草人不计，受击撤退不触发。",
+      "note": "【新增 · 普通】检查相邻格即可，建议在可达落点上直接标出回气。能让增加敌卒的敌策成为玩家愿意接受的代价。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "普通",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "左右开弓",
@@ -1672,7 +2267,7 @@
     "key": "c_cb3187bd53ad",
     "batch": "九战 · 状态牌 · 马",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1687,7 +2282,29 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "左右开弓",
+      "effect": "主动落点可用合法马步同时攻击至少两名敌子时，再抽1张。每回合一次。",
+      "role": "马",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "先结算通常的移动抽牌，再结算额外抽牌。检查八个马步目标及蹩腿，手满即停。",
+      "note": "【新增 · 稀有】可复用马步攻击判定。让疏散的敌阵也能提供有价值的落点，与深入敌阵偏好的贴身位置不同。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "稀有",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "踏遍山河",
@@ -1713,7 +2330,7 @@
     "key": "c_ca0023fd5219",
     "batch": "九战 · 状态牌 · 马",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1728,7 +2345,29 @@
         0
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "踏遍山河",
+      "effect": "每回合首次主动到达第3个本回合未到过的格子后，下一张攻击牌无视守卫护甲，直接伤害+2。",
+      "role": "马",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "起点已算到过。加成仅本回合有效，绕过的护甲保留。第三步若是击杀后的进格，只强化之后的攻击。",
+      "note": "【新增 · 传说】可复用追风蹄铁的落点记录。奖励连续改变位置的构筑，同时要求玩家留出攻击所需的气。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "传说",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "追风逐电",
@@ -1795,7 +2434,7 @@
     "key": "c_e989536b14a6",
     "batch": "九战 · 状态牌 · 炮车",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1810,7 +2449,29 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "抢占要津",
+      "effect": "车形态移动后标出新进入炮击范围的敌子。本回合首次用「炮击」命中标记目标时伤害+1。",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "比较移动前后的隔子攻击范围。原地展开保留标记，再次以车形态移动时重新判定，炮形态移动清除标记。每回合限一次，「连珠」「借势」不触发。",
+      "note": "【新增 · 普通】需比较车移动前后的可炮击目标，落点预览可以直接标出。鼓励车先找位置，再决定是否展开。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "普通",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "借阵",
@@ -1836,7 +2497,7 @@
     "key": "c_fb208ed77682",
     "batch": "九战 · 状态牌 · 炮车",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1851,7 +2512,29 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "借阵",
+      "effect": "每回合首次以敌方棋子为炮架的「炮击」，直接伤害+1。",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "两种形态均可触发。只计算射手与目标之间唯一的敌子，自己放置的木桩和草人不算。炮架本身不受伤。",
+      "note": "【新增 · 普通】复用炮击路径，检查中间棋子即可。让敌方增兵提供新的炮线，玩家可选择保留合适的敌卒。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "普通",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 2,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "移形换位",
@@ -1864,7 +2547,7 @@
     "consume": false,
     "enabled": true,
     "detail": "只有炮变车时享受折扣，单纯打掉护甲不触发。回合结束清除，不能通过反复炮击叠加。",
-    "note": "【新增 · 稀有】记录炮击是否扣命即可。把转进费用降到1气，给玩家留出击杀后调整位置的余地。",
+    "note": "【新增 · 普通】记录炮击是否扣命即可。把转进费用降到1气，给玩家留出击杀后调整位置的余地。",
     "params": {
       "牌库": "状态牌",
       "等级": "普通",
@@ -1877,7 +2560,7 @@
     "key": "c_f2185ea607ff",
     "batch": "九战 · 状态牌 · 炮车",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1892,7 +2575,7 @@
         2
       ]
     },
-    "status": "待实现",
+    "status": "待验收",
     "original": {
       "name": "移形换位",
       "effect": "本回合用炮形态的「炮击」造成实际生命伤害后，下一张「转进」少花1气。每回合一次。",
@@ -1914,7 +2597,7 @@
       "first": 3,
       "cap": 1
     },
-    "proof": ""
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "连环炮",
@@ -1926,7 +2609,7 @@
     "risk": "",
     "consume": false,
     "enabled": true,
-    "detail": "在击杀抽牌前将原牌放回手中。第二发照常付费，不再返还。若已斩将则结束战斗，不再返牌。",
+    "detail": "每回合限一次。在装填的击杀抽牌前返还「炮击」。斩将结束战斗时不返还。",
     "note": "【新增 · 传说】需调整出牌去向与击杀抽牌的先后顺序。与连珠火签同时持有时可连射并补牌，次数限制可防止零费循环。",
     "params": {
       "牌库": "状态牌",
@@ -1940,7 +2623,7 @@
     "key": "c_febd1355a0f4",
     "batch": "九战 · 状态牌 · 炮车",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1955,7 +2638,29 @@
         2
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "连环炮",
+      "effect": "每回合首次以炮形态用「炮击」击杀敌子后，返还刚打出的这张「炮击」。",
+      "role": "炮车",
+      "side": "玩家",
+      "type": "辅助",
+      "cost": 0,
+      "risk": "",
+      "consume": false,
+      "enabled": true,
+      "detail": "在击杀抽牌前将原牌放回手中。第二发照常付费，不再返还。若已斩将则结束战斗，不再返牌。",
+      "note": "【新增 · 传说】需调整出牌去向与击杀抽牌的先后顺序。与连珠火签同时持有时可连射并补牌，次数限制可防止零费循环。",
+      "params": {
+        "牌库": "状态牌",
+        "等级": "传说",
+        "生效": "每战自动生效，不进抽牌堆",
+        "同名": "仅一次"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "铁骑",
@@ -1979,7 +2684,7 @@
     "key": "c_c01411056bd6",
     "batch": "九战 · 敌策 · 增兵",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -1994,7 +2699,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "铁骑",
+      "effect": "敌方侧翼增加一匹4命马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "每份加一匹，优先选择两侧不同空位。基础4命可再受「精骑」加成。",
+      "note": "【新增 · 增兵】沿用马的走法和布阵，只需设置单枚生命。与双马同为4命，适合高单体输出、怕被包围的构筑。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增兵"
+      },
+      "first": 1,
+      "cap": 2
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "重车",
@@ -2018,7 +2743,7 @@
     "key": "c_678f170430da",
     "batch": "九战 · 敌策 · 增兵",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2033,7 +2758,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "重车",
+      "effect": "敌方增加一辆4命车，开局避开与玩家同一行或列。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "优先从边线入场。生命提高，攻击范围与移动间隔沿用普通车。",
+      "note": "【新增 · 增兵】可复用巡边车筛位。玩家要决定是集中输出拆车，还是让其他棋子持续挡住车线。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增兵"
+      },
+      "first": 3,
+      "cap": 2
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "炮营",
@@ -2057,7 +2802,7 @@
     "key": "c_8ed05e411649",
     "batch": "九战 · 敌策 · 增兵",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2072,7 +2817,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "炮营",
+      "effect": "后排增加一门3命炮，同列靠河处增加一卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "炮和卒成对放置，二者之间留空。若有「抢渡」，将新增卒放在敌岸。",
+      "note": "【新增 · 增兵】可沿用双炮压阵中的配对布阵。只开一条炮线，拆掉卒即可改变局势，适合中段先学会破阵。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增兵"
+      },
+      "first": 2,
+      "cap": 2
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "五卒连营",
@@ -2096,7 +2861,7 @@
     "key": "c_e604b64733c2",
     "batch": "九战 · 敌策 · 增兵",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2111,7 +2876,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "五卒连营",
+      "effect": "开局增派五枚普通卒，分站五条不同纵线。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "优先占用敌方河岸后方一排。若已选「抢渡」，开局所有卒必须能同时站上敌岸，空位不足则不提供该组合。",
+      "note": "【新增 · 增兵】需检查多列空位。一次增加五个目标，范围攻击受益明显，也可能额外触发五匹援马。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增兵"
+      },
+      "first": 5,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "车马炮",
@@ -2135,7 +2920,7 @@
     "key": "c_2779d9868394",
     "batch": "九战 · 敌策 · 增兵",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2150,7 +2935,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "车马炮",
+      "effect": "开局增加一车、一匹两命马和一炮。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "车避开玩家所在行列，马置于侧翼，炮在已有卒的后方同列入场。缺少配炮的卒或空位时不抽取。",
+      "note": "【新增 · 增兵】可组合三种现成布阵，三枚棋子争夺的路线各异。玩家需要判断先拆哪条线。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增兵"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "披甲",
@@ -2174,7 +2979,7 @@
     "key": "c_7ef5e65b22c5",
     "batch": "九战 · 敌策 · 生命强化",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2189,7 +2994,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "披甲",
+      "effect": "所有普通卒和急行卒入场时生命+1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "开局和后续增援均生效，每份加1点当前与最大生命，每枚卒只在入场时结算一次。",
+      "note": "【新增 · 生命强化】需要统一入场加命。短剑不能再一击清卒，玩家可以保留炮架或用范围伤害分批削血。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命强化"
+      },
+      "first": 1,
+      "cap": 2
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "精骑",
@@ -2213,7 +3038,7 @@
     "key": "c_0a73adc7a058",
     "batch": "九战 · 敌策 · 生命强化",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2228,7 +3053,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "精骑",
+      "effect": "所有马入场时生命+2。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "入场时同步提高当前与最大生命。骑兵增援和后军的马都算，若后续各战均无马来源则不提供。",
+      "note": "【新增 · 生命强化】复用兵种判定即可。已有骑兵增援时，每枚成功过河的卒都可能多带来2命，预览需显示这一变化。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命强化"
+      },
+      "first": 2,
+      "cap": 2
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "重装",
@@ -2252,7 +3097,7 @@
     "key": "c_226523f123ae",
     "batch": "九战 · 敌策 · 生命强化",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2267,7 +3112,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "重装",
+      "effect": "所有车和炮入场时生命+2。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "包含援军，当前和最大生命一同提高。没有车炮及相关增兵来源时不提供。",
+      "note": "【新增 · 生命强化】按兵种统一加命，能让远程威胁在一轮范围攻击后存活，玩家仍可通过挡车线、拆炮架应对。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命强化"
+      },
+      "first": 2,
+      "cap": 2
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "老卒",
@@ -2291,7 +3156,7 @@
     "key": "c_5628ad549f18",
     "batch": "九战 · 敌策 · 生命强化",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2306,7 +3171,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "老卒",
+      "effect": "每枚卒首次过河时，当前与最大生命各加2。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "普通卒和急行卒都算，开局已过河的各触发一次。站在敌岸的卒尚未过河，退回后再渡不重复触发。",
+      "note": "【新增 · 生命强化】可共用骑兵增援的过河事件，分别记录是否结算。越早出击就越有机会用低伤清卒。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命强化"
+      },
+      "first": 2,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "百战之师",
@@ -2330,7 +3215,7 @@
     "key": "c_06230c05f5c7",
     "batch": "九战 · 敌策 · 生命强化",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2345,7 +3230,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "百战之师",
+      "effect": "所有敌子入场时生命+1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "含敌将与后续增援，排除木桩和草人。与兵种加命相加，战前显示开局全军新增总生命。",
+      "note": "【新增 · 生命强化】统一加命容易理解，但十枚敌子就是十点额外生命。适合已有高伤或多段攻击的后期。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命强化"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "严阵以待",
@@ -2369,7 +3274,7 @@
     "key": "c_ad76a09072eb",
     "batch": "九战 · 敌策 · 守卫强化",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2384,7 +3289,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "严阵以待",
+      "effect": "受保护的敌子每回合可用的守卫护甲由1点提高至2点。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "按合法吃子关系实时判定。每枚受护棋子独立累计本轮已抵消的伤害，断开再连接不刷新。与其他守卫强化合计每轮最多3点。",
+      "note": "【新增 · 守卫强化】需接入统一护甲结算。低伤牌须同轮连续命中或先断保护，因此安排在后期。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "守卫强化"
+      },
+      "first": 5,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "层层设防",
@@ -2408,7 +3333,7 @@
     "key": "c_3c68211cfc7e",
     "batch": "九战 · 敌策 · 守卫强化",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2423,7 +3348,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "层层设防",
+      "effect": "每多一枚保护者，受护棋子本轮护甲上限额外+1，总计最多3点。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "两枚保护者通常提供2甲，三枚提供3甲。若本轮已抵消1点，拆至只剩一人时，基础1甲已耗尽。",
+      "note": "【新增 · 守卫强化】需要显示保护连线和本轮剩余值。增兵可能扩大互保范围，玩家也能用堵腿、断线主动降甲。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "守卫强化"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "固守九宫",
@@ -2447,7 +3392,7 @@
     "key": "c_7cf490930aeb",
     "batch": "九战 · 敌策 · 守卫强化",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2462,7 +3407,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "固守九宫",
+      "effect": "九宫内受到保护的敌子，每回合可用的守卫护甲额外+1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "只看受护者所在格，保护者可在宫外。离开九宫或失去保护时立即重算，已用额度不退回，所有守卫强化合计每轮最多3点。",
+      "note": "【新增 · 守卫强化】位置判定清楚。优先清掉宫外保护者就能降低攻城难度，避免把额外生命永久堆在将身上。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "守卫强化"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "驿马",
@@ -2486,7 +3451,7 @@
     "key": "c_0ef1d3ecb08d",
     "batch": "九战 · 敌策 · 增援",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2501,7 +3466,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "驿马",
+      "effect": "第4、8个敌方回合结束时，各在标记格增援一匹两命马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "各提前一轮标记敌方半场一个空格。到时被任意棋子或木桩占用则取消该次增援，入场当轮不行动。",
+      "note": "【新增 · 增援】可参考援马驿站的预告。马和车可抢位堵点，帅也能选择直接斩将，整战最多两匹。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增援"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "援军将至",
@@ -2525,7 +3510,7 @@
     "key": "c_716965b5215a",
     "batch": "九战 · 敌策 · 增援",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2540,7 +3525,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "援军将至",
+      "effect": "第6个敌方回合结束时，从敌方两翼增援一车和两匹两命马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "开战即显示倒计时，第5轮末标明拟入场格。标记格被占则取消对应一路，入场当轮不行动。",
+      "note": "【新增 · 增援】可组合定时增援和车马布阵。与开局车马夹击相比，前五轮更宽松，靠近九宫时要提防后路被封。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增援"
+      },
+      "first": 5,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "勤王",
@@ -2564,7 +3569,7 @@
     "key": "c_9b888e48cf58",
     "batch": "九战 · 敌策 · 增援",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2579,7 +3584,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "勤王",
+      "effect": "敌将首次降至半血或以下且仍存活时，召来两匹两命马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "以本战敌将最大生命为准。触发时预告，给玩家一整回合应对，随后在敌方回合末从两翼入场，空位不足则候场，入场当轮不行动。",
+      "note": "【新增 · 增援】记录一次血线即可。连续爆发可以在援军到达前结束战斗，慢打则要给退路留空间。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增援"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "接应",
@@ -2603,7 +3628,7 @@
     "key": "c_bc653dfbac54",
     "batch": "九战 · 敌策 · 增援",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2618,7 +3643,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "接应",
+      "effect": "本战首次累计击杀三枚非将敌子时，敌方后排增援两门炮。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "只统计真实敌子，同次范围攻击达到门槛只触发一次。标明入场列，给玩家一整回合应对，随后在敌方回合末入场，空位不足则候场。",
+      "note": "【新增 · 增援】需统一击杀计数。清杂速度由玩家决定，可以提前破坏炮架，或直接绕过杂兵攻击敌将。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增援"
+      },
+      "first": 2,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "孤城",
@@ -2642,7 +3687,7 @@
     "key": "c_1baea024ebf2",
     "batch": "九战 · 敌策 · 其他机制",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2657,7 +3702,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "孤城",
+      "effect": "敌将首次成为场上唯一敌子时，立即回复3命，不超过本战生命上限。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "按一次伤害全部结算后的存活情况判断。木桩和草人不算敌子，已击杀的将不会复活，满命时也消耗触发机会。",
+      "note": "【新增 · 其他机制】一次存活检查就能影响清场顺序。可故意留卒直取敌将，也可在敌将满命时先清完守军。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "其他机制"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "背城一战",
@@ -2681,7 +3746,7 @@
     "key": "c_d1056491843b",
     "batch": "九战 · 敌策 · 其他机制",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2696,7 +3761,27 @@
         1
       ]
     },
-    "status": "待实现"
+    "status": "待验收",
+    "original": {
+      "name": "背城一战",
+      "effect": "敌将首次降至半血或以下且存活时，其余在场敌子的下次移动倒计时各减1，最低为1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "只扣当前倒计时，后续移动间隔不变。后来的援军不追溯，触发时不立即移动或攻击。",
+      "note": "【新增 · 其他机制】需在血线触发时更新行动预告。集中打将会让侧翼同时逼近，先清守军则能降低压力。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "其他机制"
+      },
+      "first": 5,
+      "cap": 1
+    },
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   },
   {
     "name": "随军医官",
@@ -2708,8 +3793,8 @@
     "risk": "中",
     "consume": false,
     "enabled": true,
-    "detail": "开局显示倒计时，每战一次。仅治疗结算时已在场的敌子，不提高上限，不复活，不恢复护甲。",
-    "note": "【新增 · 其他机制】复用定时结算，单次回复可控。玩家需要决定在治疗前逐个击杀，还是等治疗结束后再打范围伤害。",
+    "detail": "第5和第10个敌方回合结束各治疗一次。仅治疗在场非将敌子，不提高上限、不复活、不恢复护甲。",
+    "note": "【新增 · 其他机制】第5和第10回合各治疗一次，优先集火可以降低治疗收益。",
     "params": {
       "牌库": "敌策",
       "分类": "其他机制"
@@ -2720,7 +3805,7 @@
     "key": "c_69807fdbf37d",
     "batch": "九战 · 敌策 · 其他机制",
     "source": "AI",
-    "implemented": false,
+    "implemented": true,
     "pool": {
       "将": [
         0,
@@ -2735,7 +3820,7 @@
         1
       ]
     },
-    "status": "待实现",
+    "status": "待验收",
     "original": {
       "name": "随军医官",
       "effect": "第4个敌方回合结束时，所有存活的非将敌子各回复2命。",
@@ -2755,6 +3840,6 @@
       "first": 3,
       "cap": 1
     },
-    "proof": ""
+    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
   }
 ]

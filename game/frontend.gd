@@ -39,7 +39,15 @@ func button_rect(i: int) -> Rect2:
 		var step = 56 if compact_menu else 74
 		return Rect2(24, top + i * step, 432, 52 if compact_menu else 60)
 	return Rect2(420, 180 + i * 72, 440, 58)
+func nine_rect() -> Rect2:
+	if game.mobile_layout:
+		return Rect2(161, 20 if game.compact_landscape else 50, 295, 50)
+	return Rect2(420, 117, 440, 51)
+
 func click(pos: Vector2):
+	if game.screen == "home" and nine_rect().has_point(pos):
+		game.get_tree().change_scene_to_file("res://nine.tscn")
+		return
 	for i in entries().size():
 		if button_rect(i).has_point(pos): activate(i);return
 func activate(i: int):
@@ -101,6 +109,9 @@ func draw():
 	var origin = (Vector2(24, 60) if game.compact_landscape else Vector2(24, 90)) if game.mobile_layout else Vector2(420, 100)
 	game.text_at(origin, titles.get(game.screen, "弈 行"), 32, game.THEME.HEADING)
 	if game.screen == "home":
+		var nine = nine_rect()
+		game.panel(nine, Palette.LEGAL, Palette.LEGAL)
+		game.text_at(nine.position + Vector2(20, 33), "九战试玩 · 选将出征", 20, Palette.WHITE)
 		if game.notice in ["暂无可继续的章节", "此存档不可续用，请开始新征途。"]: game.text_at(Vector2(24, game.ui_size.y - 48), game.notice, 16, game.THEME.HEADING)
 	elif game.screen == "settings":
 		game.text_at(origin + Vector2(0, 28), "点击切换声音开关", 16, game.THEME.LIGHT)
