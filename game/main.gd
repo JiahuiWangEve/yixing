@@ -1,5 +1,5 @@
 extends Control
-const BUILD_VERSION = "v0.16.0"
+const BUILD_VERSION = "v0.17.0"
 const PASS_CARD_COST = 3
 const ROUTE = preload("res://route_map.gd")
 var route = ROUTE.new(self)
