@@ -1,11 +1,11 @@
 {
-  "version": "v0.18.0",
+  "version": "v0.19.0",
   "source_branch": "gpt",
-  "source_commit": "64b2801f4482554391e4cef975b2c3e076868fe2",
+  "source_commit": "edb3b038709472d84b72980784048b597b202c35",
   "godot": "4.6.3",
   "thread_support": false,
   "sha256": {
-    "index.pck": "6661fa4c240ff3f982d0759f9d1853ef676a89ad8bf88901b035b24951ee61df",
+    "index.pck": "df4aba7fe966705395bc6f36e515c1bd875bfeeedc602bdca2e66709b323d2c1",
     "index.wasm": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
   }
 }
