@@ -19,33 +19,57 @@ func start_turn() -> void:
 
 # A guard is a legal capture of the defended square, including screens made
 # by the player. Only the amount already absorbed persists across moves.
-func guards(e: Dictionary) -> Array:
+func _links(e: Dictionary, incoming: bool) -> Array:
 	var ids = []
 	if e.is_empty() or R.is_object(e): return ids
 	var board: Array = g.enemies.duplicate()
 	board.append({"pos":g.player})
 	for other in g.enemies:
-		if not R.is_object(other) and R.attacks(other, e.pos, board):
-			ids.append(other.uid)
+		if R.is_object(other) or other.uid == e.uid: continue
+		var linked = R.attacks(other,e.pos,board) if incoming else R.attacks(e,other.pos,board)
+		if linked: ids.append(other.uid)
 	return ids
 
+func guards(e: Dictionary) -> Array:
+	return _links(e, true)
+
 func protects(e: Dictionary) -> bool:
-	if e.is_empty() or R.is_object(e): return false
-	var board: Array = g.enemies.duplicate()
-	board.append({"pos":g.player})
-	for other in g.enemies:
-		if not R.is_object(other) and R.attacks(e, other.pos, board):
-			return true
-	return false
+	return not _links(e, false).is_empty()
+
+# Shared with the HUD. A mutual pair must contain the same two pieces in both
+# directions. Stunned pieces can still receive protection, but cannot give it.
+func armor_info(e: Dictionary) -> Dictionary:
+	var incoming = guards(e)
+	var count = incoming.size()
+	var outgoing = _links(e,false) if g.has("结阵") or g.has("相互照应") else []
+	var bonuses = []
+	var cap = int(count > 0)
+	if count > 0:
+		if g.has("严阵以待"):
+			cap += 1
+			bonuses.append("严阵以待")
+		if count > 1 and g.has("层层设防"):
+			cap += count - 1
+			bonuses.append("层层设防")
+		if count > 1 and e.kind == "g" and g.has("众星拱月"):
+			cap += count - 1
+			bonuses.append("众星拱月")
+		if g.has("固守九宫") and e.pos.x >= 3 and e.pos.x <= 5 and e.pos.y <= 2:
+			cap += 1
+			bonuses.append("固守九宫")
+		if g.has("相互照应") and incoming.any(func(uid): return uid in outgoing):
+			cap += 1
+			bonuses.append("相互照应")
+	# A piece protecting two allies can gain its own point even when unguarded.
+	if g.has("结阵") and outgoing.size() >= 2:
+		cap += 1
+		bonuses.append("结阵")
+	cap = mini(cap,3)
+	return {"incoming":incoming, "outgoing":outgoing, "bonuses":bonuses, "cap":cap,
+		"remaining":maxi(0,cap-int(e.get("spent",0)))}
 
 func armor(e: Dictionary) -> int:
-	var count = guards(e).size()
-	if count == 0: return 0
-	var cap = 2 if g.has("严阵以待") else 1
-	if g.has("层层设防"): cap += count - 1
-	if g.has("固守九宫") and e.pos.x >= 3 and e.pos.x <= 5 and e.pos.y <= 2:
-		cap += 1
-	return maxi(0, mini(cap, 3) - int(e.get("spent", 0)))
+	return armor_info(e).remaining
 
 func _gain(source: String) -> void:
 	g.energy += 1
@@ -252,6 +276,15 @@ func _resolve(targets: Array, amounts: Array, direct: bool) -> Array:
 		g.t.tassel = false
 		bonus += 1
 	var killed = []
+	var dead = []
+	var general_hit = false
+	var protectors = []
+	if g.has("困兽"):
+		for general in g.enemies:
+			if general.kind == "g":
+				protectors = guards(general)
+				break
+	var guard_losses = 0
 	# Resolve simultaneous damage against one formation. Keep even a lethal
 	# protector on the board until all affected pieces have absorbed damage.
 	var shields = []
@@ -275,7 +308,8 @@ func _resolve(targets: Array, amounts: Array, direct: bool) -> Array:
 			if direct and blocked == shields[i] and not state.is_empty() and g.has("乘隙") and not g.t.get("opening_used", false):
 				state.broken.append(e.uid)
 		var damage = raw - blocked
-		impacts.append({"uid":e.uid, "damage":damage, "blocked":blocked})
+		impacts.append({"uid":e.uid, "damage":damage, "blocked":blocked,"lethal":damage>=e.hp})
+		if e.kind == "g" and damage > 0: general_hit = true
 		e.hp = maxi(0, e.hp - damage)
 		if shot and damage > 0 and g.mode == "炮" and g.has("移形换位") and not g.t.get("pack_used", false):
 			g.t.pack_used = true
@@ -283,10 +317,12 @@ func _resolve(targets: Array, amounts: Array, direct: bool) -> Array:
 			g.log_line("移形换位　转进少1气")
 		if e.hp == 0:
 			killed.append(e.uid)
+			dead.append(e)
+			if e.uid in protectors: guard_losses += 1
 			if e.kind != "g": g.b.kills = int(g.b.get("kills", 0)) + 1
 			if not state.is_empty(): state.killed = true
 	if not killed.is_empty():
 		for i in range(g.enemies.size() - 1, -1, -1):
 			if g.enemies[i].uid in killed: g.enemies.remove_at(i)
-	g.army.after_damage()
+	g.army.after_damage(dead,general_hit,guard_losses)
 	return killed

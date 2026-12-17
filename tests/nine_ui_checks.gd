@@ -147,12 +147,12 @@ func controls():
 	expect(ui.g.lives==3 and ui.phase=="play","restart after reloading defeat")
 
 func campaign():
-	ui.g.start("炮车",44)
+	ui.g.start("炮车",Replay.REPLAY_SEED)
 	ui._open_battle()
 	settle()
 	var r = ui.rewardui
-	for i in Replay.BATTLES.size():
-		var turns = Replay.BATTLES[i]
+	for i in 9:
+		var turns = Replay.replay_turns(i+1)
 		if not expect(ui.g.stage==i+1 and ui.g.edicts.size()==i,"enter battle %d" % (i+1)): return
 		for j in turns.size():
 			for action in turns[j]:
@@ -172,24 +172,52 @@ func campaign():
 				settle()
 		if i==8: break
 		if not expect(ui.phase=="reward" and not ui.presentation.active(),"seal then reward"): return
-		var claim = Replay.CLAIMS[i]
+		expect(ui.g.rerolls==0,"reroll counter resets on each victory")
 		if i==0:
 			var state = ui.g.snapshot()
+			click(r.catalog_rect().get_center())
+			expect(ui.card_picker.active,"review deck before reroll")
+			key(KEY_R)
+			key(KEY_ESCAPE)
+			settle()
+			key(KEY_R,true)
+			expect(ui.g.snapshot()==state,"neither R in catalog nor Ctrl+R rerolls")
 			click(r.add_rect(0).get_center())
 			expect(r.reward()==ui.g.offers[0] and r.policy()==ui.g.foes[0],"select entire column")
 			click(r.foe_rect(1).get_center())
 			expect(r.reward()==ui.g.offers[1] and r.policy()==ui.g.foes[1],"change entire column")
 			expect(not ui.g.can_claim(state.offers[0],state.foes[1]),"no mixing")
+			click(r.reroll_rect().get_center())
+			expect(ui.g.rerolls==1 and r.reward()=="" and r.policy()=="","mouse refresh clears selected pair")
+			expect(ui.g.offers!=state.offers and ui.g.foes!=state.foes,"refresh both rows for this seed")
+			expect(ui.rewards==ui.g.offers,"refresh shared hand view")
+			click(r.choice_rect(1).get_center())
+			click(r.remove_rect(0).get_center())
+			click(r.foe_rect(0).get_center())
+			expect(r.remove==0 and r.reward()=="删牌" and r.policy()!="","select removal and policy")
+			key(KEY_R)
+			expect(ui.g.rerolls==2 and r.remove==-1 and r.reward()=="" and r.policy()=="","R clears alternative and selection")
+			expect(ui.g.collection==state.collection and ui.g.edicts==state.edicts and ui.g.lives==state.lives,"reroll does not claim")
+			state = ui.g.snapshot()
 			click(r.home_rect().get_center())
 			menu(5)
 			await frame()
 			await enter()
 			menu(3)
 			r = ui.rewardui
-			expect(ui.phase=="reward" and ui.g.snapshot()==state,"reload preserves pairs")
+			expect(ui.phase=="reward" and ui.g.snapshot()==state,"reload preserves pairs, RNG and roll statistics")
+			expect(r.reward()=="" and r.policy()=="" and r.remove==-1,"reload never restores stale selection")
+		var claim = Replay.visible_claim(ui.g)
+		for attempt in Replay.MAX_REROLLS:
+			if claim: break
+			var count = ui.g.rerolls
+			click(r.reroll_rect().get_center())
+			if not expect(ui.g.rerolls==count+1,"one sample per click"): return
+			claim = Replay.visible_claim(ui.g)
+		if not expect(not claim.is_empty(),"find a visible offer in battle %d" % ui.stage): return
 		if claim[0] in r.ALTERNATIVES:
 			click(r.choice_rect(r.ALTERNATIVES.find(claim[0])).get_center())
-			if claim.size()==3: click(r.remove_rect(ui.collection.find(claim[2])).get_center())
+			if claim[2]>=0: click(r.remove_rect(claim[2]).get_center())
 			click(r.confirm_rect().get_center())
 			expect(ui.phase=="reward" and r.policy()=="","enemy choice required")
 			click(r.foe_rect(ui.g.foes.find(claim[1])).get_center())

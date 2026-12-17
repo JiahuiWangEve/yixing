@@ -3,7 +3,7 @@ extends "res://main.gd"
 ## dispatch, fan, popups and timeline. Only nine_run commits game rules.
 const Run = preload("res://nine_run.gd")
 const NineAnimation = preload("res://nine_animation.gd")
-const SAVE = "user://nine_v2.bin"
+const SAVE = "user://nine_v3.bin"
 const PROFILES_BY_ROLE = {"将":"king","马":"horse","炮车":"artillery"}
 var g = Run.new()
 var save_data = {}
@@ -395,6 +395,10 @@ func handle_click(pos: Vector2):
 
 func _input(event):
 	if event is InputEventKey and event.pressed and not event.echo and not card_picker.active and not presentation.active():
+		if event.keycode == KEY_R and screen == "game" and phase == "reward" and not event.is_command_or_control_pressed() and not event.alt_pressed:
+			rewardui.reroll()
+			get_viewport().set_input_as_handled()
+			return
 		if event.keycode == KEY_ENTER and _can_act():
 			confirm_card()
 			get_viewport().set_input_as_handled()

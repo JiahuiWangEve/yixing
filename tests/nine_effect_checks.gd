@@ -40,6 +40,7 @@ func _initialize() -> void:
 	g = Run.new()
 	guard_checks()
 	armor_checks()
+	formation_checks()
 	health_checks()
 	horse_checks()
 	artillery_checks()
@@ -108,6 +109,56 @@ func armor_checks() -> void:
 	g.fx.hit(pawn, 1, false)
 	check(pawn.hp == 1 and not pawn.vulnerable and g.fx.armor(pawn) == 0, "vulnerability before armor on bleed")
 	check(g.t.marks.is_empty() and not g.t.get("opening_used", false), "bleed cannot award opening")
+
+func formation_checks() -> void:
+	fixture("将", Vector2i(4,9), [])
+	var rook = piece("r",3,3)
+	var flank = piece("r",6,3)
+	var rear = piece("r",3,7)
+	g.edicts = ["相互照应"]
+	check(g.fx.armor(rook) == 2 and g.fx.armor(flank) == 2, "one mutual bonus, even with multiple pairs")
+	rook.stun = 1
+	check(g.fx.armor(rook) == 1 and g.fx.armor(flank) == 0, "stunned unit cannot reciprocate protection")
+	rook.stun = 0
+	flank.kind = "p"
+	rear.kind = "p"
+	piece("h",1,2)
+	check(g.fx.armor(rook) == 1, "different incoming and outgoing links do not form a mutual pair")
+	g.edicts.append("结阵")
+	check(g.fx.armor(rook) == 2, "defending two allies adds armor")
+	g.enemies.pop_back()
+	check(g.fx.armor(rook) == 1 and g.fx.guards(rook).is_empty(), "formation does not require inbound protection")
+	g.fx.hit(rook,1)
+	check(rook.hp == 5 and g.fx.armor(rook) == 0, "formation armor absorbs damage")
+	g.fx.move_to(Vector2i(4,3))
+	check(g.fx.armor_info(rook).cap == 0, "block one outgoing link")
+	g.fx.move_to(Vector2i(4,9))
+	check(g.fx.armor_info(rook).cap == 1 and g.fx.armor(rook) == 0, "formation cannot be refreshed by walking")
+	next_turn()
+	flank.kind = "stake"
+	check(g.fx.armor(rook) == 0 and g.fx.armor(flank) == 0, "objects do not count for formation")
+	flank.kind = "r"
+	check(g.fx.armor(rook) == 3, "base, mutual and formation bonuses stack")
+
+	fixture("将",Vector2i(4,9),[])
+	g.edicts = ["众星拱月"]
+	var general = piece("g",4,1,9)
+	var left = piece("a",3,0,1)
+	check(g.fx.armor(general) == 1, "first royal guard grants no extra point")
+	var right = piece("a",5,0,1)
+	check(g.fx.armor(general) == 2, "second guard grants one royal point")
+	general.kind = "p"
+	check(g.fx.armor(general) == 1, "royal bonus only applies to the general")
+	general.kind = "g"
+	g.edicts.append_array(["层层设防","固守九宫","严阵以待"])
+	check(g.fx.armor(general) == 3, "combined guard effects cap at three")
+	g.edicts = ["众星拱月","困兽"]
+	general.hp = 5
+	g.fx.hits([left,general,right],[1,4,1])
+	check(general.hp == 7 and g.fx.armor(general) == 0, "both guardians shield first and then heal on simultaneous death")
+	var bystander = piece("a",3,1,1)
+	g.fx.hit(bystander,3)
+	check(general.hp == 7, "an advisor outside the diagonal is not a fallen guard")
 
 func health_checks() -> void:
 	fixture("将", Vector2i(4, 9), ["长生玉玺", "替命金符", "燃志", "犒军", "力挽狂澜", "临阵不退"])

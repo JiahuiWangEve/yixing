@@ -289,7 +289,7 @@ func _attack(card: String, cell: Vector2i) -> void:
 			var dest := cell + direction.sign()
 			if not g.fx.hit(e, 1) and _empty(dest, g.enemies):
 				e.pos = dest
-				if e.kind in ["p", "q"]: g.army.crossing(e)
+				if e.kind in ["p", "q", "h"]: g.army.crossing(e,cell)
 		"凯歌":
 			var protecting: bool = g.fx.protects(e)
 			if g.fx.hit(e, 2) and protecting: g.fx.heal(1)

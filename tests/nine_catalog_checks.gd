@@ -56,6 +56,7 @@ func run():
 		await process_frame
 		tap(picker.catalog_back_rect().get_center())
 	var seen = {}
+	var first_round = 0
 	for tab in [1,2,3]:
 		tap(picker.catalog_tab_rect(tab).get_center())
 		for slot in picker.indices:
@@ -64,6 +65,17 @@ func run():
 			var c = game.g.cards[id]
 			check(c.kind == picker.TABS[tab] and not seen.has(id), "Category and identity")
 			seen[id] = true
+			if c.kind == "敌策":
+				var next = 99 if c.stages.is_empty() else c.stages.front()
+				check(next >= first_round, "Enemy cards sorted by first reward round")
+				first_round = next
+				check(picker.trial_available(), "Every edict can be tried independently")
+				if c.stages.is_empty():
+					check("仅供试演" in picker.description(), "Retired edicts remain trial only")
+				else:
+					for stage in c.stages:
+						check(str(stage) in picker.description(),"Reward windows visible in detail")
+					check(("第%d战后" % next) in picker.catalog_entries[slot].source,"Grid shows first reward round")
 			check(picker.trial_available() == game.g.CATALOG.WORKSHOP.has(c.id), "Trial availability")
 			check(not picker.description().contains("最早第"), "No stale player stage gate")
 			var layout = picker.face.text_layout(picker.catalog_data(),picker.catalog_detail_rect().size,true,false)

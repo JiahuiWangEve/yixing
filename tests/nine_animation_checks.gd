@@ -139,6 +139,17 @@ func run():
 	act()
 	check(effects("spawn").size()==2, "army arrival")
 	finish()
+	# Conversions and crossing events use the same arrival timeline as the
+	# original army. A promoted pawn does not count as a killed unit.
+	for n in ["升骑","骑踏先锋","援兵不断"]:
+		begin(n)
+		act()
+		var arrivals = effects("spawn")
+		check(arrivals.size()==1 and arrivals.front().piece.source==n, n+" single arrival")
+		check(effects("death").is_empty(), n+" no extra casualty")
+		if n=="骑踏先锋":
+			check(effects("move").any(func(step):return step.arc and step.to.y > step.from.y and arrivals.front().delay >= step.delay+step.duration), "horse crosses before its infantry appears")
+		finish()
 	for n in Run.CATALOG.CARDS:
 		if g.cards[n].kind != "战斗牌": continue
 		begin(n)

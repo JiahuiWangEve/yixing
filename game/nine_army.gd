@@ -16,6 +16,8 @@ func title(stage: int) -> String:
 	return "首领战" if stage in [3, 6] else "遭遇战"
 
 func general_hp(stage: int, edicts: Array) -> int:
+	if "铜墙铁壁" in edicts:
+		return Formation.opening_hp(stage, edicts, Formation.new().build(stage, edicts))
 	return Formation.general_hp(stage, edicts)
 
 func eligible(name: String) -> bool:
@@ -23,14 +25,26 @@ func eligible(name: String) -> bool:
 	return Formation.eligible(g.stage + 1, g.edicts, name)
 
 func _health(kind: String, base: int) -> int:
-	var hp = base if base > 0 else HEALTH[kind]
+	# Printed unit health is evaluated before any other bonus. A heavy rook
+	# never qualifies as a 1-HP veteran, even though a regular rook does.
+	var hp = base
+	if kind == "g":
+		return Formation.general_hp(g.stage, g.edicts) + base - HEALTH.g
+	if base == 1 and g.has("久经沙场"): hp += 2
 	match kind:
-		"g": hp += 5 * g.count("坚城")
-		"a", "e": hp += 3 * g.count("护驾")
+		"a": hp += 3 * g.count("护驾") + 3 * g.count("忠烈") + g.count("禁军")
+		"e": hp += 3 * g.count("护驾") + 2 * g.count("中军厚阵") + g.count("象阵")
 		"p", "q": hp += g.count("披甲")
-		"h": hp += 2 * g.count("精骑")
-		"r", "c": hp += 2 * g.count("重装")
+		"h": hp += 2 * (g.count("精骑") + g.count("中军厚阵"))
+		"r": hp += 2 * (g.count("重装") + g.count("战车护卫"))
+		"c": hp += 2 * g.count("重装")
 	return hp + g.count("百战之师")
+
+func _period(kind: String) -> int:
+	var value = {"q":1, "p":2}.get(kind, 3) - g.count("催阵")
+	if kind == "h" and g.has("快马"): value -= 1
+	if kind != "g" and g.b.army.get("march", false): value -= 1
+	return maxi(1, value)
 
 func _interval(e: Dictionary) -> int:
 	if e.kind in PAWNS and g.has("冲锋") and e.get("steps", 0) < 3:
@@ -38,11 +52,14 @@ func _interval(e: Dictionary) -> int:
 	return e.period
 
 func _add(kind: String, p: Vector2i, base: int = 0, source: String = "试演预设") -> Dictionary:
+	if base <= 0: base = HEALTH[kind]
 	var hp = _health(kind, base)
-	var period = maxi(1, {"q":1, "p":2}.get(kind, 3) - g.count("催阵"))
 	var e = {"kind":kind, "source":source, "uid":g.next_uid, "pos":p, "hp":hp, "max_hp":hp,
-		"stun":0, "period":period, "steps":0}
+		"base_hp":base, "stun":0, "period":_period(kind), "steps":0}
 	e.cd = _interval(e)
+	if g.has("兵贵神速") and (kind in PAWNS or kind == "h") and e.cd > 1:
+		e.cd -= 1
+		e.fast_start = true
 	g.enemies.append(e)
 	g.next_uid += 1
 	return e
@@ -64,19 +81,61 @@ func setup():
 	for spec in formation:
 		_add(spec.kind, spec.pos, spec.base, spec.source)
 	for e in g.enemies.duplicate(): crossing(e)
+	if g.has("铜墙铁壁"):
+		for e in g.enemies:
+			if not g.fx.guards(e).is_empty():
+				e.hp += 2
+				e.max_hp += 2
+				e.bronze = true
 
-# Flags belong to the pawn, so a push back across the river cannot reset a bonus.
-func crossing(e: Dictionary):
-	if e.kind not in PAWNS or e.pos.y < 5 or e.get("crossed", false): return
-	e.crossed = true
-	if g.has("老卒"):
-		e.max_hp += 2
-		e.hp += 2
-	if g.has("骑兵增援"):
-		_queue("骑兵增援", "h", g.turn)
-		_arrive("骑兵增援")
+func _advance(kinds: Array, amount: int = 1):
+	for other in g.enemies:
+		if other.kind in kinds: other.cd = maxi(1, other.cd - amount)
 
-func after_damage():
+# Resolve crossings after all moves, so an earlier piece cannot grant a
+# second move to a later one. Crossing belongs to a UID, not to the square.
+func crossing(e: Dictionary, origin: Vector2i = NONE):
+	if e.pos.y < 5: return
+	if e.kind == "h" and g.has("骑踏先锋") and not e.get("crossed", false):
+		e.crossed = true
+		if origin == NONE: origin = Vector2i(e.pos.x, 4)
+		_queue("骑踏先锋", "q", g.turn, 0, false, origin)
+		_arrive("骑踏先锋")
+	if e.kind not in PAWNS: return
+	if not e.get("crossed", false):
+		e.crossed = true
+		if g.has("老卒"):
+			e.max_hp += 2
+			e.hp += 2
+		if g.has("轻骑渡河"): _advance(["h"])
+		if g.has("炮火掩护"): _advance(["c"])
+		if g.has("骑兵增援"):
+			_queue("骑兵增援", "h", g.turn)
+			_arrive("骑兵增援")
+	if e.pos.y == 9 and g.has("升骑") and e in g.enemies:
+		# Promotion replaces the pawn without firing kill or loss effects.
+		# The horse re-enters with its own buffs and no pawn-only statuses.
+		g.enemies.erase(e)
+		_queue("升骑", "h", g.turn, 0, false, Vector2i(e.pos.x, 4))
+		_arrive("升骑")
+
+func _losses(dead: Array):
+	var state = g.b.army
+	for e in dead:
+		if e.kind in PAWNS and g.has("败军重整"):
+			state.lost_pawns = state.get("lost_pawns", 0) + 1
+			if state.lost_pawns % 3 == 0: _queue("败军重整", "h", g.turn)
+		if e.kind == "h":
+			if g.has("步骑协同"): _advance(PAWNS)
+			if g.has("骑炮协同") and state.get("lost_horses", 0) < 2:
+				state.lost_horses = state.get("lost_horses", 0) + 1
+				_queue("骑炮协同", "c", g.turn)
+		if e.kind in ["a","e"] and g.has("补防"): _queue("补防", "h", g.turn)
+		if g.has("禁军出动") and not state.get("palace", false) and e.pos.x in [3,4,5] and e.pos.y <= 2:
+			state.palace = true
+			for side in [1,-1]: _queue("禁军出动", "h", g.turn, side)
+
+func after_damage(dead: Array = [], general_hit: bool = false, guard_losses: int = 0):
 	var general = {}
 	var alone = true
 	for e in g.enemies:
@@ -85,6 +144,14 @@ func after_damage():
 		else: alone = false
 	if general.is_empty(): return
 	var state = g.b.army
+	_losses(dead)
+	if general_hit and g.has("军令如山") and not state.get("command", false):
+		state.command = true
+		for e in g.enemies:
+			if e.kind != "g" and not R.is_object(e): e.cd = 1
+		g.log_line("军令如山，余部移动倒计时归1。")
+	# Check the damage threshold before reacting to slain guards. Simultaneous
+	# casualties may heal a living general but cannot revive a dead one.
 	if not state.half and 2 * general.hp <= general.max_hp:
 		state.half = true
 		if g.has("背城一战"):
@@ -94,6 +161,13 @@ func after_damage():
 		if g.has("勤王"):
 			for side in [1, -1]: _queue("勤王", "h", g.turn + 1, side)
 			g.log_line("勤王，两翼援马下轮末入场。")
+		if g.has("殊死一搏"):
+			_queue("殊死一搏", "r", g.turn, 1)
+			_queue("殊死一搏", "c", g.turn, -1)
+	if g.has("困兽") and guard_losses > 0:
+		var gained = mini(2 * guard_losses, general.max_hp - general.hp)
+		general.hp += gained
+		g.log_line("困兽，敌将回复%d命。" % gained)
 	if g.has("接应") and not state.relief and g.b.kills >= 3:
 		state.relief = true
 		for side in [1, -1]: _queue("接应", "c", g.turn + 1, side)
@@ -120,20 +194,31 @@ func _cell(order: Dictionary) -> Vector2i:
 		if order.side < 0: files = files.map(func(x): return 8 - x)
 	match order.source:
 		"骑兵增援": rows = [0]
+		"升骑", "败军重整": rows = [4]
+		"援兵不断":
+			if order.kind == "p": rows = [3, 4, 2, 1, 0]
 		"后军": rows = [0, 1, 2] if order.kind == "h" else [3, 4, 2, 1, 0]
 		"驿马": rows = [3, 4, 2, 1, 0]
 		"接应":
 			rows = [0, 1, 2]
 			if order.has("file"): files = [order.file]
 	var reserved = spawns()
+	var nearest = NONE
+	var distance = INF
 	for y in rows:
 		for x in files:
 			var p = Vector2i(x, y)
-			if p != g.player and p not in reserved and R.occupied(p, g.enemies) < 0: return p
-	return NONE
+			if p == g.player or p in reserved or R.occupied(p, g.enemies) >= 0: continue
+			if not order.has("anchor") or order.anchor == p: return p
+			var d = p.distance_squared_to(order.anchor)
+			if d < distance:
+				distance = d
+				nearest = p
+	return nearest
 
-func _queue(source: String, kind: String, due: int, side: int = 0, blockable: bool = false):
+func _queue(source: String, kind: String, due: int, side: int = 0, blockable: bool = false, anchor: Vector2i = NONE):
 	var order = {"source":source, "kind":kind, "due":due, "side":side, "blockable":blockable}
+	if anchor != NONE: order.anchor = anchor
 	order.pos = _cell(order)
 	if source == "接应" and order.pos != NONE: order.file = order.pos.x
 	if order.pos != NONE or not blockable:
@@ -174,7 +259,16 @@ func _events():
 			e.ttl -= 1
 			if e.ttl <= 0: g.enemies.erase(e)
 		elif e.stun > 0: e.stun -= 1
-	if g.has("驿马") and g.turn in [3, 7]:
+	if g.has("全军出击") and g.turn >= 2 and not g.b.army.get("march", false):
+		g.b.army.march = true
+		for e in g.enemies:
+			if e.kind == "g" or R.is_object(e): continue
+			e.period = _period(e.kind)
+			e.cd = mini(e.cd, _interval(e))
+		g.log_line("全军出击，余部移动间隔减1。")
+	if g.has("援兵不断") and g.turn in [1,3,5]:
+		_queue("援兵不断", {1:"p",3:"h",5:"r"}[g.turn], g.turn + 1)
+	if g.has("驿马") and g.turn == 3:
 		_queue("驿马", "h", g.turn + 1, 0, true)
 	if g.has("援军将至") and g.turn == 5:
 		_queue("援军将至", "r", 6, 1, true)
@@ -193,8 +287,16 @@ func warnings() -> Array:
 	if g.has("随军医官") and g.turn <= 10:
 		out.append("医官·第%s轮末非将各回2命" % ("5/10" if g.turn <= 5 else "10"))
 	if g.has("后军") and g.turn <= 3: out.append("后军·第%s轮末马卒" % ("1/3" if g.turn == 1 else "3"))
-	if g.has("驿马") and g.turn <= 7 and g.turn != 4:
-		out.append("驿马·第%d轮末可堵" % (4 if g.turn < 4 else 8))
+	if g.has("驿马") and g.turn < 4: out.append("驿马·第4轮末可堵")
+	if g.has("援兵不断") and g.turn in [1,3,5]:
+		out.append("援兵不断·第%d轮末增援一%s" % [g.turn + 1, {1:"卒",3:"马",5:"车"}[g.turn]])
+	if g.has("全军出击") and not state.get("march", false): out.append("全军出击·第3轮提速")
+	if g.has("败军重整"): out.append("败军重整·阵亡%d/3卒" % (state.get("lost_pawns", 0) % 3))
+	if g.has("骑炮协同") and state.get("lost_horses", 0) < 2:
+		out.append("骑炮协同·援炮%d/2" % state.get("lost_horses", 0))
+	if g.has("殊死一搏") and not state.half: out.append("殊死一搏·半血召车炮")
+	if g.has("禁军出动") and not state.get("palace", false): out.append("禁军出动·九宫阵亡召两马")
+	if g.has("军令如山") and not state.get("command", false): out.append("军令如山·伤将催阵")
 	if g.has("援军将至") and g.turn <= 5: out.append("援军·第6轮末一车两马")
 	if g.has("骑兵增援"):
 		var n = g.enemies.filter(func(e): return e.kind in PAWNS and not e.get("crossed", false)).size()
@@ -270,6 +372,7 @@ func _destination(e: Dictionary, board: Array, player: Vector2i, general: Dictio
 
 func _moves(spent: Dictionary):
 	var general = {}
+	var origins = {}
 	for e in g.enemies:
 		if e.kind == "g": general = e
 	for e in g.enemies:
@@ -279,10 +382,13 @@ func _moves(spent: Dictionary):
 		if not spent.has(e.uid):
 			var p = _destination(e, g.enemies, g.player, general)
 			if p != e.pos and p != NONE:
+				if e.kind == "h" and e.pos.y < 5 and p.y >= 5: origins[e.uid] = e.pos
 				AI.CP.remember(e, e.pos)
 				e.pos = p
 				e.steps = e.get("steps", 0) + 1
+		e.erase("fast_start")
 		e.cd = _interval(e)
+	for e in g.enemies.duplicate(): crossing(e, origins.get(e.uid, NONE))
 
 # The preview uses the same end-of-turn path, including bleed kills that remove
 # a screen, half-health triggers, shield charges and the random recoil.
@@ -304,5 +410,4 @@ func end_turn():
 	if g.lives <= 0: return
 	_moves(spent)
 	# No new unit can act in the phase that called it.
-	for e in g.enemies.duplicate(): crossing(e)
 	_events()

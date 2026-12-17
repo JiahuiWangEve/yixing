@@ -7,11 +7,12 @@ const ACTIONS = preload("res://nine_actions.gd")
 const FX = preload("res://nine_effects.gd")
 const ARMY = preload("res://nine_army.gd")
 const DEMO = preload("res://nine_demo.gd")
+const DRAFT = preload("res://nine_draft.gd")
 const TEMP = ["转移", "将步"]
 const ROLES = ["将","马","炮车"]
 const FIELDS = ["phase","stage","role","mode","turn","lives","max_lives","energy","moves",
 	"last_pos","player","enemies","next_uid","free_used","shields","t","b","notes","hand",
-	"deck","discard","collection","passives","edicts","offers","foes","run_seed","demo"]
+	"deck","discard","collection","passives","edicts","offers","foes","rerolls","roll_stats","run_seed","demo"]
 var cards: Dictionary = CATALOG.CARDS
 var actions = ACTIONS.new()
 var army = ARMY.new()
@@ -41,6 +42,8 @@ var passives: Array = []
 var edicts: Array = []
 var offers: Array = []
 var foes: Array = []
+var rerolls = 0
+var roll_stats: Dictionary = {}
 var enemies: Array = []
 var notes: Array = []
 var t: Dictionary = {}
@@ -144,6 +147,8 @@ func begin_stage() -> void:
 	_shuffle(deck)
 	offers = []
 	foes = []
+	rerolls = 0
+	roll_stats = {}
 	_reset_turn()
 	army.setup()
 	fx.start_turn()
@@ -273,51 +278,41 @@ func _pick(bag: Array) -> String:
 		if ticket < 0: return n
 	return ""
 
-func roll() -> void:
-	# Draw all three player cards before any enemy rolls. Progress and edicts
-	# must not affect which rewards the same deck and random state will see.
+func reward_theme() -> String:
+	return DRAFT.TITLES[stage] if stage > 0 and stage < 9 else ""
+
+func reroll() -> bool:
+	if phase != "reward" or not demo.is_empty() or simulating or stage not in range(1,9): return false
+	if not roll(): return false
+	rerolls += 1
+	return true
+
+func roll() -> bool:
+	if stage < 1 or stage >= 9: return false
 	var options = []
-	var plans = []
-	offers = []
-	foes = []
 	for n in cards:
 		var c: Dictionary = cards[n]
-		if c.pool[role][1] <= 0: continue
-		if c.kind == "敌策":
-			if edicts.count(n) < c.cap and army.eligible(n): plans.append(n)
-		elif c.kind == "状态牌":
+		if c.kind == "敌策" or c.pool[role][1] <= 0: continue
+		if c.kind == "状态牌":
 			if n not in passives: options.append(n)
-		else:
-			if collection.count(n) < c.cap: options.append(n)
+		elif collection.count(n) < c.cap: options.append(n)
+	if options.size() < 3: return false
+	var previous = rng.state
+	var rewards = []
 	for i in 3:
 		var choice = _pick(options)
-		if choice.is_empty(): break
-		offers.append(choice)
+		rewards.append(choice)
 		options.erase(choice)
-
-	# Slot i is one indivisible offer. First appearance only controls enemy
-	# pacing. A high-grade card draws its matching edict even on the first win.
-	var risks = ["轻","轻","中"]
-	if stage >= 6: risks = ["中","重","重"]
-	elif stage == 5: risks = ["轻","中","重"]
-	elif stage >= 3: risks = ["轻","中","中"]
-	_shuffle(risks)
-	for i in offers.size():
-		var tier = risks[i]
-		var grade = cards[offers[i]].grade
-		match grade:
-			"传说": tier = "重"
-			"稀有":
-				if tier == "轻": tier = "中"
-		var candidates = plans.filter(func(n): return cards[n].risk == tier)
-		if candidates.is_empty():
-			# Never leave a blank policy if a tier is exhausted by earlier picks.
-			candidates = plans.filter(func(n): return grade == "普通" or cards[n].risk != "轻")
-			if candidates.is_empty(): candidates = plans
-		var ready = candidates.filter(func(n): return cards[n].first <= stage)
-		var policy = _pick(ready if not ready.is_empty() else candidates)
-		foes.append(policy)
-		plans.erase(policy)
+	var policies = DRAFT.choose(self,DRAFT.pool(self))
+	if policies.size() != 3:
+		rng.state = previous
+		return false
+	offers = rewards
+	foes = DRAFT.pair(self,offers,policies)
+	for n in offers + foes:
+		var key = cards[n].grade
+		roll_stats[key] = roll_stats.get(key,0) + 1
+	return true
 
 func can_claim(reward: String, policy: String, remove: int = -1) -> bool:
 	if phase != "reward" or not can_pair(reward,policy): return false
