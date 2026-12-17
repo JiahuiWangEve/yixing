@@ -12,7 +12,7 @@
     "detail": "应对思路：绕士取将，或用单次重击。",
     "note": "【在审 · 生命强化】在审版每枚加3命，正式版加1命。双士双象时两版相差8命，建议与御林军一同试演，若战斗拖长再调高档次。",
     "params": {},
-    "first": 1,
+    "first": 4,
     "cap": 1,
     "id": "enemy_011",
     "implemented": true,
@@ -2305,7 +2305,7 @@
       "牌库": "敌策",
       "分类": "增兵"
     },
-    "first": 1,
+    "first": 99,
     "cap": 2,
     "id": "enemy_003",
     "implemented": true,
@@ -2396,7 +2396,7 @@
       "牌库": "敌策",
       "分类": "增兵"
     },
-    "first": 1,
+    "first": 99,
     "cap": 2,
     "id": "enemy_004",
     "implemented": true,
@@ -2644,7 +2644,7 @@
       "牌库": "敌策",
       "分类": "增兵"
     },
-    "first": 1,
+    "first": 7,
     "cap": 2
   },
   {
@@ -2663,7 +2663,7 @@
       "牌库": "敌策",
       "分类": "增兵"
     },
-    "first": 1,
+    "first": 7,
     "cap": 2,
     "id": "enemy_007",
     "implemented": true,
@@ -2754,7 +2754,7 @@
       "牌库": "敌策",
       "分类": "其他机制"
     },
-    "first": 5,
+    "first": 7,
     "cap": 1,
     "id": "enemy_010",
     "implemented": true,
@@ -2845,7 +2845,7 @@
       "牌库": "敌策",
       "分类": "生命强化"
     },
-    "first": 3,
+    "first": 4,
     "cap": 5,
     "id": "enemy_012",
     "implemented": true,
@@ -4672,7 +4672,7 @@
       "牌库": "敌策",
       "分类": "增援"
     },
-    "first": 5,
+    "first": 1,
     "cap": 1,
     "id": "c_bb4f35688666",
     "implemented": true,

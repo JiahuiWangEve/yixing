@@ -43,10 +43,10 @@ static func _strikes(game, before: Dictionary, old: Dictionary, live: Dictionary
 		var point = game.cell_pos(victim.pos)
 		if not turn_end: game.effect(kind, start, point, 0.30, delay)
 		game.effect("hit", point, point, 0.24, contact, {"piece":live.get(hit.uid, victim)})
-		if not live.has(hit.uid):
+		if not live.has(hit.uid) and hit.get("lethal", true):
 			game.effect("death", point, point, 0.42, contact + 0.08,
 				{"symbol":game.piece_name(victim.kind), "impact":contact})
-		elif card == "震退" and victim.pos != live[hit.uid].pos:
+		elif card == "震退" and live.has(hit.uid) and victim.pos != live[hit.uid].pos:
 			var actor = live[hit.uid]
 			actor.visual = point
 			game.effect("push", start, point, 0.2, 0.2)

@@ -1,5 +1,2188 @@
 [
   {
+    "name": "拱卫王城",
+    "effect": "敌将生命+3，后排增加一门炮。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "敌将生命+3，后排增加一门炮。",
+    "note": "【新增 · 防御】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "防御"
+    },
+    "first": 7,
+    "cap": 1,
+    "id": "army_a28470c68c6e",
+    "key": "v19_army_a28470c68c6e",
+    "batch": "九战 · 防御",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "拱卫王城",
+      "effect": "敌将生命+3，后排增加一门炮。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "敌将生命+3，后排增加一门炮。",
+      "note": "【新增 · 防御】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "防御"
+      },
+      "first": 7,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "殊死一搏",
+    "effect": "敌将首次降至半血或以下且存活时，增援一车一炮。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "每战一次，在敌方行动结束时到场，入场当轮不行动。",
+    "note": "【新增 · 协同】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "协同"
+    },
+    "first": 7,
+    "cap": 1,
+    "id": "army_022c644d1168",
+    "key": "v19_army_022c644d1168",
+    "batch": "九战 · 协同",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "殊死一搏",
+      "effect": "敌将首次降至半血或以下且存活时，增援一车一炮。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "每战一次，在敌方行动结束时到场，入场当轮不行动。",
+      "note": "【新增 · 协同】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "协同"
+      },
+      "first": 7,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "援兵不断",
+    "effect": "第2、4、6个敌方回合末依次增援一卒、一马、一车。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "每次增援一枚棋子，入场当轮不行动。",
+    "note": "【新增 · 增兵】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 7,
+    "cap": 1,
+    "id": "army_d30db6bb8d0e",
+    "key": "v19_army_d30db6bb8d0e",
+    "batch": "九战 · 增兵",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "援兵不断",
+      "effect": "第2、4、6个敌方回合末依次增援一卒、一马、一车。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "每次增援一枚棋子，入场当轮不行动。",
+      "note": "【新增 · 增兵】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增兵"
+      },
+      "first": 7,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "全军出击",
+    "effect": "第3轮起，所有非将敌子移动间隔减1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "最低为1轮，后续增援也生效。",
+    "note": "【新增 · 全军】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "全军"
+    },
+    "first": 7,
+    "cap": 1,
+    "id": "army_e9526d2187f3",
+    "key": "v19_army_e9526d2187f3",
+    "batch": "九战 · 全军",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "全军出击",
+      "effect": "第3轮起，所有非将敌子移动间隔减1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "最低为1轮，后续增援也生效。",
+      "note": "【新增 · 全军】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "全军"
+      },
+      "first": 7,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "军令如山",
+    "effect": "敌将首次受到实际伤害时，其余在场敌子移动倒计时变为1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "每战一次。被护甲完全抵消的伤害不会触发。",
+    "note": "【新增 · 全军】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "全军"
+    },
+    "first": 7,
+    "cap": 1,
+    "id": "army_ebd14e7251b4",
+    "key": "v19_army_ebd14e7251b4",
+    "batch": "九战 · 全军",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "军令如山",
+      "effect": "敌将首次受到实际伤害时，其余在场敌子移动倒计时变为1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "每战一次。被护甲完全抵消的伤害不会触发。",
+      "note": "【新增 · 全军】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "全军"
+      },
+      "first": 7,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "战车护卫",
+    "effect": "所有车生命+2，开局每辆车旁增派一卒。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "护卫卒只在开局布置。后续增援的车仅享受生命加成。",
+    "note": "【新增 · 重装】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "重装"
+    },
+    "first": 7,
+    "cap": 1,
+    "id": "army_d741b37d3961",
+    "key": "v19_army_d741b37d3961",
+    "batch": "九战 · 重装",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "战车护卫",
+      "effect": "所有车生命+2，开局每辆车旁增派一卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "护卫卒只在开局布置。后续增援的车仅享受生命加成。",
+      "note": "【新增 · 重装】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "重装"
+      },
+      "first": 7,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "骑炮协同",
+    "effect": "每有一匹马阵亡，增援一炮，每战最多两次。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "在敌方行动结束时到场，入场当轮不行动。",
+    "note": "【新增 · 协同】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "协同"
+    },
+    "first": 7,
+    "cap": 1,
+    "id": "army_6536e9be8e9c",
+    "key": "v19_army_6536e9be8e9c",
+    "batch": "九战 · 协同",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "骑炮协同",
+      "effect": "每有一匹马阵亡，增援一炮，每战最多两次。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "在敌方行动结束时到场，入场当轮不行动。",
+      "note": "【新增 · 协同】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "协同"
+      },
+      "first": 7,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "炮火掩护",
+    "effect": "每枚卒首次过河，在场所有炮的移动倒计时减1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "每卒只触发一次，最低为1轮，不永久改变间隔。",
+    "note": "【新增 · 协同】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "协同"
+    },
+    "first": 7,
+    "cap": 1,
+    "id": "army_d0e4eb3eb3e2",
+    "key": "v19_army_d0e4eb3eb3e2",
+    "batch": "九战 · 协同",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "炮火掩护",
+      "effect": "每枚卒首次过河，在场所有炮的移动倒计时减1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "每卒只触发一次，最低为1轮，不永久改变间隔。",
+      "note": "【新增 · 协同】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "协同"
+      },
+      "first": 7,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "重装战车",
+    "effect": "开局增加一辆5命车和两枚急行卒。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "开局增加一辆5命车和两枚急行卒。",
+    "note": "【新增 · 车炮】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "车炮"
+    },
+    "first": 6,
+    "cap": 1,
+    "id": "army_f96166657bb8",
+    "key": "v19_army_f96166657bb8",
+    "batch": "九战 · 车炮",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "重装战车",
+      "effect": "开局增加一辆5命车和两枚急行卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "开局增加一辆5命车和两枚急行卒。",
+      "note": "【新增 · 车炮】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "车炮"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "重炮营",
+    "effect": "开局增加两门3命炮。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "开局增加两门3命炮。",
+    "note": "【新增 · 车炮】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "车炮"
+    },
+    "first": 6,
+    "cap": 1,
+    "id": "army_e91f9c0dd8fe",
+    "key": "v19_army_e91f9c0dd8fe",
+    "batch": "九战 · 车炮",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "重炮营",
+      "effect": "开局增加两门3命炮。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "开局增加两门3命炮。",
+      "note": "【新增 · 车炮】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "车炮"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "双车并进",
+    "effect": "开局在两翼各增加一车。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "开局在两翼各增加一车。",
+    "note": "【新增 · 车炮】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "车炮"
+    },
+    "first": 6,
+    "cap": 1,
+    "id": "army_1bae3622fb85",
+    "key": "v19_army_1bae3622fb85",
+    "batch": "九战 · 车炮",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "双车并进",
+      "effect": "开局在两翼各增加一车。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "开局在两翼各增加一车。",
+      "note": "【新增 · 车炮】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "车炮"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "车炮协同",
+    "effect": "开局增加一车一炮。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "尽量让炮和卒同列，首轮不直接将军。",
+    "note": "【新增 · 车炮】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "车炮"
+    },
+    "first": 6,
+    "cap": 1,
+    "id": "army_8a5b4b77f29c",
+    "key": "v19_army_8a5b4b77f29c",
+    "batch": "九战 · 车炮",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "车炮协同",
+      "effect": "开局增加一车一炮。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "尽量让炮和卒同列，首轮不直接将军。",
+      "note": "【新增 · 车炮】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "车炮"
+      },
+      "first": 6,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "禁军出动",
+    "effect": "九宫内首次有敌子阵亡时，两翼各增援一马。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "每战一次。敌方行动结束时到场，入场当轮不行动。",
+    "note": "【新增 · 护军】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "护军"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_9dd19508d8b9",
+    "key": "v19_army_9dd19508d8b9",
+    "batch": "九战 · 护军",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "禁军出动",
+      "effect": "九宫内首次有敌子阵亡时，两翼各增援一马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "每战一次。敌方行动结束时到场，入场当轮不行动。",
+      "note": "【新增 · 护军】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "护军"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "困兽",
+    "effect": "每有一枚保护敌将的棋子阵亡，敌将回复2命。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "击杀前检查合法保护关系，回复不超过本战生命上限。",
+    "note": "【新增 · 护军】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "护军"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_537d7e619896",
+    "key": "v19_army_537d7e619896",
+    "batch": "九战 · 护军",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "困兽",
+      "effect": "每有一枚保护敌将的棋子阵亡，敌将回复2命。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "击杀前检查合法保护关系，回复不超过本战生命上限。",
+      "note": "【新增 · 护军】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "护军"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "补防",
+    "effect": "每有一枚士或象阵亡，敌方增援一马。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "在敌方行动结束时到场，入场当轮不行动。",
+    "note": "【新增 · 护军】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "护军"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_f43e4cdd1c17",
+    "key": "v19_army_f43e4cdd1c17",
+    "batch": "九战 · 护军",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "补防",
+      "effect": "每有一枚士或象阵亡，敌方增援一马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "在敌方行动结束时到场，入场当轮不行动。",
+      "note": "【新增 · 护军】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "护军"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "铜墙铁壁",
+    "effect": "开局受到保护的敌子生命+2。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "开战时按合法吃子关系判定一次。后来断开保护不扣回生命，后续援军不享受此加成。",
+    "note": "【新增 · 生命】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "生命"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_c6c815bc8a93",
+    "key": "v19_army_c6c815bc8a93",
+    "batch": "九战 · 生命",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "铜墙铁壁",
+      "effect": "开局受到保护的敌子生命+2。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "开战时按合法吃子关系判定一次。后来断开保护不扣回生命，后续援军不享受此加成。",
+      "note": "【新增 · 生命】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "中军厚阵",
+    "effect": "所有马和象入场时生命+2。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "所有马和象入场时生命+2。",
+    "note": "【新增 · 生命】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "生命"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_ee03a53d0123",
+    "key": "v19_army_ee03a53d0123",
+    "batch": "九战 · 生命",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "中军厚阵",
+      "effect": "所有马和象入场时生命+2。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "所有马和象入场时生命+2。",
+      "note": "【新增 · 生命】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "久经沙场",
+    "effect": "基础生命为1的敌子入场时生命+2。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "按其他生命加成生效前的基础生命计算，含后续援军。",
+    "note": "【新增 · 生命】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "生命"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_5dea84f65fb9",
+    "key": "v19_army_5dea84f65fb9",
+    "batch": "九战 · 生命",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "久经沙场",
+      "effect": "基础生命为1的敌子入场时生命+2。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "按其他生命加成生效前的基础生命计算，含后续援军。",
+      "note": "【新增 · 生命】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "忠烈",
+    "effect": "所有士和敌将生命+3。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "所有士和敌将生命+3。",
+    "note": "【新增 · 生命】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "生命"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_3c0f4178ca7a",
+    "key": "v19_army_3c0f4178ca7a",
+    "batch": "九战 · 生命",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "忠烈",
+      "effect": "所有士和敌将生命+3。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "所有士和敌将生命+3。",
+      "note": "【新增 · 生命】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "生命"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "结阵",
+    "effect": "同时保护至少两枚友军的棋子，自身本轮护甲+1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "即使无人保护也可获得。按合法吃子关系判定，每轮总护甲上限3。",
+    "note": "【新增 · 守卫】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "守卫"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_9ebfdd3bbd98",
+    "key": "v19_army_9ebfdd3bbd98",
+    "batch": "九战 · 守卫",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "结阵",
+      "effect": "同时保护至少两枚友军的棋子，自身本轮护甲+1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "即使无人保护也可获得。按合法吃子关系判定，每轮总护甲上限3。",
+      "note": "【新增 · 守卫】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "守卫"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "众星拱月",
+    "effect": "保护敌将的棋子从第二枚起，每枚让敌将本轮守卫护甲额外+1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "按合法吃子关系判定，每轮总护甲上限3，断开再连不刷新。",
+    "note": "【新增 · 守卫】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "守卫"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_6100a040215b",
+    "key": "v19_army_6100a040215b",
+    "batch": "九战 · 守卫",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "众星拱月",
+      "effect": "保护敌将的棋子从第二枚起，每枚让敌将本轮守卫护甲额外+1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "按合法吃子关系判定，每轮总护甲上限3，断开再连不刷新。",
+      "note": "【新增 · 守卫】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "守卫"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "相互照应",
+    "effect": "任意两子能互相保护时，双方本轮守卫护甲额外+1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "按合法吃子关系实时判定，每子至多获得一次此加成。每轮总护甲上限3，断开再连不刷新。",
+    "note": "【新增 · 守卫】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "守卫"
+    },
+    "first": 4,
+    "cap": 1,
+    "id": "army_f5f78a801ee5",
+    "key": "v19_army_f5f78a801ee5",
+    "batch": "九战 · 守卫",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "相互照应",
+      "effect": "任意两子能互相保护时，双方本轮守卫护甲额外+1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "按合法吃子关系实时判定，每子至多获得一次此加成。每轮总护甲上限3，断开再连不刷新。",
+      "note": "【新增 · 守卫】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "守卫"
+      },
+      "first": 4,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "象阵",
+    "effect": "增加一士两象，所有象生命+1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "增加一士两象，所有象生命+1。",
+    "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "士象"
+    },
+    "first": 3,
+    "cap": 1,
+    "id": "army_80a4086cf1d8",
+    "key": "v19_army_80a4086cf1d8",
+    "batch": "九战 · 士象",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "象阵",
+      "effect": "增加一士两象，所有象生命+1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加一士两象，所有象生命+1。",
+      "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "士象"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "禁军",
+    "effect": "增加两士一象，所有士生命+1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "增加两士一象，所有士生命+1。",
+    "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "士象"
+    },
+    "first": 3,
+    "cap": 1,
+    "id": "army_f3d5665d6f18",
+    "key": "v19_army_f3d5665d6f18",
+    "batch": "九战 · 士象",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "禁军",
+      "effect": "增加两士一象，所有士生命+1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加两士一象，所有士生命+1。",
+      "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "士象"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "重甲亲卫",
+    "effect": "增加一士一象，新增的士象各加2命。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "增加一士一象，新增的士象各加2命。",
+    "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "士象"
+    },
+    "first": 3,
+    "cap": 1,
+    "id": "army_a9dcc6da0864",
+    "key": "v19_army_a9dcc6da0864",
+    "batch": "九战 · 士象",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "重甲亲卫",
+      "effect": "增加一士一象，新增的士象各加2命。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加一士一象，新增的士象各加2命。",
+      "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "士象"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "双象镇守",
+    "effect": "增加一士两象，保护中路。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "增加一士两象，保护中路。",
+    "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "士象"
+    },
+    "first": 3,
+    "cap": 1,
+    "id": "army_a769df28c710",
+    "key": "v19_army_a769df28c710",
+    "batch": "九战 · 士象",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "双象镇守",
+      "effect": "增加一士两象，保护中路。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加一士两象，保护中路。",
+      "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "士象"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "双士护驾",
+    "effect": "增加两士一象，布阵护将。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "轻",
+    "consume": false,
+    "enabled": true,
+    "detail": "增加两士一象，布阵护将。",
+    "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "士象"
+    },
+    "first": 3,
+    "cap": 1,
+    "id": "army_85c0a984a636",
+    "key": "v19_army_85c0a984a636",
+    "batch": "九战 · 士象",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "双士护驾",
+      "effect": "增加两士一象，布阵护将。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "轻",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加两士一象，布阵护将。",
+      "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "士象"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "宫廷卫队",
+    "effect": "增加一士一象，敌将生命+3。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "增加一士一象，敌将生命+3。",
+    "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "士象"
+    },
+    "first": 3,
+    "cap": 1,
+    "id": "army_293eaf0fbb28",
+    "key": "v19_army_293eaf0fbb28",
+    "batch": "九战 · 士象",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "宫廷卫队",
+      "effect": "增加一士一象，敌将生命+3。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "增加一士一象，敌将生命+3。",
+      "note": "【新增 · 士象】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "士象"
+      },
+      "first": 3,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "骑踏先锋",
+    "effect": "每匹马首次过河，在出发格附近增援一急行卒。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "含后续入场的马。同一匹马反复过河只触发一次。",
+    "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "马卒联动"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_64e2c71ea3c1",
+    "key": "v19_army_64e2c71ea3c1",
+    "batch": "九战 · 马卒联动",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "骑踏先锋",
+      "effect": "每匹马首次过河，在出发格附近增援一急行卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "含后续入场的马。同一匹马反复过河只触发一次。",
+      "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "马卒联动"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "败军重整",
+    "effect": "每累计阵亡3卒，敌方河岸增援一马。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "普通卒和急行卒均计入，转马不算阵亡，增援在敌方行动结束时到场。",
+    "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "马卒联动"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_39d206d58ac1",
+    "key": "v19_army_39d206d58ac1",
+    "batch": "九战 · 马卒联动",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "败军重整",
+      "effect": "每累计阵亡3卒，敌方河岸增援一马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "普通卒和急行卒均计入，转马不算阵亡，增援在敌方行动结束时到场。",
+      "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "马卒联动"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "步骑协同",
+    "effect": "每匹马阵亡时，所有卒的移动倒计时减1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "包括急行卒，最低为1轮。",
+    "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "马卒联动"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_132220639403",
+    "key": "v19_army_132220639403",
+    "batch": "九战 · 马卒联动",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "步骑协同",
+      "effect": "每匹马阵亡时，所有卒的移动倒计时减1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "包括急行卒，最低为1轮。",
+      "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "马卒联动"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "轻骑渡河",
+    "effect": "每枚卒首次过河，在场所有马的移动倒计时减1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "每卒只触发一次，最低为1轮，不永久改变间隔。",
+    "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "马卒联动"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_e6b9b86a559d",
+    "key": "v19_army_e6b9b86a559d",
+    "batch": "九战 · 马卒联动",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "轻骑渡河",
+      "effect": "每枚卒首次过河，在场所有马的移动倒计时减1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "每卒只触发一次，最低为1轮，不永久改变间隔。",
+      "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "马卒联动"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "升骑",
+    "effect": "河岸增一急行卒。卒抵达底线后变马，返回河岸。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "普通卒和急行卒均可转为普通马，返回敌方河岸最近空位。转马不算阵亡，河岸满时等待空位。",
+    "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "马卒联动"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_eeebb8848cf0",
+    "key": "v19_army_eeebb8848cf0",
+    "batch": "九战 · 马卒联动",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "升骑",
+      "effect": "河岸增一急行卒。卒抵达底线后变马，返回河岸。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "普通卒和急行卒均可转为普通马，返回敌方河岸最近空位。转马不算阵亡，河岸满时等待空位。",
+      "note": "【新增 · 马卒联动】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "马卒联动"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "兵贵神速",
+    "effect": "所有马和卒首次移动倒计时减1。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "含急行卒及增援。只提前首次移动，最低为1轮。",
+    "note": "【新增 · 强兵】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "强兵"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_f217f263c514",
+    "key": "v19_army_f217f263c514",
+    "batch": "九战 · 强兵",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "兵贵神速",
+      "effect": "所有马和卒首次移动倒计时减1。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "含急行卒及增援。只提前首次移动，最低为1轮。",
+      "note": "【新增 · 强兵】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "强兵"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "快马",
+    "effect": "所有马的移动间隔从3轮缩短为2轮。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "阵势",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "开局与后续援马均生效，移动间隔最低为1轮。",
+    "note": "【新增 · 强兵】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "强兵"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_fa2377f1fcc2",
+    "key": "v19_army_fa2377f1fcc2",
+    "batch": "九战 · 强兵",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "快马",
+      "effect": "所有马的移动间隔从3轮缩短为2轮。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "阵势",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "开局与后续援马均生效，移动间隔最低为1轮。",
+      "note": "【新增 · 强兵】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "强兵"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "游骑",
+    "effect": "开局在敌方河岸两翼各加一马。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "重",
+    "consume": false,
+    "enabled": true,
+    "detail": "两匹马靠近河岸，从不同侧翼接近玩家。",
+    "note": "【新增 · 增兵】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_1de82e680eae",
+    "key": "v19_army_1de82e680eae",
+    "batch": "九战 · 增兵",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "游骑",
+      "effect": "开局在敌方河岸两翼各加一马。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "重",
+      "consume": false,
+      "enabled": true,
+      "detail": "两匹马靠近河岸，从不同侧翼接近玩家。",
+      "note": "【新增 · 增兵】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增兵"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
+    "name": "前锋营",
+    "effect": "开局增加一马、两卒。",
+    "role": "通用",
+    "side": "敌策",
+    "type": "增兵",
+    "cost": null,
+    "risk": "中",
+    "consume": false,
+    "enabled": true,
+    "detail": "开局增加一马、两卒。",
+    "note": "【新增 · 增兵】九战分阶段抽取，按所选敌策判断能否生效。",
+    "params": {
+      "牌库": "敌策",
+      "分类": "增兵"
+    },
+    "first": 1,
+    "cap": 1,
+    "id": "army_e0516b0f706c",
+    "key": "v19_army_e0516b0f706c",
+    "batch": "九战 · 增兵",
+    "source": "AI",
+    "implemented": true,
+    "pool": {
+      "将": [
+        0,
+        1
+      ],
+      "马": [
+        0,
+        1
+      ],
+      "炮车": [
+        0,
+        1
+      ]
+    },
+    "status": "待验收",
+    "original": {
+      "name": "前锋营",
+      "effect": "开局增加一马、两卒。",
+      "role": "通用",
+      "side": "敌策",
+      "type": "增兵",
+      "cost": null,
+      "risk": "中",
+      "consume": false,
+      "enabled": true,
+      "detail": "开局增加一马、两卒。",
+      "note": "【新增 · 增兵】九战分阶段抽取，按所选敌策判断能否生效。",
+      "params": {
+        "牌库": "敌策",
+        "分类": "增兵"
+      },
+      "first": 1,
+      "cap": 1
+    },
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
+  },
+  {
     "name": "急行营",
     "effect": "开局在敌方河岸增派 3 枚急行卒，每轮都能移动。",
     "role": "通用",
@@ -65,7 +2248,7 @@
     "detail": "两门炮分列两侧，各自带一个炮架。优先拆掉一侧的卒，留出安全的走位空间。",
     "note": "【在审 · 增兵】已有成对放置试演。建议第5战胜后进入重级池，选前核对抢渡是否还能容纳两枚炮架卒。",
     "params": {},
-    "first": 1,
+    "first": 6,
     "cap": 1,
     "id": "enemy_044",
     "key": "c_5304adfe3ede",
@@ -118,7 +2301,7 @@
     "detail": "边车封线，双马从侧翼切入。可以借已有的卒挡车，先解决靠近自己的马。",
     "note": "【在审 · 增兵】试演覆盖边车和双马，可检验玩家能否利用卒挡车、蹩马腿拆阵。建议第5战胜后进入重级池。",
     "params": {},
-    "first": 1,
+    "first": 6,
     "cap": 1,
     "id": "enemy_045",
     "key": "c_71d177c6382c",
@@ -171,7 +2354,7 @@
     "detail": "按当前阵容补齐，不重复添加已有的士和象。与「护驾」叠加时，补入的棋子也获得额外生命。",
     "note": "【在审 · 增兵】已有按缺额补齐的试演。满员时跳过该候选，以免形成零代价选项。与护驾加3命版合用时优先测九宫耗时。",
     "params": {},
-    "first": 1,
+    "first": 3,
     "cap": 1,
     "id": "enemy_046",
     "key": "c_f1831ef1c7b9",
@@ -2737,7 +4920,7 @@
       "牌库": "敌策",
       "分类": "增兵"
     },
-    "first": 3,
+    "first": 7,
     "cap": 2,
     "id": "c_9d754d0fa440",
     "key": "c_678f170430da",
@@ -2796,7 +4979,7 @@
       "牌库": "敌策",
       "分类": "增兵"
     },
-    "first": 2,
+    "first": 7,
     "cap": 2,
     "id": "c_ea6d284de913",
     "key": "c_8ed05e411649",
@@ -2855,7 +5038,7 @@
       "牌库": "敌策",
       "分类": "增兵"
     },
-    "first": 5,
+    "first": 1,
     "cap": 1,
     "id": "c_de4d50311df7",
     "key": "c_e604b64733c2",
@@ -3032,7 +5215,7 @@
       "牌库": "敌策",
       "分类": "生命强化"
     },
-    "first": 2,
+    "first": 1,
     "cap": 2,
     "id": "c_1d5dc5067f13",
     "key": "c_0a73adc7a058",
@@ -3091,7 +5274,7 @@
       "牌库": "敌策",
       "分类": "生命强化"
     },
-    "first": 2,
+    "first": 7,
     "cap": 2,
     "id": "c_4276cb0b5e3c",
     "key": "c_226523f123ae",
@@ -3150,7 +5333,7 @@
       "牌库": "敌策",
       "分类": "生命强化"
     },
-    "first": 2,
+    "first": 1,
     "cap": 1,
     "id": "c_c388d3d0d44d",
     "key": "c_5628ad549f18",
@@ -3209,7 +5392,7 @@
       "牌库": "敌策",
       "分类": "生命强化"
     },
-    "first": 6,
+    "first": 4,
     "cap": 1,
     "id": "c_07fa7e7a7fe6",
     "key": "c_06230c05f5c7",
@@ -3268,7 +5451,7 @@
       "牌库": "敌策",
       "分类": "守卫强化"
     },
-    "first": 5,
+    "first": 4,
     "cap": 1,
     "id": "c_a50e70960eeb",
     "key": "c_ad76a09072eb",
@@ -3327,7 +5510,7 @@
       "牌库": "敌策",
       "分类": "守卫强化"
     },
-    "first": 3,
+    "first": 4,
     "cap": 1,
     "id": "c_adecc5158837",
     "key": "c_3c68211cfc7e",
@@ -3386,7 +5569,7 @@
       "牌库": "敌策",
       "分类": "守卫强化"
     },
-    "first": 3,
+    "first": 4,
     "cap": 1,
     "id": "c_6be279511f73",
     "key": "c_7cf490930aeb",
@@ -3431,7 +5614,7 @@
   },
   {
     "name": "驿马",
-    "effect": "第4、8个敌方回合结束时，各在标记格增援一匹两命马。",
+    "effect": "开局增加一马，第4个敌方回合末再增援一马。",
     "role": "通用",
     "side": "敌策",
     "type": "增兵",
@@ -3439,8 +5622,8 @@
     "risk": "轻",
     "consume": false,
     "enabled": true,
-    "detail": "各提前一轮标记敌方半场一个空格。到时被任意棋子或木桩占用则取消该次增援，入场当轮不行动。",
-    "note": "【新增 · 增援】可参考援马驿站的预告。马和车可抢位堵点，帅也能选择直接斩将，整战最多两匹。",
+    "detail": "第3轮末标记增援格。若到时被棋子或木桩占用，取消第二匹马的增援。",
+    "note": "【调整 · 增援】第一匹马开局到场，第二匹马保留堵点玩法。",
     "params": {
       "牌库": "敌策",
       "分类": "增援"
@@ -3486,7 +5669,7 @@
       "first": 1,
       "cap": 1
     },
-    "proof": "九战试玩 v0.17.0 · gpt 8df4da98。game/nine_data.gd、nine_actions.gd、nine_effects.gd、nine_army.gd、nine_run.gd。Godot 4.6.3 单牌试演及九战通关回归通过。点「九战试牌」验收，本轮无消耗牌。"
+    "proof": "九战 v0.19.0 · 可在九战试牌中查看单牌效果，战后可免费重抽。"
   },
   {
     "name": "援军将至",
@@ -3504,7 +5687,7 @@
       "牌库": "敌策",
       "分类": "增援"
     },
-    "first": 5,
+    "first": 7,
     "cap": 1,
     "id": "c_0475b46d6a8a",
     "key": "c_716965b5215a",
@@ -3563,7 +5746,7 @@
       "牌库": "敌策",
       "分类": "增援"
     },
-    "first": 3,
+    "first": 4,
     "cap": 1,
     "id": "c_05846e199d24",
     "key": "c_9b888e48cf58",
@@ -3622,7 +5805,7 @@
       "牌库": "敌策",
       "分类": "增援"
     },
-    "first": 2,
+    "first": 7,
     "cap": 1,
     "id": "c_4a7c230d3640",
     "key": "c_bc653dfbac54",
@@ -3681,7 +5864,7 @@
       "牌库": "敌策",
       "分类": "其他机制"
     },
-    "first": 1,
+    "first": 4,
     "cap": 1,
     "id": "c_bf5a2641bd58",
     "key": "c_1baea024ebf2",
@@ -3740,7 +5923,7 @@
       "牌库": "敌策",
       "分类": "其他机制"
     },
-    "first": 5,
+    "first": 4,
     "cap": 1,
     "id": "c_34ab7a72c511",
     "key": "c_d1056491843b",
@@ -3799,7 +5982,7 @@
       "牌库": "敌策",
       "分类": "其他机制"
     },
-    "first": 3,
+    "first": 4,
     "cap": 1,
     "id": "c_93f1f969f670",
     "key": "c_69807fdbf37d",

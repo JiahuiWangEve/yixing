@@ -114,14 +114,14 @@ function offerText(c) {
   if (facet(c, 'rank') === '衍生') return '仅由其他效果生成';
   const pool = c.pool || D.pools[c.id];
   if (!roles.some((r) => pool?.[r]?.[1])) return '不进奖励池';
-  const rank = facet(c, 'rank');
   if (c.side === '敌策') {
-    const battle = rank === '重' ? Math.max(5, c.first || 1) : c.first || 1;
+    const rounds = nineCard(c) && S.nineSchedule?.[c.id];
     const cap = c.cap > 1 ? '最多选' + c.cap + '次' : '同名限一次';
-    const early = rank === '重' ? ' · 绑定传说时可提前' : '';
-    return '通常从第' + battle + '战胜后参与配对' + early + ' · ' + cap;
+    if (!Array.isArray(rounds)) return '建议从第' + (c.first || 1) + '战后投放 · ' + cap;
+    if (!rounds.length) return '仅供九战试牌，不会随机出现';
+    return '第' + rounds.join('、') + '战后有机会出现 · ' + cap;
   }
-  const rule = { 稀有: '固定绑定一条中策或重策', 传说: '固定绑定一条重策' }[rank] || '固定绑定一条敌策';
+  const rule = '与本轮一条敌策固定配对';
   const extra = deckOf(c) === '状态牌' ? ' · 同名唯一' : '';
   return '首战胜利起按职业权重随机抽取 · ' + rule + extra;
 }
@@ -1114,7 +1114,7 @@ function guide() {
  <h3>2　录入与交接</h3><p class="txt">新建时只写效果也可以。选「保存本机草稿」只留在本机，加入开发队列后，还需点「提交修改」并确认推送。成功后在对话中告诉 AI 处理 workshop 队列。回复问题后同样需要提交。</p>
  <h3>3　审查与入库</h3><p class="txt">「通过」让新机制进入待实现。对已有实现的修改或验收通过的牌，系统才会更新工坊正式库。效果文字、消耗规则和参数改变会重新要求实现。游戏源码与发布仍需单独整合。</p>
  <h3>4　试牌与验收</h3><p class="txt">点「九战试玩」体验完整九战，或从卡牌详情点「九战试牌」定向测试。九战使用已交付的牌库，工坊的修改要等下一次交付才会进入游戏。旧演武场可组合旧版敌策、手牌与棋局。双击编辑后选「保存并通过」可直接完成审查。</p>
- <p class="txt">九战从首战胜利起按职业权重随机给出三张不同的玩家牌，稀有度不随关次提高。每张牌固定绑定一条敌策，选牌即接受该敌策。只有回血、删牌或放弃奖励时，才可从三条敌策中任选一条。</p>
+ <p class="txt">九战从首战胜利起按职业权重随机给出三张不同的玩家牌，稀有度不随关次提高。每张牌固定绑定一条敌策，选牌即接受该敌策。只有回血、删牌或放弃奖励时，才可从三条敌策中任选一条。前三战仅有马卒护将，第三战后选士象，第六战后选车炮。战后按 R 或点「重 Roll」免费重新抽取三组牌，鼠标移到按钮上可查看本战抽样统计。</p>
  <h3>5　快捷操作</h3><p class="txt">双击表格行编辑，按 / 搜索，Esc 关闭。备选库可筛选搁置项。历史版本可以恢复到本机，草稿不随 Git 更新。</p>`,
     button('close', '知道了', 'primary'),
   );

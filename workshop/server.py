@@ -52,6 +52,7 @@ def app_for(root, open_browser=False):
             token=token,
             training=training.info(root),
             nine=training.nine_matches(root, data),
+            nineSchedule=training.nine_schedule(root),
             legacy=training.legacy_items(root, data),
             previewKeys=[
                 c["key"] for group in ACTIVE for c in data[group] if trial_rules.prototype(c)

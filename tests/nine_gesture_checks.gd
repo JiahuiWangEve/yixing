@@ -193,6 +193,9 @@ func run():
 			var before=ui.g.turn
 			press(KEY_SPACE)
 			expect(ui.g.turn==before+1 or ui.g.phase!="battle","end turn")
+			if n in ["升骑","骑踏先锋","援兵不断"]:
+				var kind = {"升骑":"h","骑踏先锋":"q","援兵不断":"p"}[n]
+				expect(ui.enemies.any(func(e): return e.kind==kind and e.source==n), "space triggers the promised unit")
 			await process_frame
 	edge_cases()
 	print("Nine gestures: %d checks, %d failed" % [checks,failures])

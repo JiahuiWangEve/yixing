@@ -134,6 +134,21 @@ class TrainingTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 training.launch(ROOT, self.spec, self.cards)
 
+    def test_enemy_schedule_only_exposes_valid_runtime_rounds(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            (root / "game").mkdir()
+            path = root / "game/nine_data.gd"
+            self.assertEqual(training.nine_schedule(root), {})
+            cards = {
+                "禁军": {"id": "guards", "kind": "敌策", "stages": [3]},
+                "宫卫": {"id": "old", "kind": "敌策", "stages": []},
+                "试验": {"id": "invalid", "kind": "敌策", "stages": [9]},
+                "剑": {"id": "player", "kind": "战斗牌", "stages": [1]},
+            }
+            path.write_text("const CARDS = " + json.dumps(cards), encoding="utf8")
+            self.assertEqual(training.nine_schedule(root), {"guards": [3], "old": []})
+
     def test_nine_trial_matches_one_delivered_version(self):
         with tempfile.TemporaryDirectory() as work, patch.object(training, "_run") as launch:
             root = Path(work)

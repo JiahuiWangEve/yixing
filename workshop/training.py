@@ -71,6 +71,27 @@ def _signature(c: dict) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
+def nine_schedule(root: Path) -> dict[str, list[int]]:
+    """Read the actual enemy reward rounds, including trial-only entries."""
+    try:
+        text = (root / "game/nine_data.gd").read_text("utf8")
+        match = re.search(r"^const CARDS\s*=\s*(\{[^\n]*\})\s*$", text, re.M)
+        cards = json.loads(match[1]) if match else {}
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(cards, dict):
+        return {}
+    return {
+        card["id"]: card["stages"]
+        for card in cards.values()
+        if isinstance(card, dict)
+        and card.get("kind") == "敌策"
+        and isinstance(card.get("id"), str)
+        and isinstance(card.get("stages"), list)
+        and all(type(n) is int and 1 <= n <= 8 for n in card["stages"])
+    }
+
+
 def nine_matches(root: Path, data: dict) -> dict:
     # Only inspect the pinned, data-only constant. Never evaluate project code.
     path = root / "game/nine_data.gd"

@@ -15,8 +15,15 @@ func _piles() -> Array:
 	if run.phase == "start": return [run.starting(run.role)]
 	return [run.collection, run.hand, run.deck, run.discard, run.passives, run.edicts]
 
+# Enemy windows are reward rounds, not the battles in which the units
+# first appear. Read the eligible rounds from the same data as the draw.
+func _window(c: Dictionary, full: bool = false) -> String:
+	if c.stages.is_empty(): return "仅供试演"
+	if not full: return "第%d战后%s" % [c.stages.front(), "起" if c.stages.size() > 1 else ""]
+	return "第%s战后" % "、".join(c.stages.map(func(stage): return str(stage)))
+
 func _caption(c: Dictionary) -> String:
-	if c.kind == "敌策": return "%s策 · 最多 %d 层" % [c.risk, c.cap]
+	if c.kind == "敌策": return "%s策 · %s" % [c.risk,_window(c)]
 	return c.role + " · " + c.grade
 
 func _entry(id: String) -> Dictionary:
@@ -41,6 +48,10 @@ func _load_cards():
 		cards.sort_custom(func(a,b):
 			var left: Dictionary = run.cards[a]
 			var right: Dictionary = run.cards[b]
+			if left.kind == "敌策":
+				var a_first = 99 if left.stages.is_empty() else left.stages.front()
+				var b_first = 99 if right.stages.is_empty() else right.stages.front()
+				if a_first != b_first: return a_first < b_first
 			if left.role != right.role:
 				return ROLES.find(left.role) < ROLES.find(right.role)
 			return a < b)
@@ -89,7 +100,7 @@ func tap(pos: Vector2):
 func description() -> String:
 	if catalog_detail:
 		var c: Dictionary = game.g.cards[catalog_id()]
-		if c.kind == "敌策": return _caption(c) + " · 选中后持续至本局结束"
+		if c.kind == "敌策": return "%s策 · %s · 最多%d层" % [c.risk,_window(c,true),c.cap]
 		if c.grade == "基础": return c.role + " · 每回合的免费步"
 		if c.grade == "衍生": return "临时牌 · 不进入奖励池"
 		var roles = []
@@ -98,6 +109,7 @@ func description() -> String:
 		var source = "初始牌" if roles.is_empty() else "奖励 · " + ("全职业" if roles.size() == 3 else "、".join(roles))
 		return "%s · %s" % [_caption(c),source]
 	if catalog_tab == 0: return "%s · 初始牌组 · %d 张" % [game.g.role,indices.size()]
+	if catalog_tab == 3: return "敌策 · %d 张 · 选中后持续至本局结束" % indices.size()
 	return "%s · %d 张 · 点选查看完整效果" % [TABS[catalog_tab],indices.size()]
 
 func _draw_catalog():

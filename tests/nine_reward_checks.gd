@@ -10,6 +10,8 @@ class Host extends "res://main.gd":
 	var inspected = false
 	var went_home = false
 	var painted = 0
+	var saved = {}
+	var saves = 0
 
 	func _ready():
 		add_child(audio_system)
@@ -27,6 +29,13 @@ class Host extends "res://main.gd":
 	func nine_claimed():
 		claimed += 1
 		phase = "play"
+
+	func _sync(_new_step: bool):
+		rewards = g.offers.duplicate()
+
+	func _save():
+		saved = g.snapshot()
+		saves += 1
 
 	func open_catalog(): inspected = true
 	func show_home(): went_home = true
@@ -61,7 +70,7 @@ func tap(r: Rect2):
 
 func layout():
 	var surface = Rect2(Vector2.ZERO, host.ui_size)
-	var hits = [view.catalog_rect(), view.home_rect(), view.confirm_rect()]
+	var hits = [view.catalog_rect(), view.home_rect(), view.confirm_rect(), view.reroll_rect()]
 	for i in 3: hits.append_array([view.add_rect(i), view.foe_rect(i), view.choice_rect(i)])
 	for i in hits.size():
 		check(surface.encloses(hits[i]), "out of viewport "+str(hits[i]))
@@ -78,7 +87,7 @@ func layout():
 				var bottom = layout_info.start_y + (layout_info.lines.size() - 1) * layout_info.line_height
 				check(bottom + 5 < size.y - 41, "overlap with preview "+card)
 		if card == "坚城": check("8 命" in data[2], "preview next enemy general")
-		if card == "百战之师": check("4 命" in data[2], "preview enemy army life gain")
+		if card == "百战之师": check("6 命" in data[2], "preview enemy army life gain")
 		if c.kind == "战斗牌": check(data[1] == c.cost, "base cost")
 
 func pairs(role: String, stage: int):
@@ -136,6 +145,55 @@ func alternatives():
 	tap(view.home_rect())
 	check(host.inspected and host.went_home, "header buttons")
 
+func reroll_checks():
+	fixture("将", 71, 3)
+	var before = g.snapshot()
+	var saves = host.saves
+	host.input_lock = 1
+	tap(view.reroll_rect())
+	host.input_lock = 0
+	host.navigation_lock = 1
+	check(not view.reroll(), "navigation locked")
+	host.navigation_lock = 0
+	host.presentation.victory()
+	check(not view.reroll(), "victory seal blocks quick reroll")
+	host.presentation.clear()
+	host.card_picker.active = true
+	check(not view.reroll(), "no reroll behind the deck")
+	host.card_picker.active = false
+	check(before == g.snapshot() and host.saves == saves, "blocked rerolls leave the seed alone")
+	var tally = {}
+	for n in g.offers + g.foes:
+		var key = g.cards[n].risk if n in g.foes else g.cards[n].grade
+		tally[key] = tally.get(key, 0) + 1
+	for i in 12:
+		tap(view.add_rect(i % 3))
+		if i % 2 == 0:
+			tap(view.choice_rect(1))
+			tap(view.remove_rect(0))
+			tap(view.foe_rect(i % 3))
+		view._formation(view.policy())
+		if i % 2 == 0:
+			tap(view.reroll_rect())
+		else:
+			check(view.reroll(), "same entry for shortcut")
+		check(view.reward().is_empty() and view.policy().is_empty() and view.remove == -1 and view.page == 0, "selection reset")
+		check(view._formations.is_empty() and host.rewards == g.offers, "new preview and reward faces")
+		check(g.rerolls == i + 1 and host.saves == saves + i + 1 and host.saved == g.snapshot(), "committed and saved once")
+		check(g.lives == before.lives and g.collection == before.collection and g.edicts == before.edicts and g.passives == before.passives, "free redraw never claims")
+		for n in g.offers + g.foes:
+			var key = g.cards[n].risk if n in g.foes else g.cards[n].grade
+			tally[key] = tally.get(key, 0) + 1
+		for key in ["普通", "稀有", "传说", "轻", "中", "重"]:
+			check(g.roll_stats.get(key, 0) == tally.get(key, 0), "sample count "+key)
+		tap(view.confirm_rect())
+		check(g.phase == "reward", "cannot confirm stale choice")
+	var latest = g.foes[2]
+	tap(view.foe_rect(2))
+	tap(view.confirm_rect())
+	check(g.edicts == [latest] and g.stage == 4, "only new choices apply")
+	check(not view.reroll() and g.rerolls == 0, "no rerolls outside rewards")
+
 func removal_pages():
 	fixture("将", 5, 8)
 	g.collection = ["短剑"]
@@ -172,11 +230,17 @@ func run():
 		fixture("将", 4, 3)
 		layout()
 		var painted = host.painted
+		tap(view.reroll_rect())
+		await process_frame
+		await process_frame
+		check(host.painted > painted, "roll distribution drew")
+		painted = host.painted
 		tap(view.add_rect(2))
 		await process_frame
 		await process_frame
 		check(host.painted > painted, "original card face drew")
 		alternatives()
+		reroll_checks()
 		removal_pages()
 	for role in Run.ROLES:
 		for stage in range(1, 9): pairs(role, stage)

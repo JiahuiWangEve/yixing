@@ -146,6 +146,54 @@ func check_armor():
 	for text in ["试演预设", "护甲", "守卫", "抵挡"]:
 		check(text in description, "Guard tooltip contains " + text)
 
+func check_edicts():
+	var g = ui.g
+	var info = ui.board_info
+	for name in ["相互照应", "结阵", "众星拱月"]:
+		g.start("将", 42, name)
+		ui._open_battle()
+		var target = g.at(g.player + Vector2i.UP)
+		var armor = g.fx.armor_info(target)
+		var note = "\n".join(info.enemy_info(target).lines)
+		check(armor.remaining == 2 and name in armor.bonuses, "Two points from " + name)
+		check(name in note and "2 / 2" in note, "Tooltip defense sources " + name)
+		g.fx.hit(target,1)
+		check("1 / 2" in "\n".join(info.enemy_info(target).lines), "Updated armor budget " + name)
+
+	g.start("将", 42)
+	g.edicts = ["禁军","忠烈","铜墙铁壁","久经沙场","军令如山"]
+	g.begin_stage()
+	ui._open_battle()
+	for e in g.enemies:
+		var lines = "\n".join(info.enemy_info(e).lines)
+		check(("铜墙铁壁" in lines) == e.get("bronze",false), "Only protected opening units earned bronze")
+		check(("久经沙场" in lines) == (e.base_hp == 1), "Veteran threshold")
+		check(("忠烈" in lines) == (e.kind in ["a","g"]), "General and advisors only")
+		if e.kind == "g": check("军令如山" in lines, "Warn first-hit effect")
+	var extra = g.army._add("r",Vector2i(1,7),4)
+	check("久经沙场" not in "\n".join(info.enemy_info(extra).lines), "Heavy rook base HP")
+
+	g.start("将", 42, "困兽")
+	g.edicts.append("补防")
+	ui._open_battle()
+	var victim = g.player + Vector2i.UP
+	var detail = "\n".join(info.enemy_info(g.at(victim)).lines)
+	check("困兽" in detail and "补防" in detail, "Death trigger sources")
+	var original = g.snapshot()
+	var consequence = "\n".join(info.preview(0,victim).get("lines",[]))
+	check("恢复到" in consequence and "补防" in consequence, "Healing and reinforcements preview")
+	check(g.snapshot() == original, "No death triggers while previewing")
+
+	g.start("将", 42, "震退")
+	g.edicts = ["升骑"]
+	g.player = Vector2i(4,7)
+	var pawn = g.army._add("p",Vector2i(4,8),2)
+	ui._open_battle()
+	original = g.snapshot()
+	var data = info.preview(0,pawn.pos)
+	check(data.affected.size() == 1 and not data.affected[0].down, "Promotion is not a kill")
+	check("升骑" in "\n".join(data.lines) and g.snapshot() == original, "Promotion preview is pure")
+
 func run():
 	if FileAccess.file_exists(Nine.SAVE):
 		printerr("Existing nine save. Run with an empty XDG_DATA_HOME.")
@@ -158,6 +206,7 @@ func run():
 	for size in [DESKTOP, Vector2(390, 844), Vector2(880, 390)]:
 		await check_layout(size)
 	check_armor()
+	check_edicts()
 	await process_frame
 	ui.queue_free()
 	await process_frame

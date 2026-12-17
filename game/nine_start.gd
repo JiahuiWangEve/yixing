@@ -36,5 +36,5 @@ func draw():
 	game.text_at(Vector2(x,top), info, 15, game.THEME.LIGHT)
 	var bottom = button_rect(5).end.y + 16
 	var width = 860 if game.compact_landscape else (432 if game.mobile_layout else 460)
-	var tips = "每战从一将三卒起步。第3、6、9战为首领战。\n战后选一组牌，我方得牌，敌方获得绑定的敌策。\n也可回血、删牌或跳过，再任选一条敌策。"
+	var tips = "一将两马三卒起步。三胜添士象，六胜添车炮。\n战后选一组牌和敌策。按 R 可免费重抽整组。\n也可回血、删牌或跳过，再任选一条敌策。"
 	game.wrapped_text(tips,Rect2(x,bottom,width,90),16,game.THEME.LIGHT)
